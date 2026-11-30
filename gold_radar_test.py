@@ -22,7 +22,7 @@ from gold_calendar_unified import monthly_events
 from gold_macro_probe import aligned_hour, xau_same_hour, macro_for_display
 from gold_market_view import analyze
 from gold_notifications import events
-from gold_paper import advance, recover_expiry_fill, replay_legacy
+from gold_paper import advance, recover_expiry_fill, replay_legacy, update as update_paper
 from gold_paper_history import backfill
 from gold_quotes import snapshot
 from gold_strategies import evaluate
@@ -189,6 +189,20 @@ class GoldRadar(unittest.TestCase):
         advance(legacy,after,300)
         self.assertEqual(legacy["targets_touched"],{"tp1":300})
         self.assertEqual(legacy["expires_at"],240)
+
+    def test_expiry_recovery_continues_for_migrated_legacy_gap(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory)
+            item=dict(setup(),state="EXPIRED",cursor=240,filled_at=240,ended_at=240,
+                      legacy_outcome={"state":"DATA_GAP"})
+            save(root/"paper_ledger.json",{"legacy":item})
+            market={"instrument":INST,"series":{"1m":{"bars":[[300,100,101,99,100,1]]}}}
+            self.assertEqual(update_paper(root,{},{},market,360)["recent"][0]["state"],"DATA_GAP")
+            save(root/"paper_history.json",{"instrument":INST,"windows":{"legacy":{"through":360,
+                 "bars":[[240,100,101,94,95,1]]}}})
+            repaired=update_paper(root,{},{},market,360)["recent"][0]
+            self.assertEqual(repaired["state"],"STOP")
+            self.assertEqual(repaired["expiry_correction"]["state"],"EXPIRED")
 
     def test_paper_metrics_exclude_expired_and_separate_overlaps(self):
         base=setup()

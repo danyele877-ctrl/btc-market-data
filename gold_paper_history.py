@@ -38,7 +38,7 @@ def worker(root):
             now = int(time.time())
             needed = {}
             for key, item in ledger.items():
-                legacy = item["state"] in LEGACY_REPLAY and item.get("schema") != 2
+                legacy = item["state"] in LEGACY_REPLAY and item.get("schema") != 2 and not item.get("expiry_correction")
                 if not legacy and item["state"] not in ACTIVE:
                     continue
                 step = item["step"]

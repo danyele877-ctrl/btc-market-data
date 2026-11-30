@@ -149,7 +149,7 @@ def update(root, technical, swing, market, now, quote=None, strategies=None):
         bars = local + rest
         if key in windows and replay_legacy(item, bars, now):
             continue
-        if item["state"] in ACTIVE and (item["state"] != "DATA_GAP" or item.get("schema") == 2):
+        if item["state"] in ACTIVE and (item["state"] != "DATA_GAP" or item.get("schema") == 2 or item.get("expiry_correction")):
             advance(item, bars, now, historical_complete=window.get("through", 0) > item["cursor"])
 
     live_book = None
