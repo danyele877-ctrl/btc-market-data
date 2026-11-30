@@ -18,6 +18,14 @@ TZ = ZoneInfo("Europe/Rome")
 MAX_EVENT_AGE = 600
 
 
+def configuration_status():
+    token = os.getenv("GOLD_TELEGRAM_BOT_TOKEN", "")
+    chat = os.getenv("GOLD_TELEGRAM_CHAT_ID", "")
+    if not token or not chat:
+        return "MISSING_GOLD_CONFIGURATION"
+    return "CONFIGURED" if settings() else "INVALID_GOLD_CONFIGURATION"
+
+
 def settings():
     token = os.getenv("GOLD_TELEGRAM_BOT_TOKEN", "")
     chat = os.getenv("GOLD_TELEGRAM_CHAT_ID", "")
@@ -28,7 +36,7 @@ def settings():
 
 def events(ledger, dashboard, now, conditional=False):
     for key, item in ledger.items():
-        if item["cohort"] != "PAPER_TEST_CANDIDATE" and not conditional:
+        if item["cohort"] != "PAPER_TEST_CANDIDATE" and not (conditional and item["cohort"] == "CONDITIONAL_WATCH"):
             continue
         if item.get("legacy_outcome") or item.get("schema") != 2:
             continue

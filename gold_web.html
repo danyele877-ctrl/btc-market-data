@@ -70,6 +70,16 @@ th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);font-size:
   <div id="paperNavigation" class="controls"><button id="prev" type="button">Precedente</button><small id="page"></small><button id="next" type="button">Successiva</button></div>
   <small>Gli attraversamenti di prezzo sono evidenza per la simulazione. Le curve usano solo esiti con prezzo d’uscita osservabile, commissioni maker/taker teoriche e una simulazione alla volta per strategia e gruppo.</small>
 </section>
+<section aria-labelledby="perfTitle">
+  <div class="section-head"><h2 id="perfTitle">Performance delle simulazioni</h2>
+  <label>Periodo <select id="performancePeriod"><option value="24h">24 ore</option><option value="7d" selected>7 giorni</option><option value="30d">30 giorni</option><option value="all">Storico completo</option></select></label></div>
+  <p id="performanceStatus" class="muted"></p>
+  <div class="controls"><label>Curva <select id="performanceStrategy"></select></label></div>
+  <canvas id="performanceChart" width="900" height="240" aria-label="Capitale teorico a base 100 e drawdown"></canvas>
+  <small>Oro: capitale base 100. Rosso: drawdown. Un esito valutabile per volta. Costi inclusi: commissioni maker/taker.</small>
+  <div class="scroll"><table><thead><tr><th>Strategia / coorte</th><th>Esiti / proposte</th><th>Entry</th><th>Win rate</th><th>Profit factor</th><th>Expectancy netta</th><th>R netti</th><th>Rendimento netto</th><th>Drawdown</th></tr></thead><tbody id="performanceRows"></tbody></table></div>
+  <p><small><a href="/performance.json?period=all">Performance aggregate JSON</a> · <a href="/research.json">Ricerca intermarket e feed JSON</a></small></p>
+</section>
 <section aria-labelledby="macroTitle">
   <h2 id="macroTitle">Macro e notizie</h2>
   <div class="grid macro-quotes" id="macro"></div>
@@ -92,7 +102,7 @@ const date = x => Number.isFinite(x) ? new Date(1000*x).toLocaleString('it-IT',{
 const dirClass = x => x==='LONG'?'long':x==='SHORT'?'short':x==='LATERALE'?'flat':'';
 const steps = {'1m':60,'5m':300,'15m':900,'1H':3600,'4H':14400,'1Dutc':86400};
 const labels = {TECHNICAL:'TECHNICAL V1',TECHNICAL_V2_SCALP:'TECHNICAL V2 · Scalp',TECHNICAL_V2_INTRADAY:'TECHNICAL V2 · Intraday',SWING:'SWING V1',SWING_V2:'SWING V2',
- PAPER_TEST_CANDIDATE:'Confermato per simulazione',CONDITIONAL_WATCH:'Condizionato',STRUCTURAL_ONLY:'Strutturale',WATCH:'In osservazione',DATA_BLOCKED:'Dati insufficienti',
+ PAPER_TEST_CANDIDATE:'Confermato per simulazione',CONDITIONAL_WATCH:'Condizionato',RESEARCH_VARIANT:'Variante di ricerca',STRUCTURAL_ONLY:'Strutturale',WATCH:'In osservazione',DATA_BLOCKED:'Dati insufficienti',
  PENDING:'Attesa entry',TOUCHED:'Entry attraversata',STOP:'Stop confermato',STOP_OR_AMBIGUOUS:'Esito da rielaborare',AMBIGUOUS:'Sequenza intrabar incerta',
  FINAL_TARGET_TOUCHED:'Target finale raggiunto',EXPIRED:'Limit scaduto',DATA_GAP:'Storico incompleto',TIMEOUT:'Durata esaurita',INVALIDATED:'Invalidato',
  no_closed_trigger:'Trigger assente',limit_already_marketable:'Il book ha già attraversato il limit',plan_already_invalidated:'Livello di invalidazione già attraversato',ws_quote_unavailable:'Book WebSocket assente',spread_large_relative_to_atr:'Spread elevato',stale_or_insufficient_multitimeframe:'Storico multitimeframe insufficiente',extended_or_dislocated_market:'Movimento esteso o mercato dislocato'};
@@ -238,6 +248,65 @@ function renderMacro(snapshot){
   }
   if(!el('macroNews').children.length)el('macroNews').append(node('li',Object.values(snapshot.news?.coverage||{}).includes('AVAILABLE')?'Nessuna notizia rilevante nelle fonti consultate.':'Fonti notizie al momento non disponibili.','muted'));
 }
+let performanceData, performanceRequest=0;
+function plotPerformance(){
+  const canvas=el('performanceChart'), ctx=canvas.getContext('2d'), w=canvas.width, h=canvas.height;
+  ctx.clearRect(0,0,w,h);
+  const points=performanceData?.groups?.strategy?.[el('performanceStrategy').value]?.curve||[];
+  ctx.font='16px system-ui';ctx.fillStyle='#aeb5c0';
+  if(points.length<2){ctx.fillText('In attesa di esiti valutabili',15,30);return}
+  const series=(idx,top,bottom,color,lo,hi)=>{
+    ctx.strokeStyle=color;ctx.lineWidth=2;ctx.beginPath();
+    points.forEach((point,i)=>{
+      const x=65+i*(w-85)/(points.length-1),y=bottom-(point[idx]-lo)*(bottom-top)/(hi-lo);
+      if(i)ctx.lineTo(x,y);else ctx.moveTo(x,y);
+    });
+    ctx.stroke();
+  };
+  const lo=Math.min(99.99,...points.map(p=>p[1])), hi=Math.max(100.01,...points.map(p=>p[1]));
+  ctx.fillText(fmt(hi),8,24);ctx.fillText(fmt(lo),8,146);
+  const worst=Math.max(.0001,...points.map(p=>p[2]));
+  ctx.fillText(pct(worst),8,210);
+  series(1,20,145,'#e6be73',lo,hi);series(2,230,170,'#ff858d',0,worst);
+}
+async function refreshPerformance(){
+  const token=++performanceRequest, period=el('performancePeriod').value;
+  try{
+    const r=await fetch('/performance.json?period='+encodeURIComponent(period),{cache:'no-store'});
+    if(!r.ok)throw Error('performance unavailable');
+    const data=await r.json();
+    if(token!==performanceRequest)return;
+    performanceData=data;
+    const table=el('performanceRows'), select=el('performanceStrategy'), old=select.value;
+    table.replaceChildren();select.replaceChildren();
+    const status=data.overall;
+    el('performanceStatus').textContent=status.proposals+' proposte · '+status.expired+' limit scaduti · '+status.ambiguous+
+      ' ambigue · '+status.pending+' in corso. Classifica per expectancy netta, con numerosità in tabella.';
+    const items=Object.entries(data.groups?.strategy||{}).sort((a,b)=>(b[1].expectancy??-Infinity)-(a[1].expectancy??-Infinity));
+    const scale=Math.max(.00001,...items.map(([,x])=>Math.abs(x.net_return||0)));
+    for(const [key,x] of items){
+      const [model,cohort]=key.split('|'), label=name(model)+' · '+name(cohort);
+      select.append(new Option(label,key));
+      const tr=node('tr');
+      for(const value of [label,x.n+' / '+x.proposals,pct(x.entry_rate),pct(x.win_rate),fmt(x.profit_factor),pct(x.expectancy),fmt(x.total_r)])tr.append(node('td',value));
+      const total=node('td',pct(x.net_return));
+      if(Number.isFinite(x.net_return)){
+        const meter=node('span');meter.style.cssText='display:inline-block;height:5px;margin-right:6px;border-radius:4px;width:'+(45*Math.abs(x.net_return)/scale)+'px;background:'+(x.net_return<0?'var(--short)':'var(--long)');
+        meter.setAttribute('aria-hidden','true');total.prepend(meter);
+      }
+      tr.append(total,node('td',pct(x.max_drawdown)));
+      table.append(tr);
+    }
+    if(items.some(([key])=>key===old))select.value=old;
+    plotPerformance();
+  }catch{
+    if(token!==performanceRequest)return;
+    performanceData=null;
+    el('performanceRows').replaceChildren();
+    el('performanceStatus').textContent='Performance al momento non disponibili.';
+    plotPerformance();
+  }
+}
 function metric(parent, group, m, counts, exclusions){
   const [model,cohort]=group.split(':'), card=node('div','','metric');
   card.append(node('h3',name(model)),node('small',name(cohort)));
@@ -292,6 +361,9 @@ async function loadLive(){
   try{const r=await fetch('/live.json',{cache:'no-store',signal:AbortSignal.timeout(2500)});if(!r.ok)throw Error();live=await r.json()}catch{live=null}
   quote();chart();setTimeout(loadLive,1000);
 }
+el('performancePeriod').onchange=refreshPerformance;
+el('performanceStrategy').onchange=plotPerformance;
+refreshPerformance();setInterval(refreshPerformance,60000);
 el('tf').onchange=()=>chart(true);
 for(const key of ['period',...filters])el(key).onchange=()=>{page=1;loadPaper()};
 el('prev').onclick=()=>{if(page>1){page--;loadPaper()}};

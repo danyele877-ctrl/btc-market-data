@@ -1,22 +1,26 @@
 """Experimental early signal; never an executable recommendation."""
 import math
 
+def closed_metrics(rows, now):
+    bars=sorted([r for r in rows if r[8]=="1" and int(r[0])/1000+60<=now],key=lambda r:int(r[0]))
+    bars=bars[-31:]
+    if len(bars)<31 or any(int(b[0])-int(a[0])!=60000 for a,b in zip(bars,bars[1:])):
+        raise ValueError("insufficient_contiguous_minutes")
+    age=now-int(bars[-1][0])/1000-60
+    if not 0<=age<=90: raise ValueError("candle_stale")
+    c=[float(r[4]) for r in bars]; v=[float(r[5]) for r in bars]
+    if not all(math.isfinite(x) and x>0 for x in c) or not all(math.isfinite(x) and x>=0 for x in v): raise ValueError("invalid_candle_values")
+    base=sum(v[:-3])/28
+    if base<=0 or min(v[-3:])<=0: raise ValueError("insufficient_traded_volume")
+    ratio=sum(v[-3:])/3/base
+    momentum=c[-1]/c[-4]-1
+    return dict(volume_ratio=ratio,momentum_3m=momentum,bar_close_ts=int(bars[-1][0])/1000+60)
+
 def evaluate(rows, now, book=None, trades=None):
     out={"research_only":True,"candidate":"NONE","blockers":[],"orders_enabled":False}
     try:
-        bars=sorted([r for r in rows if r[8]=="1" and int(r[0])/1000+60<=now],key=lambda r:int(r[0]))
-        bars=bars[-31:]
-        if len(bars)<31 or any(int(b[0])-int(a[0])!=60000 for a,b in zip(bars,bars[1:])):
-            raise ValueError("insufficient contiguous closed minutes")
-        age=now-int(bars[-1][0])/1000-60
-        if not 0<=age<=90: raise ValueError("stale minute")
-        c=[float(r[4]) for r in bars]; v=[float(r[5]) for r in bars]
-        if not all(math.isfinite(x) and x>0 for x in c) or not all(math.isfinite(x) and x>=0 for x in v): raise ValueError("invalid values")
-        base=sum(v[:-3])/28
-        if base<=0 or min(v[-3:])<=0: raise ValueError("insufficient traded volume")
-        ratio=sum(v[-3:])/3/base
-        momentum=c[-1]/c[-4]-1
-        out.update(volume_ratio=ratio,momentum_3m=momentum,bar_close_ts=int(bars[-1][0])/1000+60)
+        out.update(closed_metrics(rows,now))
+        ratio, momentum = out["volume_ratio"], out["momentum_3m"]
         if not book or not trades: raise ValueError("missing microstructure")
         age=now-int(book["ts"])/1000
         if not 0<=age<=180: raise ValueError("stale book")

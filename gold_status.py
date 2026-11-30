@@ -5,7 +5,7 @@ from gold_tracking import save
 from gold_swing import assess as swing_assess
 from gold_technical import assess as technical_assess
 from gold_paper import update as paper_update
-from gold_notifications import settings as telegram_settings
+from gold_notifications import configuration_status
 from gold_quotes import load as load_json, snapshot as quote_snapshot
 from gold_strategies import assess as strategy_assess
 
@@ -33,10 +33,11 @@ def publish(root):
     quote=quote_snapshot(root,now)
     technical=technical_assess(market["data"] or {},quote,now)
     research=strategy_assess(market["data"] or {},quote,now)
-    paper=paper_update(root,technical,swing,market["data"] or {},now,quote,research["strategies"])
+    paper=paper_update(root,technical,swing,market["data"] or {},now,quote,{**research["strategies"],**research["research_variants"]})
     news=load_json(root/"news.json")
     if not 0<=now-news.get("captured_at",0)<=1200:
         news={}
-    result={"news":news,**research,"paper":paper,"technical":technical,"swing":swing,"generated_at":now,"research_only":True,"orders_enabled":False,"notifications_enabled":telegram_settings() is not None,"hybrid":hybrid,"early":early,"calendar":calendar,"websocket":ws,"market_view":market}
+    telegram = configuration_status()
+    result={"telegram_status":telegram,"news":news,**research,"paper":paper,"technical":technical,"swing":swing,"generated_at":now,"research_only":True,"orders_enabled":False,"notifications_enabled":telegram == "CONFIGURED","hybrid":hybrid,"early":early,"calendar":calendar,"websocket":ws,"market_view":market}
     save(root/"dashboard.json",result)
     return result

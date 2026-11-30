@@ -14,6 +14,7 @@ from gold_notifications import settings as telegram_settings, worker as telegram
 from gold_news import refresh as refresh_news
 from gold_quotes import rest_worker
 from gold_paper_history import worker as paper_history_worker
+from gold_archive_view import worker as archive_worker
 
 def main():
     logging.basicConfig(level=logging.INFO)
@@ -44,6 +45,7 @@ def main():
         threading.Thread(target=rest_worker,args=(root,),daemon=True,name='gold-rest-quote').start()
         threading.Thread(target=market_worker,args=(root,),daemon=True,name='gold-market').start()
         threading.Thread(target=paper_history_worker,args=(root,),daemon=True,name='gold-paper-history').start()
+        threading.Thread(target=archive_worker,args=(root,),daemon=True,name="gold-research-archive").start()
         def calendar_loop():
             while True:
                 try:

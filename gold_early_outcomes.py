@@ -1,6 +1,6 @@
 """Research-only fee-adjusted terminal returns, not realized PnL."""
 import math
-HORIZONS=(5,15,30,45)
+HORIZONS=(5,15,30,45,60,120,240)
 def settle(observation,rows,now,fee=.001):
     observed=float(observation["observed_at"])
     start=(int(observed//60)+1)*60

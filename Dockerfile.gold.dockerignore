@@ -35,3 +35,7 @@
 !gold_backtest.py
 !gold_news.py
 !gold_notifications.py
+!gold_performance.py
+!gold_archive_view.py
+!gold_funding_cost.py
+!gold_execution_research.py

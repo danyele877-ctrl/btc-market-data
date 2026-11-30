@@ -41,3 +41,28 @@ L'interfaccia usa `GET /dashboard.json`, `GET /live.json`, `GET /paper.json`
 e `GET /healthz`. Il canale Telegram GOLD si attiva soltanto con le variabili
 `GOLD_TELEGRAM_BOT_TOKEN` e `GOLD_TELEGRAM_CHAT_ID` configurate sul servizio.
 `GOLD_TELEGRAM_INCLUDE_CONDITIONAL=1` include le coorti condizionate.
+
+## Audit ed esperimenti di esecuzione
+
+`GET /performance.json?period=24h|7d|30d|all` aggrega il registro sul volume
+persistente. Il numero di proposte, gli attraversamenti, gli esiti ambigui e
+gli esiti con prezzi valutabili hanno denominatori distinti. Equity base 100,
+R e drawdown usano un esito alla volta, ordinato per ingresso. Le suddivisioni
+sono indipendenti e i loro campioni non sono additivi. Il funding è esposto su
+un sottoinsieme con copertura, usando il tasso realizzato e l'ultima chiusura
+del mark 1m prima del settlement. La curva principale include maker/taker.
+
+`GET /research.json` restituisce aggregati dell'intero archivio di segnali.
+Gli orizzonti fino a 240 minuti vengono completati quando le candele OKX
+consecutive lo permettono. Il contesto Treasury è giornaliero, associato solo
+da snapshot già disponibili al momento del segnale. I risultati direzionali
+non sovrapposti sono evidenza descrittiva, non esiti di limit order.
+
+Per gli esperimenti di entrata e uscita eseguire
+`python gold_execution_research.py --data /path/to/history --output /tmp/gold-execution.json`.
+Usa i file NDJSON del backfill precedente, tre segmenti cronologici senza
+sovrapposizioni oltre i confini e una gestione comparata sugli stessi ingressi
+quando tutti gli esiti sono determinabili. I livelli sono calcolati a candela
+chiusa. Gli stop dinamici scattano dalla candela successiva. Le varianti
+prospettiche sono pubblicate come `RESEARCH_VARIANT` e le statistiche le tengono
+separate dai setup confermati.

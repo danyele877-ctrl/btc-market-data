@@ -1,6 +1,7 @@
 """Pure read-only presentation; no network, credentials or delivery."""
 from collections import Counter
 import math,time
+from gold_early_outcomes import HORIZONS
 
 def summarize(observations,now=None):
     now=time.time() if now is None else now
@@ -14,7 +15,7 @@ def summarize(observations,now=None):
     keys={"EARLY V1":"early_v1","EARLY V2":"early_v2","DIVERGENCE":"divergence","INTERMARKET":"intermarket","WS SHADOW":"ws_shadow"}
     for name,get in models.items():
         stats={}
-        for h in (5,15,30,45):
+        for h in HORIZONS:
             for direction in ("LONG","SHORT"):
                 eligible=[x for x in observations if get(x).get("candidate")==direction]
                 values=[]; pending=0; missing=0; independent=[]; last_end=-1

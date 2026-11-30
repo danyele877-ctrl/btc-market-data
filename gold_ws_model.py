@@ -1,6 +1,7 @@
 """Experimental WS model; no complete tape or execution claim."""
 import math
-def assess(rest,ws,now):
+from gold_early import closed_metrics
+def assess(rest,ws,now,rows=None):
     out={"version":"ws-shadow-v1","candidate":"NONE","research_only":True,"blockers":[]}
     try:
         if not ws or not ws.get("transport_ready"): raise ValueError("ws_not_ready")
@@ -9,7 +10,10 @@ def assess(rest,ws,now):
         book=ws["book"]
         if not 0<=now-int(book["ts"])/1000<=30: raise ValueError("book_stale")
         if not 0<=age+float(ws["trade_age_seconds"])<=180: raise ValueError("trades_stale")
-        v=rest["v1"]
+        v=closed_metrics(rows,now) if rows is not None else rest.get("v1",{})
+        if not all(k in v for k in ("bar_close_ts","volume_ratio","momentum_3m")):
+            raise ValueError("closed_candle_metrics_unavailable")
+        out["bar_close_ts"] = v["bar_close_ts"]
         if not 0<=now-float(v["bar_close_ts"])<=90: raise ValueError("candle_stale")
         ratio=float(v["volume_ratio"]); momentum=float(v["momentum_3m"])
         bid=sum(float(x[1]) for x in book["bids"][:5]); ask=sum(float(x[1]) for x in book["asks"][:5])

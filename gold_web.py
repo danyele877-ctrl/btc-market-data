@@ -10,7 +10,8 @@ from urllib.parse import parse_qs, urlsplit
 
 from gold_backtest import return_after_fees, stats
 from gold_paper import summarize
-from gold_quotes import snapshot
+from gold_quotes import load, snapshot
+from gold_performance import report as performance_report
 
 PERIODS = {"24h": 86400, "7d": 604800, "30d": 2592000, "all": None}
 FILTERS = {"strategy": "model", "direction": "direction", "horizon": "horizon", "timeframe": "bar", "state": "state", "cohort": "cohort"}
@@ -90,6 +91,13 @@ def serve(root, port=8080):
                     if not data["book"] and not data["last_trade"]:
                         code = 503
                     payload = json.dumps(data, separators=(",", ":"), allow_nan=False).encode()
+                elif path == "/performance.json":
+                    period = parse_qs(target.query).get("period", ["all"])[0]
+                    ledger = json.loads((root/"paper_ledger.json").read_text())
+                    data = performance_report(ledger.values(), period, time.time(), funding=load(root/"funding_costs.json"))
+                    payload = json.dumps(data, separators=(",", ":"), allow_nan=False).encode()
+                elif path == "/research.json":
+                    payload = (root/"research_view.json").read_bytes()
                 elif path == "/paper.json":
                     query = parse_qs(target.query)
                     try:

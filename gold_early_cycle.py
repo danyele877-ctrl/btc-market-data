@@ -10,7 +10,7 @@ from gold_dashboard import summarize,preview
 from gold_intermarket import assess as intermarket_assess
 from gold_ws_model import assess as ws_assess
 
-def compare_transport(rest,ws,observed):
+def compare_transport(rest,ws,observed,rest_book=None):
     """Paired diagnostics only; never promote a source from a single snapshot."""
     out={"status":"UNAVAILABLE","research_only":True,"windows":{}}
     if not isinstance(ws,dict): return out
@@ -21,6 +21,14 @@ def compare_transport(rest,ws,observed):
         out["status"]="CONNECTED" if not ws.get("transport_ready") else "READY"
         out["ws_book_age_seconds"]=ws.get("book_age_seconds")
         out["ws_trade_age_seconds"]=ws.get("trade_age_seconds")
+        if rest_book:
+            def spread(book):
+                if not 0 <= observed-int(book["ts"])/1000 <= 30:
+                    return None
+                bid,ask = float(book["bids"][0][0]),float(book["asks"][0][0])
+                return ask-bid if 0 < bid <= ask else None
+            out["rest_spread"] = spread(rest_book)
+            out["ws_spread"] = spread(ws.get("book") or {}) if ws.get("book") else None
         for key in ("60","180","300"):
             w=ws.get("flow",{}).get(key,{})
             r=rest.get("sampled_flow",{}).get(key,{})
@@ -43,7 +51,7 @@ def cycle(root,state):
     update(state,book,trades,now)
     minute=int(now//60)
     if state.get("last_minute")==minute: return
-    rows=request("/market/candles",instId=INST,bar="1m",limit="100")
+    rows=request("/market/candles",instId=INST,bar="1m",limit="260")
     observed=time.time()
     result=assess(rows,state,book,observed)
     result.update(divergence=evaluate(result),observed_at=observed,instrument=INST)
@@ -51,21 +59,21 @@ def cycle(root,state):
         ws=json.loads((root.parent/"ws_status.json").read_text())
     except (OSError,ValueError):
         ws=None
-    result["transport_comparison"]=compare_transport(result,ws,observed)
+    result["transport_comparison"]=compare_transport(result,ws,observed,book)
     try:
         hybrid=json.loads((root.parent/"latest_hybrid.json").read_text())
         macro=hybrid.get("macro",{})
     except (OSError,ValueError):
         macro={}
     result["intermarket"]=intermarket_assess(rows,macro,observed)
-    result["ws_shadow"]=ws_assess(result,ws,observed)
+    result["ws_shadow"]=ws_assess(result,ws,observed,rows)
     path=root/(str(minute)+".json")
     if not path.exists(): save(path,result)
     state["last_minute"]=minute
     recent=[]
-    for p in sorted(root.glob("[0-9]*.json"))[-120:]:
+    for p in sorted(root.glob("[0-9]*.json"))[-250:]:
         x=json.loads(p.read_text())
-        if observed-x["observed_at"]<=7200:
+        if observed-x["observed_at"]<=15600:
             outcomes=dict(x.get("outcomes",{}))
             for model,values in settle(x,rows,observed).items():
                 outcomes[model]={**outcomes.get(model,{}),**values}
@@ -73,7 +81,7 @@ def cycle(root,state):
                 x["outcomes"]=outcomes
                 save(p,x)
         recent.append(x)
-    summary=summarize(recent)
+    summary=summarize(recent[-120:])
     summary["notification_preview"]=preview(summary)
     summary["transport"]="REST_SAMPLED"
     save(root/"summary.json",summary)

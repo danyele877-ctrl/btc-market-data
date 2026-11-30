@@ -10,6 +10,11 @@ from datetime import date, datetime, timezone
 from urllib.error import HTTPError
 from urllib.request import Request,urlopen
 
+from gold_early_outcomes import settle as settle_early
+from gold_execution_research import walk
+from gold_funding_cost import amount
+from gold_performance import metrics
+from gold_ws_model import assess as ws_assess
 from gold_history import INST
 from gold_calendar import parse as parse_bls
 from gold_calendar_cache import retain_verified_bls
@@ -172,6 +177,55 @@ class GoldRadar(unittest.TestCase):
         self.assertEqual([x[0] for x in result],["key:setup","key:entry","key:tp1","key:end"])
         self.assertIn("attraversata",result[1][2])
 
+    def test_paper_metrics_exclude_expired_and_separate_overlaps(self):
+        base=setup()
+        stop=dict(base,state="STOP",filled_at=120,ended_at=180,exit_price=95)
+        winner=dict(base,state="FINAL_TARGET_TOUCHED",filled_at=140,targets_touched={"tp3":240})
+        missed=dict(base,state="EXPIRED")
+        report=metrics([stop,winner,missed])
+        self.assertEqual((report["n"],report["entered"],report["expired"],report["priced_all"]),(1,2,1,2))
+        self.assertLess(report["expectancy_r"],-1)
+        self.assertEqual(metrics([stop,winner,missed],False)["win_rate"],.5)
+
+    def test_funding_settlement_signed_and_with_ambiguous_boundary(self):
+        row=dict(setup(),filled_at=28680,ended_at=29040)
+        self.assertAlmostEqual(amount(row,{"28800":[.001,101]}),-.00101)
+        row["filled_at"]=28800
+        self.assertIsNone(amount(row,{"28800":[.001,101]}))
+        self.assertEqual(amount(row,{"28800":[0,None]}),0)
+
+    def test_ws_diagnostics_without_rest_bar_key(self):
+        now=3600
+        rows=[]
+        for t in range(now-31*60,now,60):
+            r=raw(t)
+            r[4]=str(100+t/3600)
+            r[5]="10" if t>=now-180 else "1"
+            rows.append(r)
+        quote={"connected":True,"observed_at":now-2,"transport_ready":True,"trade_age_seconds":1,
+               "book":{"ts":str((now-2)*1000),"bids":[["100","30"]],"asks":[["101","1"]]},
+               "flow":{k:{"window_observed":True,"count":35,"imbalance":.4} for k in ("60","180","300")}}
+        self.assertEqual(ws_assess({},quote,now,rows)["candidate"],"LONG")
+        self.assertEqual(ws_assess({},quote,now,[[str(int(r[0])-120000), *r[1:]] for r in rows])["blockers"],["candle_stale"])
+
+    def test_extended_early_outcomes_no_lookahead(self):
+        obs=dict(observed_at=1,v1={"candidate":"SHORT"})
+        rows=[raw(t) for t in range(60,60+240*60,60)]
+        self.assertNotIn("240",settle_early(obs,rows,60+239*60)["early_v1"])
+        self.assertIn("240",settle_early(obs,rows,60+240*60)["early_v1"])
+
+    def test_breakeven_order_moves_after_tp1_bar(self):
+        class Source:
+            step=60
+        signal={"candidate":"LONG","holding_seconds":300}
+        plan=setup()["plan"]
+        bars=[[60,101,103,99,102,1],[120,102,106,101,105,1],[180,103,104,99,100,1]]
+        first=walk(Source(),signal,plan,3,180,"tp1",2,cached=bars)
+        stop=walk(Source(),signal,plan,3,180,"breakeven",2,cached=bars)
+        self.assertGreater(first["net"],0)
+        self.assertAlmostEqual(stop["net"],0)
+        self.assertEqual(stop["end"],240)
+
     def test_endpoint_contract(self):
         with tempfile.TemporaryDirectory() as path:
             root=Path(path)
@@ -195,6 +249,8 @@ class GoldRadar(unittest.TestCase):
                 self.assertTrue(json.loads(gzip.decompress(r.read()))["research_only"])
             with urlopen(base+"/paper.json?period=24h&direction=LONG") as r:
                 self.assertEqual(json.load(r)["total"],1)
+            with urlopen(base+"/performance.json?period=24h") as r:
+                self.assertEqual(json.load(r)["overall"]["proposals"],1)
             for path,status in (("/live.json",503),("/paper_ledger.json",404),("/paper.json?period=invalid",400)):
                 with self.assertRaises(HTTPError) as exc:
                     urlopen(base+path)

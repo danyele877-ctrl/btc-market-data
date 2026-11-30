@@ -204,10 +204,50 @@ def evaluate(frames, now, quote=None, historical=False):
                 blockers.append("limit_already_marketable")
                 signal["candidate"] = "LONG" if d > 0 else "SHORT"
                 continue
+        context = {"reference_close":f["close"],"atr":f["atr"],
+                   "spread_atr":(book[1]-book[0])/f["atr"] if book else None,
+                   "regime":market_regime(hour)}
         signal.update(candidate="LONG" if d > 0 else "SHORT",
                       status="CONDITIONAL_WATCH" if blockers else "PAPER_TEST_CANDIDATE",
-                      plan=plan, reason=trigger)
+                      plan=plan, reason=trigger,context=context)
     return dict(strategies=out, scenarios=scenarios)
+
+
+def market_regime(hour):
+    if not hour:
+        return "unknown"
+    if hour["atr_ratio"] > 1.35:
+        return "high_volatility"
+    score = hour["trend"]
+    return "bullish" if score >= 3 else "bearish" if score <= -3 else "range"
+
+
+def research_variants(strategies, frames, book):
+    variants = {}
+    for model in ("TECHNICAL_V2_SCALP","TECHNICAL_V2_INTRADAY","SWING_V2"):
+        signal = strategies[model]
+        if signal["status"] != "PAPER_TEST_CANDIDATE":
+            continue
+        plan = signal["plan"]
+        seconds = {"TECHNICAL_V2_SCALP":300,"TECHNICAL_V2_INTRADAY":900,"SWING_V2":43200}[model]
+        variants[model+"_LIMIT_"+str(seconds//60)+"M"] = {
+            **signal,"plan":{**plan,"validity_seconds":seconds},
+            "status":"RESEARCH_VARIANT","blockers":[],
+        }
+    swing = strategies["SWING_V2"]
+    if swing["status"] == "PAPER_TEST_CANDIDATE":
+        for hours in (6,24):
+            variants[f"SWING_V2_HORIZON_{hours}H"] = {**swing,"holding_seconds":hours*3600,
+                                                        "status":"RESEARCH_VARIANT","blockers":[]}
+    intraday = strategies["TECHNICAL_V2_INTRADAY"]
+    if intraday["status"] == "PAPER_TEST_CANDIDATE" and book:
+        d = 1 if intraday["candidate"] == "LONG" else -1
+        frame = frames["15m"]
+        if d*(frame["close"]-frame["ema"]) > 0:
+            plan = limit_plan(d,frame,frames["4H"],frame["ema"],"Retest EMA20 · ricerca",1800,False)
+            if plan and d*((book[1] if d>0 else book[0])-plan["entry_limit"])>0:
+                variants["TECHNICAL_V2_INTRADAY_EMA20"]={**intraday,"plan":plan,"status":"RESEARCH_VARIANT","blockers":[]}
+    return variants
 
 
 def assess(market, quote, now):
@@ -217,4 +257,6 @@ def assess(market, quote, now):
             series = market.get("series", {}).get(tf)
             if series:
                 frames[tf] = features(series["bars"], tf, series["bar_end"])
-    return evaluate(frames, now, quote)
+    result = evaluate(frames, now, quote)
+    result["research_variants"] = research_variants(result["strategies"],frames,quote_book(quote or {},now))
+    return result

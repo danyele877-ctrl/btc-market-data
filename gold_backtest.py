@@ -9,7 +9,7 @@ from pathlib import Path
 from gold_history import BARS, INST, metadata, request
 from gold_market_view import analyze
 from gold_paper import advance, valid_bar
-from gold_strategies import FRAMES, SPECS, evaluate, features
+from gold_strategies import FRAMES, SPECS, evaluate, features, market_regime
 from gold_technical import assess as technical_v1
 
 FEES = (.0002, .0005)
@@ -167,14 +167,7 @@ def v1(series, now):
 
 
 def regime(frames):
-    hour = frames["1H"]
-    if not hour:
-        return "unknown"
-    if hour["atr_ratio"] > 1.35:
-        return "high_volatility"
-    score = hour["trend"]
-    return "bullish" if score >= 3 else "bearish" if score <= -3 else "range"
-
+    return market_regime(frames["1H"])
 
 def report(series, rates=None):
     common_start = max(series["1m"].opens[0], *(series[tf].opens[0] + 50*series[tf].step for tf in FRAMES))

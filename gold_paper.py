@@ -151,7 +151,7 @@ def update(root, technical, swing, market, now, quote=None, strategies=None):
     except (KeyError, TypeError, ValueError, IndexError):
         pass
 
-    def add(model, direction, plan, bar, ref, validity, holding, cohort, blockers, horizon):
+    def add(model, direction, plan, bar, ref, validity, holding, cohort, blockers, horizon, context=None):
         if direction not in ("LONG", "SHORT") or not plan or not all(k in plan for k in ("entry_limit", "stop", "tp1")):
             return
         key = f"{model}:{int(ref)}:{direction}"
@@ -165,7 +165,7 @@ def update(root, technical, swing, market, now, quote=None, strategies=None):
         ledger[key] = {"model": model, "direction": direction, "plan": plan, "observed_at": now,
                        "expires_at": start + validity, "holding_seconds": holding, "state": "PENDING",
                        "cursor": start, "step": step, "bar": bar, "cohort": cohort,
-                       "blockers": blockers, "horizon": horizon, "schema": 2}
+                       "blockers": blockers, "horizon": horizon, "schema": 2, "context": context or {}}
 
     if technical.get("status") in ("PAPER_TEST_CANDIDATE", "CONDITIONAL_WATCH") and series.get("15m"):
         add("TECHNICAL", technical["candidate"], technical.get("scenario"), "1m", series["15m"]["bar_end"],
@@ -175,10 +175,10 @@ def update(root, technical, swing, market, now, quote=None, strategies=None):
         add("SWING", direction, swing.get("plans", {}).get(direction), "5m", series["4H"]["bar_end"],
             21600, 259200, "STRUCTURAL_ONLY", ["funding_unverified", "macro_unverified"], "SWING")
     for model, signal in (strategies or {}).items():
-        if signal.get("status") in ("PAPER_TEST_CANDIDATE", "CONDITIONAL_WATCH"):
+        if signal.get("status") in ("PAPER_TEST_CANDIDATE", "CONDITIONAL_WATCH", "RESEARCH_VARIANT"):
             add(model, signal["candidate"], signal["plan"], signal["evaluation_bar"], signal["reference"],
                 signal["plan"]["validity_seconds"], signal["holding_seconds"], signal["status"],
-                signal["blockers"], signal["horizon"])
+                signal["blockers"], signal["horizon"], signal.get("context"))
 
     for item in ledger.values():
         if item["state"] not in ("PENDING", "TOUCHED"):
