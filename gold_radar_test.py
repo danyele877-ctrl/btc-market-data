@@ -22,7 +22,7 @@ from gold_calendar_unified import monthly_events
 from gold_macro_probe import aligned_hour, xau_same_hour, macro_for_display
 from gold_market_view import analyze
 from gold_notifications import events
-from gold_paper import advance, replay_legacy
+from gold_paper import advance, recover_expiry_fill, replay_legacy
 from gold_paper_history import backfill
 from gold_quotes import snapshot
 from gold_strategies import evaluate
@@ -176,6 +176,19 @@ class GoldRadar(unittest.TestCase):
         result=list(events({"key":item},{},250))
         self.assertEqual([x[0] for x in result],["key:setup","key:entry","key:tp1","key:end"])
         self.assertIn("attraversata",result[1][2])
+
+    def test_cross_on_last_valid_bar_is_not_expired(self):
+        item=setup()
+        after=[[60,101,102,101,102,1],[120,101,102,101,102,1],[180,101,102,99,101,1],
+               [240,101,105,100,104,1]]
+        advance(item,after,240)
+        self.assertEqual((item["state"],item["filled_at"]),("TOUCHED",240))
+        legacy=dict(item,state="EXPIRED",ended_at=240)
+        self.assertTrue(recover_expiry_fill(legacy))
+        self.assertEqual(legacy["expiry_correction"]["state"],"EXPIRED")
+        advance(legacy,after,300)
+        self.assertEqual(legacy["targets_touched"],{"tp1":300})
+        self.assertEqual(legacy["expires_at"],240)
 
     def test_paper_metrics_exclude_expired_and_separate_overlaps(self):
         base=setup()

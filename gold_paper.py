@@ -101,7 +101,7 @@ def advance(item, bars, now, historical_complete=False):
                 if targets[-1] in item.get("targets_touched", {}):
                     item.update(state="FINAL_TARGET_TOUCHED", ended_at=cursor, exit_price=plan[targets[-1]])
                     return
-        if cursor == deadline:
+        if cursor == deadline and item["state"] == state:
             item.update(state="EXPIRED" if state == "PENDING" else "TIMEOUT", ended_at=deadline)
             return
 
@@ -120,6 +120,16 @@ def replay_legacy(item, bars, now):
     return True
 
 
+def recover_expiry_fill(item):
+    """Resume a recorded final-bar crossing that was incorrectly expired."""
+    if item["state"] != "EXPIRED" or item.get("filled_at") != item["expires_at"]:
+        return False
+    item["expiry_correction"] = {key:item[key] for key in ("state","ended_at","cursor") if key in item}
+    item.update(state="TOUCHED",cursor=item["filled_at"])
+    item.pop("ended_at",None)
+    return True
+
+
 def update(root, technical, swing, market, now, quote=None, strategies=None):
     root = Path(root)
     path = root / "paper_ledger.json"
@@ -131,6 +141,7 @@ def update(root, technical, swing, market, now, quote=None, strategies=None):
         repair = {}
     windows = repair.get("windows", {}) if repair.get("instrument") == market.get("instrument") else {}
     for key, item in ledger.items():
+        recover_expiry_fill(item)
         local = series.get(item["bar"], {}).get("bars", [])
         window = windows.get(key, {})
         rest = window.get("bars", [])
