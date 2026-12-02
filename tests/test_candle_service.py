@@ -397,6 +397,32 @@ class FeedStateTests(unittest.TestCase):
         asyncio.run(run_case())
 
 
+    def test_catalysts_route_serves_read_only_json_with_cors(self):
+        async def run_case():
+            radar = Mock(catalyst_state={"mode": "SHADOW", "events": []})
+            feed = service.CandleFeed()
+            server = await asyncio.start_server(
+                lambda reader, writer: service.handle_http(feed, reader, writer, radar), "127.0.0.1", 0
+            )
+            try:
+                for method, code in ((b"GET", b"200 OK"), (b"POST", b"405 Method Not Allowed")):
+                    reader, writer = await asyncio.open_connection("127.0.0.1", server.sockets[0].getsockname()[1])
+                    writer.write(method + b" /catalysts.json HTTP/1.1\r\nHost: localhost\r\n\r\n")
+                    await writer.drain()
+                    response = await reader.read()
+                    writer.close()
+                    await writer.wait_closed()
+                    self.assertIn(code, response)
+                    self.assertIn(b"Access-Control-Allow-Origin: *", response)
+                    if method == b"GET":
+                        self.assertEqual(json.loads(response.split(b"\r\n\r\n", 1)[1]), radar.catalyst_state)
+            finally:
+                server.close()
+                await server.wait_closed()
+
+        asyncio.run(run_case())
+
+
 class ConcurrentPersistenceTests(unittest.TestCase):
     def test_concurrent_persists_use_independent_atomic_temp_files(self):
         async def run_case():
