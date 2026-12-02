@@ -12,6 +12,7 @@ from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
 
 from gold_quotes import load
+from gold_catalysts import bias_messages, material_kind, scheduled_messages
 from gold_tracking import save
 
 TZ = ZoneInfo("Europe/Rome")
@@ -61,20 +62,8 @@ def events(ledger, dashboard, now, conditional=False):
             reason = {"INVALIDATED":"❌ Setup invalidato", "STOP":"🛑 Stop Loss confermato",
                       "AMBIGUOUS":"⚠️ Sequenza intrabar incerta"}[item["state"]]
             yield key+":end",item["ended_at"],f"{label}\n{reason} · SL {plan['stop']:g}"+suffix
-    calendar = dashboard.get("calendar") or {}
-    if calendar.get("fresh"):
-        for event in (calendar.get("data") or {}).get("events", []):
-            kind = event.get("kind")
-            stamp = event.get("scheduled_at")
-            if stamp and kind in {"FOMC","CPI","PCE","GDP","NFP"} and event.get("status") == "TIMESTAMP_PARSED":
-                actual = datetime.fromisoformat(stamp).timestamp()
-                for offset, label in ((1800,"Tra 30 min"),(0,"Orario di pubblicazione")):
-                    yield f"macro:{kind}:{stamp}:{offset}", actual-offset, f"📅 GOLD · {label} · {kind}\n{datetime.fromtimestamp(actual,TZ):%d/%m %H:%M} Italia · {event['source']}"
-            elif kind == "FOMC" and event.get("date"):
-                local = datetime.fromisoformat(event["date"]+"T09:00:00").replace(tzinfo=TZ)
-                yield f"macro:FOMC:{event['date']}:date", local.timestamp(), "📅 GOLD · Riunione Fed oggi\nOrario da verificare sul calendario ufficiale"
     for article in dashboard.get("news",{}).get("items",[]):
-        if article["official"]:
+        if article["official"] and not material_kind("FED",article["title"],article["url"]):
             key=hashlib.sha256(article["url"].encode()).hexdigest()
             yield f"news:{key}", article["published_at"], f"🇺🇸 GOLD · Federal Reserve\n{article['title']}\n{article['url']}"
 
@@ -126,6 +115,7 @@ def worker(root, credentials):
     path=root/"telegram_outbox.json"
     state=load(path) or {"started_at":time.time(),"messages":{}}
     save(path,state)
+    worker_started=time.time()
     while True:
         now=time.time()
         try:
@@ -134,6 +124,12 @@ def worker(root, credentials):
             messages=state["messages"]
             old_bias = (state.get("provisional_bias"),state.get("bias"))
             event_list=list(events(ledger,dashboard,now,conditional))
+            catalysts=load(root/"catalysts.json")
+            if 0 <= now-catalysts.get("generated_at",0) <= 35:
+                event_list.extend(scheduled_messages(catalysts,now,messages))
+            directional=list(bias_messages(catalysts,now,worker_started))
+            deadlines={key: expiry for key, _, _, expiry in directional}
+            event_list.extend((key,when,msg) for key,when,msg,_ in directional)
             event=bias_event(state,dashboard,now)
             if event:
                 event_list.append(event)
@@ -142,6 +138,8 @@ def worker(root, credentials):
                 freshness=900 if key.startswith("news:") else MAX_EVENT_AGE
                 if key not in messages and max(now-freshness,state["started_at"]) <= when <= now:
                     messages[key]=dict(when=when,text=text,state="PENDING",retry_at=now)
+                    if key in deadlines:
+                        messages[key]["expires_at"]=deadlines[key]
                     changed=True
             for key, event in list(messages.items()):
                 if now-event["when"]>7*86400:
@@ -149,10 +147,13 @@ def worker(root, credentials):
                     changed=True
             if changed:
                 save(path,state)
-            pending=sorted((e for e in messages.values() if e["state"] in ("PENDING","RETRY")
-                            and e["retry_at"]<=now and now-e["when"]<=900),key=lambda e:e["when"])
+            pending=sorted(((key,e) for key,e in messages.items() if e["state"] in ("PENDING","RETRY")
+                            and e["retry_at"]<=now and now-e["when"]<=900
+                            and (not key.startswith("catalyst-bias:") or
+                                 worker_started<=e["when"] and now<=e.get("expires_at",0))),
+                           key=lambda item:(not item[0].startswith("catalyst-bias:"),item[1]["when"]))
             if pending:
-                event=pending[0]
+                event=pending[0][1]
                 # Persist the attempt before dispatch. A crash or network failure leaves
                 # an uncertain delivery instead of risking duplicate notifications.
                 event["state"]="UNCERTAIN"

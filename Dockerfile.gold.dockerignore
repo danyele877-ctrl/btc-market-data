@@ -34,6 +34,7 @@
 !gold_quotes.py
 !gold_backtest.py
 !gold_news.py
+!gold_catalysts.py
 !gold_notifications.py
 !gold_performance.py
 !gold_archive_view.py

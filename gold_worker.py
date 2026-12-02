@@ -12,6 +12,7 @@ from gold_web import serve
 from gold_market_view import worker as market_worker
 from gold_notifications import settings as telegram_settings, worker as telegram_worker
 from gold_news import refresh as refresh_news
+from gold_catalysts import worker as catalysts_worker
 from gold_quotes import rest_worker
 from gold_paper_history import worker as paper_history_worker
 from gold_archive_view import worker as archive_worker
@@ -38,6 +39,7 @@ def main():
             threading.Thread(target=early_loop,daemon=True,name='gold-early').start()
         if os.environ.get('GOLD_WS_SHADOW_ENABLED','1')=='1':
             threading.Thread(target=ws_worker,args=(root,),daemon=True,name='gold-ws-shadow').start()
+        threading.Thread(target=catalysts_worker,args=(root,),daemon=True,name="gold-catalysts").start()
         credentials = telegram_settings()
         if credentials:
             threading.Thread(target=telegram_worker,args=(root,credentials),daemon=True,name="gold-telegram").start()
