@@ -10,6 +10,7 @@ from capture_render_feed import (
 )
 from render_bridge_publication import BTC_ID, ZEC_SPOT_ID, _timestamp, build_compact_alert
 from telegram_alert import TelegramAlert
+from zec_catalysts import Catalysts
 from zec_continuation_shadow import continuation_candidate
 from zec_impulse_shadow import first_impulse
 from zec_limit_tracking import (
@@ -84,6 +85,8 @@ class LiveRadar:
         self.completed_limit_candles = ()
         self.completed_limit_plans = []
         self.telegram = TelegramAlert()
+        self.catalysts = Catalysts(self.telegram)
+        self.catalyst_state = self.catalysts.current()
         self.strategy_news = StrategyNews()
         self.limit_tracker = LimitTracker(self.telegram.connection) if self.telegram.postgres_dsn else None
         if self.limit_tracker is None and self.telegram.token and self.telegram.chat_id.isdecimal():
@@ -224,6 +227,32 @@ class LiveRadar:
                 if impulse:
                     await asyncio.to_thread(self.telegram.publish_impulse_shadow, impulse, now)
             await asyncio.sleep(3)
+
+    async def run_catalysts(self):
+        while not self.feed.stop_event.is_set():
+            try:
+                await asyncio.to_thread(self.catalysts.poll, datetime.now(timezone.utc).timestamp())
+                health = self.feed.health()
+                micro = self.feed.microstructure_health()
+                age = health.get("last_message_age_seconds")
+                ready = (health["websocket_connected"] and age is not None and 0 <= age <= 20
+                         and websocket_window_ready(micro))
+                # Copy lists before yielding to the worker thread; all rows come
+                # from the existing OKX Europe candle collector.
+                instruments = {
+                    instrument: {"1m": list(series.get("1m", ()))}
+                    for instrument, series in self.feed.state["instruments"].items()
+                }
+                reference = datetime.now(timezone.utc).timestamp()
+                baseline = self.current() if ready else None
+                await asyncio.to_thread(
+                    self.catalysts.update, instruments, reference, connected=ready, baseline=baseline,
+                )
+                self.catalyst_state = self.catalysts.current()
+            except Exception:
+                # A failed source or persistence cannot stop BASELINE.
+                print("Catalyst SHADOW refresh unavailable", flush=True)
+            await asyncio.sleep(7)
 
     async def run_strategy_news(self):
         while not self.feed.stop_event.is_set():

@@ -1013,6 +1013,9 @@ async def handle_http(feed: CandleFeed, reader: asyncio.StreamReader, writer: as
         elif path == "/radar-alert.json" and radar is not None:
             body, encoding = encode_json_body(radar.current(), accept_encoding)
             await write_response(writer, "200 OK", body, "application/json; charset=utf-8", encoding)
+        elif path == "/catalysts.json" and radar is not None:
+            body, encoding = encode_json_body(radar.catalyst_state, accept_encoding)
+            await write_response(writer, "200 OK", body, "application/json; charset=utf-8", encoding)
         elif path == "/market-indicators.json":
             indicators = await asyncio.to_thread(market_indicators)
             body, encoding = encode_json_body(indicators, accept_encoding)
@@ -1052,7 +1055,7 @@ async def main() -> None:
     ws_task = asyncio.create_task(feed.run_websocket())
     micro_task = asyncio.create_task(feed.run_microstructure_websocket())
     radar_task = asyncio.create_task(radar.run())
-    tasks = [ws_task, micro_task, radar_task]
+    tasks = [ws_task, micro_task, radar_task, asyncio.create_task(radar.run_catalysts())]
     if radar.telegram.token and radar.telegram.chat_id.isdecimal():
         tasks.append(asyncio.create_task(radar.run_strategy_news()))
         tasks.append(asyncio.create_task(radar.run_impulse_shadow()))
