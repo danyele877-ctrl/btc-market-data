@@ -57,6 +57,14 @@ th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);font-size:
   <p id="chartInfo" class="muted"></p><p id="intrabar" class="muted"></p>
   <details><summary>Indicatori su candele chiuse</summary><div class="grid" id="indicators"></div></details>
 </section>
+<section aria-labelledby="catalystTitle">
+  <h2 id="catalystTitle">Catalizzatori verificati</h2>
+  <p id="catalystStatus" class="muted" aria-live="polite">Caricamento…</p>
+  <div id="catalystRows" class="grid"></div>
+  <p id="catalystComparison" class="muted"></p>
+  <small>Calendario senza direzione. Preavviso LONG/SHORT = reazione concorde di XAU e argento; non è un trigger o un ordine.</small>
+  <p><small><a href="/catalysts.json">Serie eventi e reazioni JSON</a></small></p>
+</section>
 <section><h2>Piani di simulazione</h2><div class="plans" id="plans"></div><details><summary>Motori di riferimento e altri segnali di ricerca</summary><div class="grid" id="legacy"></div></details></section>
 <section><h2>Registro simulazioni</h2>
   <div class="filters">
@@ -353,6 +361,59 @@ async function loadPaper(){
     el('page').textContent='Pagina '+page+' / '+max;el('prev').disabled=page<=1;el('next').disabled=page>=max;
   }catch{if(token===paperRequest)el('paperStatus').textContent='Registro temporaneamente non disponibile'}
 }
+async function loadCatalysts(){
+  const target=el('catalystRows');
+  try{
+    const response=await fetch('/catalysts.json',{cache:'no-store',signal:AbortSignal.timeout(6000)});
+    if(!response.ok)throw Error();
+    const d=await response.json();
+    if(!Number.isFinite(d.generated_at)||Math.abs(Date.now()/1000-d.generated_at)>150)throw Error();
+    const rows=Array.isArray(d.events)?d.events:[];
+    const candidates=[...rows.filter(x=>x.status==='SCHEDULED'&&x.event_at>Date.now()/1000).slice(0,4),
+      ...rows.filter(x=>x.status==='RELEASED').slice(0,8)];
+    const unavailable=Object.entries(d.coverage||{}).filter(([,v])=>v!=='AVAILABLE').map(([k])=>k);
+    el('catalystStatus').textContent='Aggiornato '+date(d.generated_at)+(unavailable.length?' · Fonte in attesa: '+unavailable.join(', '):'')
+      +(market?.notifications_enabled===false?' · Telegram GOLD non configurato':'');
+    const cards=candidates.map(x=>{
+      const card=node('div','','plan');
+      const now=Date.now()/1000;
+      const active=Number.isFinite(x.bias_at)&&now>=x.bias_at&&now-x.event_at<=240;
+      const direction=x.bias==='LONG'||x.bias==='SHORT'?x.bias:null;
+      const status=x.status==='SCHEDULED'?'Evento in arrivo':direction?(active?'Preavviso possibile ':'Bias storico ')+direction:'Pubblicazione verificata';
+      card.append(node('h3',x.kind||'Evento'),node('div',status,direction&&active?'value '+dirClass(direction):'value'),
+                  node('p',x.title||''),node('small',date(x.event_at)+' · '+(x.source||'Fonte primaria')));
+      if(x.reason)card.append(node('p',x.reason,'muted'));
+      if(x.source_url){
+        try{
+          const source=new URL(x.source_url);
+          if(source.protocol==='https:'&&['www.federalreserve.gov','www.bea.gov','www.bls.gov','blsmon1.bls.gov'].includes(source.hostname)){
+            const a=node('a','Fonte primaria');
+            a.href=source.href;a.target='_blank';a.rel='noopener noreferrer';card.append(a);
+          }
+        }catch{}
+      }
+      if(x.status==='RELEASED'){
+        const metric=node('dl');
+        const pct=v=>Number.isFinite(v)?(v>=0?'+':'')+(100*v).toLocaleString('it-IT',{maximumFractionDigits:2})+'%':'N/D';
+        for(const m of d.horizons_minutes||[5,15,30,60]){
+          const r=x.reactions?.[m];
+          metric.append(node('dt','+'+m+' min'),node('dd',r?'XAU '+pct(r.xau)+' · XAG '+pct(r.xag):'N/D','num'));
+        }
+        card.append(metric);
+      }
+      return card;
+    });
+    target.replaceChildren(...(cards.length?cards:[node('p','Nessun catalizzatore disponibile.','muted')]));
+    const cv=d.comparison||{};
+    el('catalystComparison').textContent=cv.paired_n>0
+      ? 'Confronto direzionale lordo a 15 min sui medesimi '+cv.paired_n+' casi: tecnico '+cv.technical_correct+' · notizia '+cv.catalyst_correct+'. Non è un rendimento.'
+      : 'Confronto notizia vs tecnico: ancora nessun caso comparabile.';
+  }catch{
+    target.replaceChildren();
+    el('catalystStatus').textContent='Registro catalizzatori non ancora disponibile.';
+    el('catalystComparison').textContent='';
+  }
+}
 async function loadSnapshot(){
   try{const r=await fetch('/dashboard.json',{cache:'no-store',signal:AbortSignal.timeout(6000)});if(!r.ok)throw Error();market=await r.json()}catch{market=null}
   render();
@@ -368,7 +429,7 @@ el('tf').onchange=()=>chart(true);
 for(const key of ['period',...filters])el(key).onchange=()=>{page=1;loadPaper()};
 el('prev').onclick=()=>{if(page>1){page--;loadPaper()}};
 el('next').onclick=()=>{page++;loadPaper()};
-loadSnapshot();loadLive();loadPaper();
+loadSnapshot();loadLive();loadPaper();loadCatalysts();setInterval(loadCatalysts,10000);
 setInterval(loadSnapshot,12000);setInterval(loadPaper,30000);
 </script>
 </body>

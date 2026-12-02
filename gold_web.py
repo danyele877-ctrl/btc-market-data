@@ -96,6 +96,8 @@ def serve(root, port=8080):
                     ledger = json.loads((root/"paper_ledger.json").read_text())
                     data = performance_report(ledger.values(), period, time.time(), funding=load(root/"funding_costs.json"))
                     payload = json.dumps(data, separators=(",", ":"), allow_nan=False).encode()
+                elif path == "/catalysts.json":
+                    payload = (root/"catalysts.json").read_bytes()
                 elif path == "/research.json":
                     payload = (root/"research_view.json").read_bytes()
                 elif path == "/paper.json":
