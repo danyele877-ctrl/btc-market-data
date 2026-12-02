@@ -45,6 +45,28 @@ class LiveRadarTests(unittest.TestCase):
 
 
 class LiveRadarRefreshTests(unittest.IsolatedAsyncioTestCase):
+    async def test_waits_for_boundary_only_before_copying_lagging_collector_cache(self):
+        from unittest.mock import AsyncMock
+
+        feed = Mock()
+        feed.state = {"instruments": {}}
+        feed.health.return_value = {"websocket_connected": True}
+        radar = LiveRadar(feed)
+        reference = datetime(2026, 12, 2, 21, 35, 3, tzinfo=timezone.utc)
+        async def receive_bar(_delay):
+            feed.state["instruments"]["ZEC-USDC"] = {"5m": [{"ts_ms": 1796247000000}]}
+        with (
+            patch("live_radar.datetime") as clock,
+            patch("live_radar.websocket_window_ready", return_value=True),
+            patch("live_radar.asyncio.sleep", new_callable=AsyncMock, side_effect=receive_bar) as sleep,
+            patch("live_radar.collect_rest_snapshot", side_effect=RuntimeError("captured arguments")) as collect,
+        ):
+            clock.now.return_value = reference
+            with self.assertRaisesRegex(RuntimeError, "captured arguments"):
+                await radar.refresh()
+        sleep.assert_awaited_once_with(2)
+        self.assertEqual(collect.call_args.kwargs["live_instruments"], feed.state["instruments"])
+
     async def test_retries_quality_failure_until_engine_ready_in_same_slot(self):
         feed = Mock()
         feed.state = {"instruments": {}}
