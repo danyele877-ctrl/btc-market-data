@@ -57,6 +57,65 @@ class CandleAlignmentTests(unittest.TestCase):
                     self.assertEqual(record["newest_completed_at"] == spot["newest_completed_at"], lag == 1)
 
 
+class LiveCandleCatchupTests(unittest.TestCase):
+    close = datetime(2026, 12, 2, 21, 35, tzinfo=timezone.utc)
+
+    def series(self, bar, lag=0):
+        seconds = {"1m": 60, "5m": 300, "15m": 900, "1H": 3600, "4H": 14400}[bar]
+        boundary = int(self.close.timestamp()) // seconds * seconds - lag * seconds
+        return [
+            {
+                "ts_ms": (boundary - (200 - index) * seconds) * 1000,
+                "completed_at": datetime.fromtimestamp(
+                    boundary - (199 - index) * seconds, timezone.utc,
+                ).isoformat(),
+            }
+            for index in range(200)
+        ]
+
+    def collector_cache(self):
+        return {
+            market: {bar: self.series(bar, lag=int(market == "ZEC-USDC" and bar == "5m"))
+                     for bar in ("1m", "5m", "15m", "1H", "4H")}
+            for market in capture.HISTORY_MARKETS
+        }
+
+    def test_live_snapshot_recovers_only_the_lagging_market_and_bar(self):
+        reference = self.close.replace(second=6)
+        cache = self.collector_cache()
+        fetched = {"bars": {"5m": {"candles": self.series("5m"), "ready_200": True,
+                                  "gap_count": 0, "count": 200,
+                                  "newest_completed_at": self.close.isoformat()}}}
+        with (
+            patch("capture_render_feed.datetime", wraps=datetime) as clock,
+            patch("capture_render_feed.get_url", return_value={}),
+            patch("capture_render_feed.get_okx_xperp_history", return_value=fetched) as history,
+        ):
+            clock.now.return_value = reference
+            snapshot, _ = capture.collect_rest_snapshot(live_instruments=cache)
+        history.assert_called_once_with("ZEC-USDC", bars=("5m",), previous={"5m": cache["ZEC-USDC"]["5m"]})
+        streams = snapshot["healthz"]["payload"]["streams"]
+        for market in capture.HISTORY_MARKETS:
+            self.assertEqual(streams[f"{market}:5m"]["last_completed_at"], self.close.isoformat())
+        self.assertEqual(streams["ZEC-USDC:5m"]["source"], "OKX_EEA_REST")
+        self.assertEqual(streams["BTC-USDC:5m"]["source"], capture.COLLECTOR_HISTORY)
+
+    def test_no_rest_before_grace_or_when_all_streams_match(self):
+        cache = self.collector_cache()
+        with patch("capture_render_feed.get_okx_xperp_history") as history:
+            capture.refresh_lagging_intraday_histories(capture.collector_histories(cache), self.close.replace(second=4))
+            cache["ZEC-USDC"]["5m"] = self.series("5m")
+            capture.refresh_lagging_intraday_histories(capture.collector_histories(cache), self.close.replace(second=5))
+        history.assert_not_called()
+
+    def test_rest_that_is_still_behind_does_not_replace_collector_records(self):
+        histories = capture.collector_histories(self.collector_cache())
+        original = histories["ZEC-USDC"]["bars"]["5m"]
+        with patch("capture_render_feed.get_okx_xperp_history", return_value={"bars": {"5m": original}}):
+            capture.refresh_lagging_intraday_histories(histories, self.close.replace(second=8))
+        self.assertIs(histories["ZEC-USDC"]["bars"]["5m"], original)
+
+
 class CandleRolloverTests(unittest.TestCase):
     def test_retry_targets_next_real_close_without_extending_candle_freshness(self):
         streams = {

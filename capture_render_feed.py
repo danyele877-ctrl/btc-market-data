@@ -679,6 +679,49 @@ def collector_histories(instruments):
     return histories
 
 
+CANDLE_CLOSE_GRACE_SECONDS = 5
+INTRADAY_CLOSE_SECONDS = {"1m": 60, "5m": 300}
+
+
+def refresh_lagging_intraday_histories(histories, reference):
+    """Fill a missed closed candle without refetching healthy streams."""
+    expected = {
+        bar: (int(reference.timestamp()) - CANDLE_CLOSE_GRACE_SECONDS) // seconds * seconds * 1000
+        for bar, seconds in INTRADAY_CLOSE_SECONDS.items()
+    }
+
+    def latest_close(rows, bar):
+        return rows[-1]["ts_ms"] + INTRADAY_CLOSE_SECONDS[bar] * 1000 if rows else None
+
+    lagging = {}
+    for market, history in histories.items():
+        records = history["bars"]
+        bars = tuple(
+            bar for bar in INTRADAY_CLOSE_SECONDS
+            if records[bar]["candles"] and latest_close(records[bar]["candles"], bar) < expected[bar]
+        )
+        if bars:
+            lagging[market] = bars
+    if not lagging:
+        return
+
+    with ThreadPoolExecutor(max_workers=len(lagging)) as executor:
+        pending = {
+            market: executor.submit(
+                get_okx_xperp_history, HISTORY_MARKETS[market], bars=bars,
+                previous={bar: histories[market]["bars"][bar]["candles"] for bar in bars},
+            )
+            for market, bars in lagging.items()
+        }
+        for market, future in pending.items():
+            refreshed = future.result()["bars"]
+            for bar in lagging[market]:
+                record = refreshed[bar]
+                close = latest_close(record["candles"], bar)
+                if record["ready_200"] and close is not None and close >= expected[bar]:
+                    histories[market]["bars"][bar] = {**record, "source": "OKX_EEA_REST"}
+
+
 def collect_rest_snapshot(cached_instruments=None, *, live_instruments=None):
     source_mode = REST_MODE
     # This is a pull snapshot, not a daemon. Every market and timeframe comes
@@ -741,32 +784,7 @@ def collect_rest_snapshot(cached_instruments=None, *, live_instruments=None):
     with ThreadPoolExecutor(max_workers=4) as executor:
         okx_market = dict(zip(urls, executor.map(get_url, urls.values())))
 
-    check_time = datetime.now(timezone.utc)
-    refresh = []
-    for bar, interval_seconds in (("1m", 60), ("5m", 300)):
-        latest_expected = (int(check_time.timestamp()) - 5) // interval_seconds * interval_seconds
-        if any(
-            history["bars"][bar]["candles"]
-            and history["bars"][bar]["candles"][-1]["ts_ms"] // 1000 + interval_seconds < latest_expected
-            for history in histories.values()
-        ):
-            refresh.append(bar)
-    if refresh and live_instruments is None:
-        with ThreadPoolExecutor(max_workers=len(HISTORY_MARKETS)) as executor:
-            pending = {
-                market: executor.submit(
-                    get_okx_xperp_history, inst_id, bars=refresh,
-                    previous={bar: histories[market]["bars"][bar]["candles"] for bar in refresh},
-                )
-                for market, inst_id in HISTORY_MARKETS.items()
-            }
-            for market, future in pending.items():
-                for bar, record in future.result()["bars"].items():
-                    original = histories[market]["bars"][bar]
-                    if record["ready_200"] and (
-                        not original["ready_200"] or record["newest_completed_at"] >= original["newest_completed_at"]
-                    ):
-                        histories[market]["bars"][bar] = record
+    refresh_lagging_intraday_histories(histories, datetime.now(timezone.utc))
     align_intraday_histories(histories)
     okx_history = {
         market: {
@@ -808,7 +826,7 @@ def collect_rest_snapshot(cached_instruments=None, *, live_instruments=None):
                 "age_seconds": round(age, 1) if age is not None else None,
                 "stale_after_seconds": HISTORY_MAX_AGE_SECONDS[bar],
                 "stale": age is None or age < -60 or age > HISTORY_MAX_AGE_SECONDS[bar],
-                "source": "OKX_EEA_REST",
+                "source": record.get("source", "OKX_EEA_REST"),
             }
     captured_at = now()
     health = {

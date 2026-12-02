@@ -5,7 +5,9 @@ from datetime import datetime, timezone
 from math import isfinite
 
 from build_radar_snapshot import build_snapshot, candle_tail
-from capture_render_feed import HYBRID_MODE, collect_rest_snapshot, now, websocket_window_ready
+from capture_render_feed import (
+    CANDLE_CLOSE_GRACE_SECONDS, HISTORY_MARKETS, HYBRID_MODE, collect_rest_snapshot, now, websocket_window_ready,
+)
 from render_bridge_publication import BTC_ID, ZEC_SPOT_ID, _timestamp, build_compact_alert
 from telegram_alert import TelegramAlert
 from zec_continuation_shadow import continuation_candidate
@@ -119,6 +121,15 @@ class LiveRadar:
                 return
         elif slot == self.completed_slot or offset > 150:
             return
+        if not diagnostic and offset < CANDLE_CLOSE_GRACE_SECONDS:
+            expected_close = slot * 300_000
+            instruments = self.feed.state["instruments"]
+            for market in HISTORY_MARKETS:
+                rows = instruments.get(market, {}).get("5m", ())
+                if not rows or rows[-1]["ts_ms"] + 300_000 != expected_close:
+                    # Give the collector time to receive the boundary before copying its cache.
+                    await asyncio.sleep(CANDLE_CLOSE_GRACE_SECONDS - offset)
+                    break
         # Copy the candle lists on the event loop; the builder validates them
         # and REST supplies independent ticker and derivatives context.
         cache = {
