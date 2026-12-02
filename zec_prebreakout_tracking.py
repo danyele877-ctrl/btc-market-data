@@ -3,6 +3,8 @@
 import json
 from math import ceil, floor
 
+from zec_continuation_shadow import continuation_result
+
 
 def ensure_table(db):
     db.execute("""CREATE TABLE IF NOT EXISTS zec_prebreakout_notices (
@@ -33,11 +35,14 @@ def outcome(observation, accepted_at, minutes, bars):
     return {"status": "no_touch"}
 
 
-def update_notices(db, param, bars):
+def update_notices(db, param, bars, *, continuation=False):
     ensure_table(db)
     latest = max(bars, default=0)
-    notices = db.execute("""SELECT slot, accepted_at, payload, outcome_5m, outcome_15m
-        FROM zec_prebreakout_notices ORDER BY accepted_at DESC LIMIT 100""").fetchall()
+    boundary = -5 * 10**11
+    comparison = "<=" if continuation else ">"
+    notices = db.execute(f"""SELECT slot, accepted_at, payload, outcome_5m, outcome_15m
+        FROM zec_prebreakout_notices WHERE slot {comparison} {param}
+        ORDER BY accepted_at DESC LIMIT 100""", (boundary,)).fetchall()
     records = []
     for slot, accepted_at, payload, saved_5m, saved_15m in notices:
         observation = json.loads(payload)
@@ -45,7 +50,8 @@ def update_notices(db, param, bars):
         for horizon, saved in ((5, saved_5m), (15, saved_15m)):
             result = json.loads(saved) if saved else None
             if result is None and latest >= accepted_at + horizon * 60:
-                candidate = outcome(observation, accepted_at, horizon, bars)
+                evaluator = continuation_result if continuation else outcome
+                candidate = evaluator(observation, accepted_at, horizon, bars)
                 if candidate["status"] != "missing_data" or latest >= accepted_at + horizon * 60 + 300:
                     column = f"outcome_{horizon}m"
                     db.execute(f"UPDATE zec_prebreakout_notices SET {column}={param} "

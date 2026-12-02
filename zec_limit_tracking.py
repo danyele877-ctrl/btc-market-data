@@ -250,14 +250,17 @@ def live_prebreakout(now, closed, minutes, health):
     invalidation = round(plan["quote"] - sign * setup["typical_range"] / 2, 2)
     if invalidation <= 0 or sign * (plan["quote"] - invalidation) <= 0:
         return None
-    cutoff_ms = int(plan["signal_at"] * 1000)
-    deltas = [trade["delta_contracts"] for trade in events
-              if cutoff_ms - 60_000 < trade["ts_ms"] <= cutoff_ms]
-    buys = sum(delta for delta in deltas if delta > 0)
-    sells = -sum(delta for delta in deltas if delta < 0)
     return {"side": plan["side"], "observed_at": plan["signal_at"], "price": plan["quote"],
             "level": level, "invalidation": invalidation,
-            "taker_flow_60s": {"buy_contracts": buys, "sell_contracts": sells}}
+            "taker_flow_60s": taker_flow_60s(plan["signal_at"], events)}
+
+
+def taker_flow_60s(observed_at, trades):
+    cutoff_ms = int(observed_at * 1000)
+    deltas = [trade["delta_contracts"] for trade in trades
+              if cutoff_ms - 60_000 < trade["ts_ms"] <= cutoff_ms]
+    return {"buy_contracts": sum(delta for delta in deltas if delta > 0),
+            "sell_contracts": -sum(delta for delta in deltas if delta < 0)}
 
 
 def directional_moves(plan, bars):
@@ -296,6 +299,50 @@ def snapshot_moves(plan, outcome, bars):
     return True
 
 
+def short_limit_comparison(trials):
+    """Summarize non-overlapping, prospective BASELINE/FAR pairs with strict fills."""
+    variants = ("BASELINE", "SHADOW_FAR")
+    stats = {variant: {"fills": 0, "tp1": 0, "stops": 0, "net_r": 0.0} for variant in variants}
+    count = excluded = overlapping = 0
+    available_at = 0
+    for row in reversed(trials):
+        plans = {p["variant"]: p for p in row["plans"] if p.get("prospective_short_comparison")}
+        if not all(v in plans for v in variants):
+            continue
+        outcomes = {p["variant"]: o for p, o in zip(row["plans"], row["outcomes"] or ())}
+        if not outcomes or any(outcomes.get(v, {}).get("short_comparison_net_r") is None for v in variants):
+            excluded += 1
+            continue
+        if plans["BASELINE"]["signal_at"] < available_at:
+            overlapping += 1
+            continue
+        count += 1
+        available_at = max(plans[v]["outcome_by"] for v in variants)
+        for v in variants:
+            outcome = outcomes[v]
+            stats[v]["fills"] += int(outcome.get("short_comparison_filled", False))
+            stats[v]["tp1"] += int(outcome["short_comparison_status"] == "tp1")
+            stats[v]["stops"] += int(outcome["short_comparison_status"] == "stop")
+            stats[v]["net_r"] += outcome["short_comparison_net_r"]
+    for result in stats.values():
+        result["net_r"] = round(result["net_r"], 4)
+    return {"pairs": count, "pending_or_unscored": excluded, "overlapping": overlapping, "variants": stats}
+
+
+def finalize_trial(plan, bars):
+    if plan["reason"]:
+        return {"status": "blocked"}
+    outcome = simulate(plan, bars)
+    outcome["strict_status"] = simulate(plan, bars, strict=True)["status"]
+    if plan.get("prospective_short_comparison"):
+        risk = abs(plan["entry"] - plan["stop"])
+        strict = simulate({**plan, "reference_risk": risk}, bars, strict=True)
+        outcome.update(short_comparison_status=strict["status"],
+                       short_comparison_net_r=strict.get("net_equal_risk_r_with_slippage"),
+                       short_comparison_filled=strict.get("filled", False))
+    return outcome
+
+
 class LimitTracker:
     def __init__(self, connect, *, prebreakout_only=False):
         self.connect = connect
@@ -326,8 +373,10 @@ class LimitTracker:
                 continue
         with self.connect() as (db, p):
             prebreakouts = update_notices(db, p, bars)
+            continuations = update_notices(db, p, bars, continuation=True)
             if self.prebreakout_only:
-                self.state = {"status": "ok", "records": [], "prebreakout_notices": prebreakouts}
+                self.state = {"status": "ok", "records": [], "prebreakout_notices": prebreakouts,
+                              "continuation_notices": continuations}
                 return
             db.execute("""CREATE TABLE IF NOT EXISTS zec_limit_trials (
                 slot BIGINT PRIMARY KEY, due BIGINT NOT NULL, plans TEXT NOT NULL, outcomes TEXT
@@ -338,6 +387,9 @@ class LimitTracker:
                 side = None
             if side in ("LONG", "SHORT") and slot is not None:
                 plans = compact.get("limit_plans") or build_limit_plans(compact, slot, candles)
+                if side == "SHORT":
+                    plans = [{**plan, "prospective_short_comparison": True}
+                             if plan["variant"] in ("BASELINE", "SHADOW_FAR") else plan for plan in plans]
                 db.execute(f"INSERT INTO zec_limit_trials VALUES ({p},{p},{p},NULL) ON CONFLICT DO NOTHING",
                            (slot, ceil(plans[0]["outcome_by"]) + 60, json.dumps(plans)))
             if bars:
@@ -345,8 +397,7 @@ class LimitTracker:
                                  (int(max(bars)),)).fetchall()
                 for key, payload in due:
                     plans = json.loads(payload)
-                    outcomes = [{**simulate(plan, bars), "strict_status": simulate(plan, bars, strict=True)["status"]}
-                                if not plan["reason"] else {"status": "blocked"} for plan in plans]
+                    outcomes = [finalize_trial(plan, bars) for plan in plans]
                     for plan, outcome in zip(plans, outcomes):
                         if plan.get("variant") == "BASELINE":
                             snapshot_moves(plan, outcome, bars)
@@ -417,6 +468,7 @@ class LimitTracker:
                                        (json.dumps(outcomes), key, saved))
                 recent.append({"plans": plans, "outcomes": outcomes})
         self.state = {"status": "ok", "records": recent, "shadow_records": recent_shadow,
-            "prebreakout_notices": prebreakouts,
+            "prebreakout_notices": prebreakouts, "continuation_notices": continuations,
+            "short_limit_comparison": short_limit_comparison(recent),
             "macro_records": [{"event_id": event_id, "phase": phase, "observation": json.loads(payload)}
                               for event_id, phase, payload in recent_macro]}

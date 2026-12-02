@@ -8,9 +8,11 @@ from build_radar_snapshot import build_snapshot, candle_tail
 from capture_render_feed import HYBRID_MODE, collect_rest_snapshot, now, websocket_window_ready
 from render_bridge_publication import BTC_ID, ZEC_SPOT_ID, _timestamp, build_compact_alert
 from telegram_alert import TelegramAlert
+from zec_continuation_shadow import continuation_candidate
 from zec_impulse_shadow import first_impulse
 from zec_limit_tracking import (
     LimitTracker, build_limit_plans, live_prebreakout, shadow_live_plan, shadow_microstructure, shadow_prebreakout,
+    taker_flow_60s,
 )
 from zec_macro_shadow import live_macro_context
 from zec_sec_news import StrategyNews, market_reactions
@@ -187,7 +189,14 @@ class LiveRadar:
                 zec = instruments.get("ZEC-USD_UM_XPERP", {})
                 health = self.feed.microstructure_health()
                 now = datetime.now(timezone.utc)
-                notice = live_prebreakout(now, zec.get("5m", ()), zec.get("1m", ()), health)
+                minutes = zec.get("1m", ())
+                notice = live_prebreakout(now, zec.get("5m", ()), minutes, health)
+                if notice is None:
+                    candidate = continuation_candidate(now, minutes, health.get("trade_events", ()))
+                    if candidate and shadow_microstructure(health, candidate["side"])["aligned"]:
+                        notice = candidate
+                        notice["taker_flow_60s"] = taker_flow_60s(
+                            notice["observed_at"], health.get("trade_events", ()))
                 if notice:
                     notice["zec_btc_relative_pct"] = relative_spot_context(instruments, now)
                     await asyncio.to_thread(self.telegram.publish_prebreakout, notice, now)
