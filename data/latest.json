@@ -1,42 +1,42 @@
 {
   "schema_version": 3,
-  "generated_at": "2026-12-02T21:49:20.443329+00:00",
+  "generated_at": "2026-12-02T21:49:59.372564+00:00",
   "asset": "BTC",
-  "collection_duration_ms": 1302,
+  "collection_duration_ms": 1263,
   "sources": {
     "binance_spot": {
       "status": "ok",
-      "retrieved_at": "2026-12-02T21:49:19.738631+00:00",
-      "latency_ms": 597,
+      "retrieved_at": "2026-12-02T21:49:58.713174+00:00",
+      "latency_ms": 603,
       "endpoint": "https://data-api.binance.vision/api/v3/ticker/24hr?symbol=BTCUSDT",
       "data": {
         "symbol": "BTCUSDT",
-        "priceChange": "-1197.84000000",
-        "priceChangePercent": "-1.983",
-        "weightedAvgPrice": "59788.03346014",
-        "prevClosePrice": "60396.01000000",
-        "lastPrice": "59198.17000000",
-        "lastQty": "0.01460000",
-        "bidPrice": "59198.16000000",
-        "bidQty": "3.97424000",
-        "askPrice": "59198.17000000",
-        "askQty": "1.67068000",
-        "openPrice": "60396.01000000",
+        "priceChange": "-1132.91000000",
+        "priceChangePercent": "-1.876",
+        "weightedAvgPrice": "59787.61453063",
+        "prevClosePrice": "60379.05000000",
+        "lastPrice": "59246.13000000",
+        "lastQty": "0.03470000",
+        "bidPrice": "59246.12000000",
+        "bidQty": "5.74099000",
+        "askPrice": "59246.13000000",
+        "askQty": "0.38583000",
+        "openPrice": "60379.04000000",
         "highPrice": "60751.05000000",
         "lowPrice": "58973.42000000",
-        "volume": "17959.52160000",
-        "quoteVolume": "1073764478.34883190",
-        "openTime": 1796161759007,
-        "closeTime": 1796248159007,
-        "firstId": 6939153385,
-        "lastId": 6943693931,
-        "count": 4540547
+        "volume": "17970.29282000",
+        "quoteVolume": "1074400940.12472680",
+        "openTime": 1796161798010,
+        "closeTime": 1796248198010,
+        "firstId": 6939154006,
+        "lastId": 6943697275,
+        "count": 4543270
       }
     },
     "okx_spot": {
       "status": "ok",
-      "retrieved_at": "2026-12-02T21:49:19.448006+00:00",
-      "latency_ms": 305,
+      "retrieved_at": "2026-12-02T21:49:58.304374+00:00",
+      "latency_ms": 194,
       "endpoint": "https://www.okx.com/api/v5/market/ticker?instId=BTC-USDT",
       "data": {
         "code": "0",
@@ -44,18 +44,18 @@
           {
             "instType": "SPOT",
             "instId": "BTC-USDT",
-            "last": "59199.9",
-            "lastSz": "0.00047533",
-            "askPx": "59196.3",
-            "askSz": "0.81402457",
-            "bidPx": "59196.2",
-            "bidSz": "0.33806265",
+            "last": "59245.1",
+            "lastSz": "0.00001",
+            "askPx": "59247",
+            "askSz": "0.06701999",
+            "bidPx": "59245",
+            "bidSz": "0.172373",
             "open24h": "60377.3",
             "high24h": "60746.7",
             "low24h": "58962.3",
-            "volCcy24h": "324461977.25232027",
-            "vol24h": "5428.76195492",
-            "ts": "1796248158766",
+            "volCcy24h": "324570694.850718303",
+            "vol24h": "5430.59763134",
+            "ts": "1796248197653",
             "sodUtc0": "59693",
             "sodUtc8": "59701.6"
           }
@@ -65,8 +65,8 @@
     },
     "okx_futures_ticker": {
       "status": "ok",
-      "retrieved_at": "2026-12-02T21:49:19.451115+00:00",
-      "latency_ms": 308,
+      "retrieved_at": "2026-12-02T21:49:58.297926+00:00",
+      "latency_ms": 187,
       "endpoint": "https://www.okx.com/api/v5/market/ticker?instId=BTC-USDT-SWAP",
       "data": {
         "code": "0",
@@ -74,18 +74,18 @@
           {
             "instType": "SWAP",
             "instId": "BTC-USDT-SWAP",
-            "last": "59174.1",
-            "lastSz": "8.5",
-            "askPx": "59174.1",
-            "askSz": "829.1",
-            "bidPx": "59174",
-            "bidSz": "635.18",
+            "last": "59222.5",
+            "lastSz": "0.04",
+            "askPx": "59222.6",
+            "askSz": "308.79",
+            "bidPx": "59222.5",
+            "bidSz": "665.15",
             "open24h": "60354.1",
             "high24h": "60728.6",
             "low24h": "58931.6",
-            "volCcy24h": "93358.6896",
-            "vol24h": "9335868.96",
-            "ts": "1796248158565",
+            "volCcy24h": "93429.1798",
+            "vol24h": "9342917.98",
+            "ts": "1796248198019",
             "sodUtc0": "59672.9",
             "sodUtc8": "59671.8"
           }
@@ -95,8 +95,8 @@
     },
     "okx_funding": {
       "status": "ok",
-      "retrieved_at": "2026-12-02T21:49:19.447001+00:00",
-      "latency_ms": 304,
+      "retrieved_at": "2026-12-02T21:49:58.312890+00:00",
+      "latency_ms": 201,
       "endpoint": "https://www.okx.com/api/v5/public/funding-rate?instId=BTC-USDT-SWAP",
       "data": {
         "code": "0",
@@ -126,8 +126,8 @@
     },
     "okx_open_interest": {
       "status": "ok",
-      "retrieved_at": "2026-12-02T21:49:19.458861+00:00",
-      "latency_ms": 312,
+      "retrieved_at": "2026-12-02T21:49:58.314399+00:00",
+      "latency_ms": 202,
       "endpoint": "https://www.okx.com/api/v5/public/open-interest?instType=SWAP&instId=BTC-USDT-SWAP",
       "data": {
         "code": "0",
@@ -135,10 +135,10 @@
           {
             "instId": "BTC-USDT-SWAP",
             "instType": "SWAP",
-            "oi": "3359136.81000001589",
-            "oiCcy": "33591.3681000001589",
-            "oiUsd": "1986899190.88371939879199",
-            "ts": "1796248159378"
+            "oi": "3359856.7400000164",
+            "oiCcy": "33598.567400000164",
+            "oiUsd": "1988947833.8047697083736",
+            "ts": "1796248198231"
           }
         ],
         "msg": ""
@@ -146,8 +146,8 @@
     },
     "deribit_btc_perpetual": {
       "status": "ok",
-      "retrieved_at": "2026-12-02T21:49:19.305681+00:00",
-      "latency_ms": 157,
+      "retrieved_at": "2026-12-02T21:49:58.267513+00:00",
+      "latency_ms": 148,
       "endpoint": "https://www.deribit.com/api/v2/public/get_book_summary_by_instrument?instrument_name=BTC-PERPETUAL",
       "data": {
         "jsonrpc": "2.0",
@@ -155,41 +155,41 @@
           {
             "high": 60702.0,
             "low": 58901.0,
-            "last": 59123.5,
+            "last": 59174.0,
             "instrument_name": "BTC-PERPETUAL",
-            "bid_price": 59123.5,
-            "ask_price": 59124.0,
+            "bid_price": 59176.5,
+            "ask_price": 59177.0,
             "open_interest": 806988840,
-            "mark_price": 59124.64,
-            "creation_timestamp": 1796248159249,
+            "mark_price": 59175.93,
+            "creation_timestamp": 1796248198204,
             "current_funding": 0.0,
-            "estimated_delivery_price": 59121.54,
+            "estimated_delivery_price": 59172.51,
             "funding_8h": 1.121e-05,
-            "price_change": -2.0347,
-            "volume": 33609.60061432,
+            "price_change": -1.9511,
+            "volume": 33627.25390537,
             "base_currency": "BTC",
             "quote_currency": "USD",
             "volume_delayed": 0.0,
-            "volume_realtime": 33609.60061432,
+            "volume_realtime": 33627.25390537,
             "volume_delayed_usd": 0.0,
-            "volume_realtime_usd": 2007780650.0,
-            "volume_usd": 2007780650.0,
+            "volume_realtime_usd": 2008824700.0,
+            "volume_usd": 2008824700.0,
             "volume_delayed_notional": 0.0,
-            "volume_notional": 2007780650.0,
-            "volume_realtime_notional": 2007780650.0,
-            "mid_price": 59123.75
+            "volume_notional": 2008824700.0,
+            "volume_realtime_notional": 2008824700.0,
+            "mid_price": 59176.75
           }
         ],
-        "usIn": 1796248159248921,
-        "usOut": 1796248159249154,
-        "usDiff": 233,
+        "usIn": 1796248198204135,
+        "usOut": 1796248198204373,
+        "usDiff": 238,
         "testnet": false
       }
     },
     "edge_funding_all_exchanges": {
       "status": "ok",
-      "retrieved_at": "2026-12-02T21:49:20.249413+00:00",
-      "latency_ms": 1100,
+      "retrieved_at": "2026-12-02T21:49:59.267551+00:00",
+      "latency_ms": 1147,
       "endpoint": "https://edgeornot.com/api/funding",
       "data": {
         "pairs": [
@@ -9577,8 +9577,8 @@
     },
     "swole_funding_btc_1d": {
       "status": "ok",
-      "retrieved_at": "2026-12-02T21:49:19.809492+00:00",
-      "latency_ms": 659,
+      "retrieved_at": "2026-12-02T21:49:58.689226+00:00",
+      "latency_ms": 568,
       "endpoint": "https://swolecharts.com/api/series/funding?base=BTC&range=1d&step=1h",
       "data": {
         "metric": "funding",
@@ -9653,8 +9653,8 @@
     },
     "swole_open_interest_btc_1d": {
       "status": "ok",
-      "retrieved_at": "2026-12-02T21:49:19.720469+00:00",
-      "latency_ms": 568,
+      "retrieved_at": "2026-12-02T21:49:58.721651+00:00",
+      "latency_ms": 591,
       "endpoint": "https://swolecharts.com/api/series/oi?base=BTC&range=1d&step=1h",
       "data": {
         "metric": "oi",
@@ -9729,8 +9729,8 @@
     },
     "swole_liquidations_btc_1d": {
       "status": "ok",
-      "retrieved_at": "2026-12-02T21:49:19.826796+00:00",
-      "latency_ms": 674,
+      "retrieved_at": "2026-12-02T21:49:58.692702+00:00",
+      "latency_ms": 562,
       "endpoint": "https://swolecharts.com/api/series/liquidations?base=BTC&range=1d&step=1h",
       "data": {
         "metric": "liquidations",
@@ -9833,8 +9833,8 @@
     },
     "swole_btc_snapshot": {
       "status": "ok",
-      "retrieved_at": "2026-12-02T21:49:19.981493+00:00",
-      "latency_ms": 829,
+      "retrieved_at": "2026-12-02T21:49:59.371684+00:00",
+      "latency_ms": 1240,
       "endpoint": "https://swolecharts.com/api/coin/BTC",
       "data": {
         "long_short": {
@@ -18002,20 +18002,20 @@
             ]
           }
         },
-        "server_ts": 1796248159607,
+        "server_ts": 1796248185170,
         "uptime_since": 1791290081265,
         "market": {
           "base": "BTC",
           "cat": [
             "layer-1"
           ],
-          "oi_1h": -0.012532107035642004,
-          "oi_4h": -0.008884636741624097,
-          "oi_24h": -0.004273141760928856,
-          "perp_vol24h": 30303387140.057884,
-          "spot_vol24h": 2168988067.896365,
-          "oi_usd": 16661101861.685438,
-          "funding_avg": 7.050584012242538e-05,
+          "oi_1h": -0.011903829693710177,
+          "oi_4h": -0.00825403869341168,
+          "oi_24h": -0.003639609644855102,
+          "perp_vol24h": 30698936468.72058,
+          "spot_vol24h": 2168909954.1040516,
+          "oi_usd": 16671702502.84643,
+          "funding_avg": 7.090262258906402e-05,
           "funding_spread": 8.7e-05,
           "venues": [
             "aster",
@@ -18029,9 +18029,7 @@
             "lighter",
             "mexc"
           ],
-          "stale_venues": [
-            "aster"
-          ],
+          "stale_venues": [],
           "perps": [
             {
               "venue": "binance",
@@ -18040,14 +18038,14 @@
               "price": 59129.5,
               "price_ts": 1796248080.0,
               "vol24h": 9890112342.55,
-              "funding": 8.713e-05,
-              "oi_usd": 6157876022.157,
+              "funding": 8.791e-05,
+              "oi_usd": 6162531227.28992,
               "px_1h": -0.011315715843845164,
               "px_4h": -0.007878265167677867,
               "px_24h": -0.021867769033395934,
-              "oi_1h": -0.012404308904856332,
-              "oi_4h": -0.009918380197850074,
-              "oi_24h": -0.0031182748857947473,
+              "oi_1h": -0.011657710481326244,
+              "oi_4h": -0.009169902472425218,
+              "oi_24h": -0.0023646564454481434,
               "url": "https://www.binance.com/en/futures/BTCUSDT",
               "hip3": false,
               "stale": false,
@@ -18085,15 +18083,15 @@
               "quote": "USDT",
               "price": 59126.5,
               "price_ts": 1796248080.0,
-              "vol24h": 4454823864.5931,
+              "vol24h": 4456711622.0517,
               "funding": 6.266e-05,
-              "oi_usd": 2077112078.21,
+              "oi_usd": 2078528492.77,
               "px_1h": -0.011176348366946143,
               "px_4h": -0.007731317384198411,
               "px_24h": -0.021773328625586563,
-              "oi_1h": -0.011333383568157718,
-              "oi_4h": 0.0010783313788347293,
-              "oi_24h": -0.02208318921588237,
+              "oi_1h": -0.010659196650085079,
+              "oi_4h": 0.0017609820355519723,
+              "oi_24h": -0.02141633275503263,
               "url": "https://www.bybit.com/trade/usdt/BTCUSDT?affiliate_id=932&group_id=4043&group_type=1",
               "hip3": false,
               "stale": false,
@@ -18106,17 +18104,17 @@
               "venue": "gate",
               "symbol": "BTC_USDT",
               "quote": "USDT",
-              "price": 59140.6,
+              "price": 59177.2,
               "price_ts": null,
-              "vol24h": 3461243615.0,
+              "vol24h": 3461864934.0,
               "funding": 7.57e-05,
-              "oi_usd": 1919400892.7921402,
+              "oi_usd": 1920546613.0379999,
               "px_1h": -0.008343907725368638,
               "px_4h": -0.005653389647044205,
               "px_24h": -0.019110448403629743,
-              "oi_1h": -0.032176347725487386,
-              "oi_4h": -0.02839497883608033,
-              "oi_24h": 0.0633661387016835,
+              "oi_1h": -0.03159863873462643,
+              "oi_4h": -0.027815012687316565,
+              "oi_24h": 0.06400087848869052,
               "url": "https://www.gate.com/futures/USDT/BTC_USDT",
               "hip3": false,
               "stale": false,
@@ -18132,14 +18130,14 @@
               "price": 59066.1,
               "price_ts": 1796248080.0,
               "vol24h": 2236765248.4,
-              "funding": 4.412e-05,
-              "oi_usd": 1604229712.1443002,
+              "funding": 4.497e-05,
+              "oi_usd": 1605824111.7752988,
               "px_1h": -0.01120276689388644,
               "px_4h": -0.007839494017715332,
               "px_24h": -0.022050248421960572,
-              "oi_1h": -0.011813345046484902,
-              "oi_4h": -0.0065546201016813965,
-              "oi_24h": 0.0020844626836895586,
+              "oi_1h": -0.010831213606025791,
+              "oi_4h": -0.005567262159650865,
+              "oi_24h": 0.0030804067716447836,
               "url": "https://www.binance.com/en/futures/BTCUSDC",
               "hip3": false,
               "stale": false,
@@ -18152,17 +18150,17 @@
               "venue": "bitget",
               "symbol": "BTCUSDT",
               "quote": "USDT",
-              "price": 59127.5,
+              "price": 59168.6,
               "price_ts": null,
-              "vol24h": 2423345225.9822,
+              "vol24h": 2423801156.32589,
               "funding": 1.3e-05,
-              "oi_usd": 1109475005.672639,
+              "oi_usd": 1110288670.0447037,
               "px_1h": -0.01089392545061696,
               "px_4h": -0.00830068687805774,
               "px_24h": -0.021606591245608264,
-              "oi_1h": -0.000936466479348752,
-              "oi_4h": 0.003005541571926784,
-              "oi_24h": -0.0022763760766286723,
+              "oi_1h": -0.00020377543313443436,
+              "oi_4h": 0.0037411235994513348,
+              "oi_24h": -0.0015446676904070644,
               "url": "https://www.bitget.com/futures/usdt/BTCUSDT",
               "hip3": false,
               "stale": false,
@@ -18177,15 +18175,15 @@
               "quote": "USD",
               "price": 59131.0,
               "price_ts": 1796248080.0,
-              "vol24h": 2479322510.318724,
-              "funding": 7.58488e-05,
-              "oi_usd": 1053413196.79729,
+              "vol24h": 2481776633.9027224,
+              "funding": 7.62392e-05,
+              "oi_usd": 1053122065.5282,
               "px_1h": -0.011259110329228439,
               "px_4h": -0.008034828797633287,
               "px_24h": -0.021700208879015914,
-              "oi_1h": -0.011318117612198031,
-              "oi_4h": -0.005219655370957366,
-              "oi_24h": -0.010589339351482652,
+              "oi_1h": -0.01159135912086795,
+              "oi_4h": -0.00549458230853328,
+              "oi_24h": -0.010862782272229587,
               "url": "https://app.hyperliquid.xyz/trade/BTC",
               "hip3": false,
               "stale": false,
@@ -18198,10 +18196,10 @@
               "venue": "binance",
               "symbol": "BTCUSD_PERP",
               "quote": "USD",
-              "price": 59049.0,
+              "price": 59092.11990846,
               "price_ts": null,
               "vol24h": 416566000.0,
-              "funding": 6.145e-05,
+              "funding": 6.133e-05,
               "oi_usd": 951274900.0,
               "px_1h": -0.010990438604279507,
               "px_4h": -0.008380769780340858,
@@ -18221,17 +18219,17 @@
               "venue": "kucoin",
               "symbol": "XBTUSDTM",
               "quote": "USDT",
-              "price": 59081.65,
+              "price": 59168.29,
               "price_ts": null,
-              "vol24h": 388695776.0186,
+              "vol24h": 388982454.6966,
               "funding": 5.6e-05,
-              "oi_usd": 619812296.77875,
+              "oi_usd": 620316210.5797,
               "px_1h": -0.011295527777093195,
               "px_4h": -0.008898935320958312,
               "px_24h": -0.022410686311727268,
-              "oi_1h": -0.005140998995531998,
-              "oi_4h": -0.02364483928353367,
-              "oi_24h": -0.08653718163294066,
+              "oi_1h": -0.004332168349204135,
+              "oi_4h": -0.02285105245053476,
+              "oi_24h": -0.08579452692405198,
               "url": "https://www.kucoin.com/trade/futures/XBTUSDTM",
               "hip3": false,
               "stale": false,
@@ -18244,23 +18242,21 @@
               "venue": "aster",
               "symbol": "BTCUSDT",
               "quote": "USDT",
-              "price": 59126.0,
+              "price": 59170.4,
               "price_ts": null,
-              "vol24h": 382039429.1,
-              "funding": 8.309e-05,
-              "oi_usd": 356964888.234,
+              "vol24h": 388464477.91,
+              "funding": 8.344e-05,
+              "oi_usd": 356971768.828,
               "px_1h": -0.009713355362729659,
               "px_4h": -0.007099481809224151,
               "px_24h": -0.020473185012800488,
-              "oi_1h": -0.01075914332124761,
-              "oi_4h": -0.006123258646547947,
-              "oi_24h": -0.022418468806133296,
+              "oi_1h": -0.010740075438306351,
+              "oi_4h": -0.006104101405685736,
+              "oi_24h": -0.022399625659819122,
               "url": "https://www.asterdex.com/en/trade/pro/futures/BTCUSDT",
               "hip3": false,
-              "stale": true,
-              "stale_fields": [
-                "vol24h"
-              ],
+              "stale": false,
+              "stale_fields": [],
               "oi_excluded": false,
               "funding_h": 8.0,
               "next_funding": 1796256000000
@@ -18269,17 +18265,17 @@
               "venue": "htx",
               "symbol": "BTC-USDT",
               "quote": "USDT",
-              "price": 59125.7,
+              "price": 59174.0,
               "price_ts": null,
-              "vol24h": 377525421.2504,
+              "vol24h": 377686893.982,
               "funding": 0.0001,
-              "oi_usd": 338405494.0974,
+              "oi_usd": 338666807.7312,
               "px_1h": -0.011808694457153601,
               "px_4h": -0.009185026356959058,
               "px_24h": -0.02211560149128977,
-              "oi_1h": -0.01174406161118502,
-              "oi_4h": -0.01027907996149191,
-              "oi_24h": -0.0634303096214135,
+              "oi_1h": -0.01098093939570921,
+              "oi_4h": -0.009514826500557572,
+              "oi_24h": -0.06270709905489324,
               "url": "https://www.htx.com/en-us/futures/linear_swap/exchange#contract_code=BTC-USDT&contract_type=swap&type=cross",
               "hip3": false,
               "stale": false,
@@ -18294,15 +18290,15 @@
               "quote": "USD",
               "price": 59045.3,
               "price_ts": 1796248080.0,
-              "vol24h": 165495434.0,
-              "funding": 9.982e-05,
-              "oi_usd": 279448795.0,
+              "vol24h": 165512806.0,
+              "funding": 0.0001,
+              "oi_usd": 279446399.0,
               "px_1h": -0.011269661507487094,
               "px_4h": -0.007939073168760857,
               "px_24h": -0.022171337547911785,
-              "oi_1h": 0.0005626931772155785,
-              "oi_4h": 0.002607835664630631,
-              "oi_24h": -0.007536892165000086,
+              "oi_1h": 0.0005541143310878738,
+              "oi_4h": 0.0025992392834071065,
+              "oi_24h": -0.007545401565108079,
               "url": "https://www.bybit.com/trade/inverse/BTCUSD?affiliate_id=932&group_id=4043&group_type=1",
               "hip3": false,
               "stale": false,
@@ -18315,17 +18311,17 @@
               "venue": "lighter",
               "symbol": "BTC",
               "quote": "USDC",
-              "price": 59104.0,
+              "price": 59184.2,
               "price_ts": null,
-              "vol24h": 871007733.933601,
+              "vol24h": 872206256.890408,
               "funding": 4.7999999999999994e-05,
-              "oi_usd": 121397900.80192,
+              "oi_usd": 121893780.261408,
               "px_1h": -0.010623942927735941,
               "px_4h": -0.007849940074868611,
               "px_24h": -0.02122095529951773,
-              "oi_1h": -0.01663749863903885,
-              "oi_4h": -0.00025869474302453455,
-              "oi_24h": -0.03081350053639831,
+              "oi_1h": -0.012620713649887372,
+              "oi_4h": 0.0038249934822567333,
+              "oi_24h": -0.026854620899086745,
               "url": "https://app.lighter.xyz/trade/BTC",
               "hip3": false,
               "stale": false,
@@ -18338,17 +18334,17 @@
               "venue": "kucoin",
               "symbol": "XBTUSDM",
               "quote": "USD",
-              "price": 59014.9,
+              "price": 59083.8,
               "price_ts": null,
-              "vol24h": 3953056.0,
+              "vol24h": 3954730.0,
               "funding": 0.0001,
-              "oi_usd": 72290679.0,
+              "oi_usd": 72291456.0,
               "px_1h": -0.011437691851966192,
               "px_4h": -0.008780963920301588,
               "px_24h": -0.022103941985868403,
-              "oi_1h": -0.0007965493816386449,
-              "oi_4h": 0.0028321940264113277,
-              "oi_24h": -0.006252454017200759,
+              "oi_1h": -0.0007858096695225747,
+              "oi_4h": 0.002842972741254446,
+              "oi_24h": -0.006241772946640856,
               "url": "https://www.kucoin.com/trade/futures/XBTUSDM",
               "hip3": false,
               "stale": false,
@@ -18385,7 +18381,7 @@
               "quote": "USDT",
               "price": 59157.4,
               "price_ts": 1796248080.0,
-              "vol24h": 846146778.9108014,
+              "vol24h": 846069560.407784,
               "funding": null,
               "oi_usd": null,
               "px_1h": -0.011159588989473557,
@@ -18425,7 +18421,7 @@
               "quote": "USDC",
               "price": 59052.7,
               "price_ts": 1796248080.0,
-              "vol24h": 35679541.35319512,
+              "vol24h": 35678646.06389872,
               "funding": null,
               "oi_usd": null,
               "px_1h": -0.010747350060378413,
@@ -23366,33 +23362,6 @@
               "side": "long",
               "usd": 6741.104340000001,
               "price": 58822.9
-            },
-            {
-              "ts": 1796247928558,
-              "venue": "bybit",
-              "symbol": "BTCUSDT",
-              "base": "BTC",
-              "side": "long",
-              "usd": 9169.6332,
-              "price": 58779.7
-            },
-            {
-              "ts": 1796247928228,
-              "venue": "htx",
-              "symbol": "BTC-USDT",
-              "base": "BTC",
-              "side": "long",
-              "usd": 176.6121,
-              "price": 58870.7
-            },
-            {
-              "ts": 1796247928232,
-              "venue": "htx",
-              "symbol": "BTC-USDT",
-              "base": "BTC",
-              "side": "short",
-              "usd": 176.6121,
-              "price": 58870.7
             }
           ],
           "timeline": [
@@ -24837,15 +24806,15 @@
               "short": 27621.892084129526
             }
           ],
-          "server_ts": 1796248159607,
+          "server_ts": 1796248185170,
           "uptime_since": 1791290081265
         }
       }
     },
     "coinboss_funding_btc": {
       "status": "ok",
-      "retrieved_at": "2026-12-02T21:49:20.187381+00:00",
-      "latency_ms": 1035,
+      "retrieved_at": "2026-12-02T21:49:58.826948+00:00",
+      "latency_ms": 695,
       "endpoint": "https://www.coinboss.com/api/sd/funding?coin=BTC",
       "data": {
         "success": true,
@@ -25581,8 +25550,8 @@
     },
     "coinboss_open_interest_btc": {
       "status": "ok",
-      "retrieved_at": "2026-12-02T21:49:20.267645+00:00",
-      "latency_ms": 962,
+      "retrieved_at": "2026-12-02T21:49:58.894022+00:00",
+      "latency_ms": 626,
       "endpoint": "https://www.coinboss.com/api/sd/oi?coin=BTC",
       "data": {
         "success": true,
@@ -26778,47 +26747,89 @@
     },
     "coinboss_liquidations_overview": {
       "status": "ok",
-      "retrieved_at": "2026-12-02T21:49:20.201076+00:00",
-      "latency_ms": 754,
+      "retrieved_at": "2026-12-02T21:49:58.825262+00:00",
+      "latency_ms": 527,
       "endpoint": "https://www.coinboss.com/api/liquidations/overview",
       "data": {
         "success": true,
         "data": {
           "1h": {
-            "long_usd": 54732636.40000003,
-            "short_usd": 1373828.2099999997,
-            "total_usd": 56106464.61000003,
-            "cnt": 5323
+            "long_usd": 54736103.790000014,
+            "short_usd": 1379985.0999999999,
+            "total_usd": 56116088.890000015,
+            "cnt": 5339
           },
           "4h": {
-            "long_usd": 57565368.87000005,
-            "short_usd": 6908260.959999994,
-            "total_usd": 64473629.83000004,
-            "cnt": 11115
+            "long_usd": 57568836.260000035,
+            "short_usd": 6914417.849999994,
+            "total_usd": 64483254.11000003,
+            "cnt": 11131
           },
           "12h": {
-            "long_usd": 99261103.51999986,
-            "short_usd": 44814370.36999999,
-            "total_usd": 144075473.88999987,
-            "cnt": 42855
+            "long_usd": 99264570.90999986,
+            "short_usd": 44820527.25999998,
+            "total_usd": 144085098.16999984,
+            "cnt": 42871
           },
           "24h": {
-            "long_usd": 173674850.23999938,
-            "short_usd": 88527614.21999998,
-            "total_usd": 262202464.45999938,
-            "cnt": 72687
+            "long_usd": 173678317.62999937,
+            "short_usd": 88533771.10999998,
+            "total_usd": 262212088.73999935,
+            "cnt": 72703
           }
         }
       }
     },
     "coinboss_liquidations_btc": {
       "status": "ok",
-      "retrieved_at": "2026-12-02T21:49:20.442488+00:00",
-      "latency_ms": 994,
+      "retrieved_at": "2026-12-02T21:49:58.817969+00:00",
+      "latency_ms": 514,
       "endpoint": "https://www.coinboss.com/api/liquidations?symbol=BTCUSDT&limit=100",
       "data": {
         "success": true,
         "data": [
+          {
+            "id": 23958116,
+            "exchange": "binance",
+            "symbol": "BTCUSDT",
+            "side": "SHORT",
+            "price": "59455.50000000",
+            "qty": "0.08300000",
+            "value_usd": "4934.81",
+            "timestamp": 1796248195131,
+            "liq_hash": null,
+            "created_at": "2026-12-02T13:49:56.000Z",
+            "coin_base": "BTC",
+            "liq_user": null
+          },
+          {
+            "id": 23958115,
+            "exchange": "bybit",
+            "symbol": "BTCUSDT",
+            "side": "SHORT",
+            "price": "59405.40000000",
+            "qty": "0.02400000",
+            "value_usd": "1425.73",
+            "timestamp": 1796248191577,
+            "liq_hash": null,
+            "created_at": "2026-12-02T13:49:51.000Z",
+            "coin_base": "BTC",
+            "liq_user": null
+          },
+          {
+            "id": 23958114,
+            "exchange": "binance",
+            "symbol": "BTCUSDT",
+            "side": "SHORT",
+            "price": "59430.50000000",
+            "qty": "0.13000000",
+            "value_usd": "7725.97",
+            "timestamp": 1796248188130,
+            "liq_hash": null,
+            "created_at": "2026-12-02T13:49:49.000Z",
+            "coin_base": "BTC",
+            "liq_user": null
+          },
           {
             "id": 23958102,
             "exchange": "binance",
@@ -28176,56 +28187,14 @@
             "created_at": "2026-12-02T13:45:55.000Z",
             "coin_base": "BTC",
             "liq_user": null
-          },
-          {
-            "id": 23956617,
-            "exchange": "okx",
-            "symbol": "BTCUSDT",
-            "side": "LONG",
-            "price": "58980.40000000",
-            "qty": "36.90000000",
-            "value_usd": "21763.77",
-            "timestamp": 1796247926190,
-            "liq_hash": null,
-            "created_at": "2026-12-02T13:45:55.000Z",
-            "coin_base": "BTC",
-            "liq_user": null
-          },
-          {
-            "id": 23955120,
-            "exchange": "okx",
-            "symbol": "BTCUSDT",
-            "side": "LONG",
-            "price": "58980.40000000",
-            "qty": "5.00000000",
-            "value_usd": "2949.02",
-            "timestamp": 1796247926183,
-            "liq_hash": null,
-            "created_at": "2026-12-02T13:45:27.000Z",
-            "coin_base": "BTC",
-            "liq_user": null
-          },
-          {
-            "id": 23956438,
-            "exchange": "gate",
-            "symbol": "BTCUSDT",
-            "side": "LONG",
-            "price": "58957.61642082",
-            "qty": "5.08440000",
-            "value_usd": "299764.10",
-            "timestamp": 1796247926000,
-            "liq_hash": "gr:c8c7592303a20ab77e73528da387d692",
-            "created_at": "2026-12-02T13:45:49.000Z",
-            "coin_base": "BTC",
-            "liq_user": null
           }
         ]
       }
     },
     "coinboss_market_tickers_btc": {
       "status": "ok",
-      "retrieved_at": "2026-12-02T21:49:20.436629+00:00",
-      "latency_ms": 985,
+      "retrieved_at": "2026-12-02T21:49:58.818690+00:00",
+      "latency_ms": 506,
       "endpoint": "https://www.coinboss.com/api/market/tickers?coin=BTC",
       "data": {
         "success": true,
@@ -28245,8 +28214,8 @@
     },
     "bitcoin_etf_flows_tftc": {
       "status": "ok",
-      "retrieved_at": "2026-12-02T21:49:19.690212+00:00",
-      "latency_ms": 231,
+      "retrieved_at": "2026-12-02T21:49:58.443404+00:00",
+      "latency_ms": 129,
       "endpoint": "https://www.tftc.io/bitcoin-etf-flows/latest.json",
       "data": {
         "name": "US Spot Bitcoin ETF Flows, latest session",
@@ -28330,8 +28299,8 @@
     },
     "fred_macro": {
       "status": "ok",
-      "retrieved_at": "2026-12-02T21:49:19.861624+00:00",
-      "latency_ms": 170,
+      "retrieved_at": "2026-12-02T21:49:58.545226+00:00",
+      "latency_ms": 100,
       "endpoint": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=<one-series-per-request>",
       "data": {
         "provider": "FRED",
@@ -28697,8 +28666,8 @@
     },
     "okx_eea_btc_usdc_ticker": {
       "status": "ok",
-      "retrieved_at": "2026-12-02T21:49:19.984605+00:00",
-      "latency_ms": 264,
+      "retrieved_at": "2026-12-02T21:49:58.725858+00:00",
+      "latency_ms": 181,
       "endpoint": "https://eea.okx.com/api/v5/market/ticker?instId=BTC-USDC",
       "data": {
         "code": "0",
@@ -28706,18 +28675,18 @@
           {
             "instType": "SPOT",
             "instId": "BTC-USDC",
-            "last": "59127.8",
-            "lastSz": "0.0026",
-            "askPx": "59130.3",
-            "askSz": "0.03286511",
-            "bidPx": "59130.2",
-            "bidSz": "0.1946645",
+            "last": "59180.3",
+            "lastSz": "0.000011",
+            "askPx": "59181.1",
+            "askSz": "0.002589",
+            "bidPx": "59181",
+            "bidSz": "0.07917992",
             "open24h": "60320.6",
             "high24h": "60674.1",
             "low24h": "58910.5",
-            "volCcy24h": "56387789.670025996",
-            "vol24h": "943.56880696",
-            "ts": "1796248158776",
+            "volCcy24h": "56397306.416139861",
+            "vol24h": "943.72967684",
+            "ts": "1796248198079",
             "sodUtc0": "59642.6",
             "sodUtc8": "59663.4"
           }
@@ -28727,8 +28696,8 @@
     },
     "okx_eea_zec_usdc_ticker": {
       "status": "ok",
-      "retrieved_at": "2026-12-02T21:49:19.977540+00:00",
-      "latency_ms": 239,
+      "retrieved_at": "2026-12-02T21:49:58.827816+00:00",
+      "latency_ms": 139,
       "endpoint": "https://eea.okx.com/api/v5/market/ticker?instId=ZEC-USDC",
       "data": {
         "code": "0",
@@ -28736,18 +28705,18 @@
           {
             "instType": "SPOT",
             "instId": "ZEC-USDC",
-            "last": "776.24",
-            "lastSz": "3.22065",
-            "askPx": "776.41",
-            "askSz": "0.16748",
-            "bidPx": "775.95",
-            "bidSz": "0.05",
+            "last": "776.81",
+            "lastSz": "0.00581",
+            "askPx": "776.92",
+            "askSz": "0.0028",
+            "bidPx": "776.58",
+            "bidSz": "0.08363",
             "open24h": "844.62",
             "high24h": "846.09",
             "low24h": "771.51",
-            "volCcy24h": "5047360.9838805",
-            "vol24h": "6305.95293",
-            "ts": "1796248158720",
+            "volCcy24h": "5052132.065558",
+            "vol24h": "6312.10068",
+            "ts": "1796248198366",
             "sodUtc0": "825.86",
             "sodUtc8": "790.84"
           }
@@ -28757,8 +28726,8 @@
     },
     "okx_eea_zec_xperp_ticker": {
       "status": "ok",
-      "retrieved_at": "2026-12-02T21:49:19.982038+00:00",
-      "latency_ms": 173,
+      "retrieved_at": "2026-12-02T21:49:58.824866+00:00",
+      "latency_ms": 132,
       "endpoint": "https://eea.okx.com/api/v5/market/ticker?instId=ZEC-USD_UM_XPERP-310530",
       "data": {
         "code": "0",
@@ -28766,18 +28735,18 @@
           {
             "instType": "FUTURES",
             "instId": "ZEC-USD_UM_XPERP-310530",
-            "last": "775.6",
-            "lastSz": "14",
-            "askPx": "775.78",
-            "askSz": "18",
-            "bidPx": "775.57",
-            "bidSz": "14",
+            "last": "776.13",
+            "lastSz": "126",
+            "askPx": "776.32",
+            "askSz": "1",
+            "bidPx": "776.1",
+            "bidSz": "467",
             "open24h": "844.3",
             "high24h": "845.5",
             "low24h": "770.39",
-            "volCcy24h": "40256.61",
-            "vol24h": "4025661",
-            "ts": "1796248159334",
+            "volCcy24h": "40263.39",
+            "vol24h": "4026339",
+            "ts": "1796248197766",
             "sodUtc0": "825.63",
             "sodUtc8": "790.33"
           }
@@ -28787,8 +28756,8 @@
     },
     "okx_eea_zec_xperp_book": {
       "status": "ok",
-      "retrieved_at": "2026-12-02T21:49:20.037149+00:00",
-      "latency_ms": 210,
+      "retrieved_at": "2026-12-02T21:49:58.873815+00:00",
+      "latency_ms": 161,
       "endpoint": "https://eea.okx.com/api/v5/market/books?instId=ZEC-USD_UM_XPERP-310530&sz=50",
       "data": {
         "code": "0",
@@ -28797,160 +28766,28 @@
           {
             "asks": [
               [
-                "775.57",
-                "25",
-                "0",
-                "1"
-              ],
-              [
-                "775.82",
-                "1",
-                "0",
-                "1"
-              ],
-              [
-                "775.86",
-                "879",
-                "0",
-                "1"
-              ],
-              [
-                "775.88",
-                "1",
-                "0",
-                "1"
-              ],
-              [
-                "775.93",
-                "6188",
-                "0",
-                "1"
-              ],
-              [
-                "775.97",
-                "6",
-                "0",
-                "2"
-              ],
-              [
-                "776",
-                "35",
-                "0",
-                "3"
-              ],
-              [
-                "776.01",
-                "187",
-                "0",
-                "1"
-              ],
-              [
-                "776.04",
-                "1",
-                "0",
-                "1"
-              ],
-              [
-                "776.07",
-                "3",
-                "0",
-                "1"
-              ],
-              [
-                "776.08",
-                "1",
-                "0",
-                "1"
-              ],
-              [
-                "776.1",
-                "880",
-                "0",
-                "2"
-              ],
-              [
-                "776.18",
-                "1",
-                "0",
-                "1"
-              ],
-              [
-                "776.2",
-                "2283",
-                "0",
-                "2"
-              ],
-              [
-                "776.21",
-                "133",
-                "0",
-                "2"
-              ],
-              [
-                "776.25",
-                "7",
-                "0",
-                "1"
-              ],
-              [
-                "776.3",
-                "1",
-                "0",
-                "1"
-              ],
-              [
-                "776.32",
-                "1",
-                "0",
-                "1"
-              ],
-              [
-                "776.34",
-                "1",
-                "0",
-                "1"
-              ],
-              [
-                "776.35",
-                "1007",
-                "0",
-                "2"
-              ],
-              [
-                "776.44",
-                "1",
-                "0",
-                "1"
-              ],
-              [
-                "776.46",
-                "1",
-                "0",
-                "1"
-              ],
-              [
-                "776.48",
-                "89",
-                "0",
-                "1"
-              ],
-              [
                 "776.5",
                 "1",
                 "0",
                 "1"
               ],
               [
-                "776.67",
-                "128",
+                "776.56",
+                "2",
+                "0",
+                "1"
+              ],
+              [
+                "776.6",
+                "1",
                 "0",
                 "1"
               ],
               [
                 "776.7",
-                "1",
+                "346",
                 "0",
-                "1"
+                "2"
               ],
               [
                 "776.71",
@@ -28960,33 +28797,33 @@
               ],
               [
                 "776.74",
-                "53633",
+                "2",
                 "0",
                 "1"
               ],
               [
                 "776.76",
-                "579",
-                "0",
-                "1"
-              ],
-              [
-                "776.77",
                 "879",
                 "0",
                 "1"
               ],
               [
-                "776.83",
+                "776.78",
+                "1",
+                "0",
+                "1"
+              ],
+              [
+                "776.86",
                 "128",
                 "0",
                 "1"
               ],
               [
                 "776.9",
-                "129",
+                "1",
                 "0",
-                "2"
+                "1"
               ],
               [
                 "776.92",
@@ -29001,16 +28838,22 @@
                 "1"
               ],
               [
+                "776.96",
+                "1",
+                "0",
+                "1"
+              ],
+              [
                 "776.97",
-                "128",
+                "197",
                 "0",
                 "1"
               ],
               [
                 "776.98",
-                "1",
+                "129",
                 "0",
-                "1"
+                "2"
               ],
               [
                 "777",
@@ -29019,26 +28862,38 @@
                 "1"
               ],
               [
+                "777.11",
+                "6184",
+                "0",
+                "1"
+              ],
+              [
+                "777.12",
+                "2",
+                "0",
+                "1"
+              ],
+              [
+                "777.18",
+                "2233",
+                "0",
+                "2"
+              ],
+              [
                 "777.19",
                 "2",
                 "0",
                 "2"
               ],
               [
-                "777.23",
-                "7",
+                "777.24",
+                "879",
                 "0",
                 "1"
               ],
               [
-                "777.24",
-                "1007",
-                "0",
-                "2"
-              ],
-              [
-                "777.28",
-                "128",
+                "777.27",
+                "89",
                 "0",
                 "1"
               ],
@@ -29049,8 +28904,8 @@
                 "2"
               ],
               [
-                "777.36",
-                "59433",
+                "777.37",
+                "32",
                 "0",
                 "1"
               ],
@@ -29061,10 +28916,22 @@
                 "1"
               ],
               [
-                "777.5",
-                "135",
+                "777.48",
+                "256",
                 "0",
                 "2"
+              ],
+              [
+                "777.5",
+                "7",
+                "0",
+                "1"
+              ],
+              [
+                "777.51",
+                "53598",
+                "0",
+                "1"
               ],
               [
                 "777.52",
@@ -29079,19 +28946,121 @@
                 "1"
               ],
               [
-                "777.55",
-                "83390",
-                "0",
-                "1"
-              ],
-              [
                 "777.56",
                 "1",
                 "0",
                 "1"
               ],
               [
-                "777.59",
+                "777.58",
+                "7",
+                "0",
+                "1"
+              ],
+              [
+                "777.6",
+                "132",
+                "0",
+                "2"
+              ],
+              [
+                "777.62",
+                "128",
+                "0",
+                "1"
+              ],
+              [
+                "777.67",
+                "6",
+                "0",
+                "2"
+              ],
+              [
+                "777.7",
+                "1",
+                "0",
+                "1"
+              ],
+              [
+                "777.79",
+                "578",
+                "0",
+                "1"
+              ],
+              [
+                "777.81",
+                "128",
+                "0",
+                "1"
+              ],
+              [
+                "777.88",
+                "1",
+                "0",
+                "1"
+              ],
+              [
+                "777.9",
+                "59386",
+                "0",
+                "1"
+              ],
+              [
+                "777.98",
+                "1",
+                "0",
+                "1"
+              ],
+              [
+                "778",
+                "4",
+                "0",
+                "4"
+              ],
+              [
+                "778.01",
+                "879",
+                "0",
+                "1"
+              ],
+              [
+                "778.02",
+                "2",
+                "0",
+                "2"
+              ],
+              [
+                "778.03",
+                "129",
+                "0",
+                "2"
+              ],
+              [
+                "778.04",
+                "2",
+                "0",
+                "1"
+              ],
+              [
+                "778.1",
+                "1",
+                "0",
+                "1"
+              ],
+              [
+                "778.12",
+                "83330",
+                "0",
+                "1"
+              ],
+              [
+                "778.19",
+                "128",
+                "0",
+                "1"
+              ],
+              [
+                "778.22",
                 "128",
                 "0",
                 "1"
@@ -29099,86 +29068,164 @@
             ],
             "bids": [
               [
-                "775.44",
-                "20",
-                "0",
-                "2"
-              ],
-              [
-                "775.35",
-                "25",
+                "776.42",
+                "345",
                 "0",
                 "1"
               ],
               [
-                "775.33",
+                "776.19",
                 "879",
                 "0",
                 "1"
               ],
               [
-                "775.32",
-                "1",
+                "776.08",
+                "2",
                 "0",
                 "1"
               ],
               [
-                "775.22",
-                "1",
+                "776.05",
+                "2142",
                 "0",
                 "1"
               ],
               [
-                "775.09",
+                "775.96",
+                "6186",
+                "0",
+                "2"
+              ],
+              [
+                "775.95",
                 "879",
                 "0",
                 "1"
               ],
               [
-                "775.08",
-                "1",
+                "775.94",
+                "2",
                 "0",
                 "1"
               ],
               [
-                "775",
-                "192",
+                "775.9",
+                "193",
                 "0",
-                "2"
+                "1"
               ],
               [
-                "774.99",
-                "8326",
-                "0",
-                "2"
-              ],
-              [
-                "774.97",
+                "775.77",
                 "89",
                 "0",
                 "1"
               ],
               [
-                "774.88",
-                "2",
+                "775.6",
+                "1",
                 "0",
                 "1"
               ],
               [
-                "774.83",
+                "775.59",
                 "879",
                 "0",
                 "1"
               ],
               [
-                "774.8",
+                "775.58",
+                "1",
+                "0",
+                "1"
+              ],
+              [
+                "775.52",
+                "32",
+                "0",
+                "1"
+              ],
+              [
+                "775.5",
+                "2",
+                "0",
+                "2"
+              ],
+              [
+                "775.49",
+                "1",
+                "0",
+                "1"
+              ],
+              [
+                "775.3",
+                "880",
+                "0",
+                "2"
+              ],
+              [
+                "775.21",
+                "7",
+                "0",
+                "1"
+              ],
+              [
+                "775.19",
+                "53601",
+                "0",
+                "1"
+              ],
+              [
+                "775.17",
+                "129",
+                "0",
+                "1"
+              ],
+              [
+                "775.1",
+                "1",
+                "0",
+                "1"
+              ],
+              [
+                "775.06",
+                "879",
+                "0",
+                "1"
+              ],
+              [
+                "775",
+                "8",
+                "0",
+                "2"
+              ],
+              [
+                "774.98",
+                "129",
+                "0",
+                "1"
+              ],
+              [
+                "774.94",
+                "1",
+                "0",
+                "1"
+              ],
+              [
+                "774.81",
+                "879",
+                "0",
+                "1"
+              ],
+              [
+                "774.78",
                 "2",
                 "0",
                 "1"
               ],
               [
-                "774.68",
-                "7",
+                "774.76",
+                "129",
                 "0",
                 "1"
               ],
@@ -29187,6 +29234,12 @@
                 "2",
                 "0",
                 "2"
+              ],
+              [
+                "774.64",
+                "1",
+                "0",
+                "1"
               ],
               [
                 "774.58",
@@ -29201,22 +29254,40 @@
                 "1"
               ],
               [
-                "774.52",
-                "53629",
+                "774.54",
+                "129",
                 "0",
                 "1"
               ],
               [
-                "774.37",
-                "32",
+                "774.53",
+                "83283",
+                "0",
+                "1"
+              ],
+              [
+                "774.5",
+                "2",
+                "0",
+                "1"
+              ],
+              [
+                "774.45",
+                "839",
+                "0",
+                "2"
+              ],
+              [
+                "774.38",
+                "59383",
                 "0",
                 "1"
               ],
               [
                 "774.34",
-                "131",
+                "2",
                 "0",
-                "2"
+                "1"
               ],
               [
                 "774.33",
@@ -29225,14 +29296,20 @@
                 "1"
               ],
               [
-                "774.28",
-                "581",
+                "774.26",
+                "6",
                 "0",
-                "1"
+                "2"
               ],
               [
                 "774.24",
                 "2",
+                "0",
+                "1"
+              ],
+              [
+                "774.23",
+                "129",
                 "0",
                 "1"
               ],
@@ -29243,32 +29320,14 @@
                 "2"
               ],
               [
-                "774.12",
-                "129",
-                "0",
-                "1"
-              ],
-              [
-                "774.11",
-                "59426",
+                "774.1",
+                "5",
                 "0",
                 "1"
               ],
               [
                 "774.07",
                 "879",
-                "0",
-                "1"
-              ],
-              [
-                "773.98",
-                "129",
-                "0",
-                "1"
-              ],
-              [
-                "773.92",
-                "258",
                 "0",
                 "1"
               ],
@@ -29303,116 +29362,296 @@
                 "1"
               ],
               [
-                "773.72",
-                "83373",
-                "0",
-                "1"
-              ],
-              [
-                "773.71",
-                "129",
-                "0",
-                "1"
-              ],
-              [
-                "773.6",
-                "1",
-                "0",
-                "1"
-              ],
-              [
-                "773.58",
-                "880",
-                "0",
-                "2"
-              ],
-              [
-                "773.57",
-                "1",
-                "0",
-                "1"
-              ],
-              [
-                "773.52",
-                "1",
-                "0",
-                "1"
-              ],
-              [
-                "773.5",
-                "1",
-                "0",
-                "1"
-              ],
-              [
-                "773.44",
-                "2",
-                "0",
-                "1"
-              ],
-              [
-                "773.4",
-                "21",
-                "0",
-                "1"
-              ],
-              [
-                "773.3",
+                "773.73",
                 "258",
-                "0",
-                "1"
-              ],
-              [
-                "773.24",
-                "1",
-                "0",
-                "1"
-              ],
-              [
-                "773.2",
-                "881",
-                "0",
-                "2"
-              ],
-              [
-                "773.14",
-                "1",
-                "0",
-                "1"
-              ],
-              [
-                "773",
-                "1",
-                "0",
-                "1"
-              ],
-              [
-                "772.95",
-                "2",
-                "0",
-                "2"
-              ],
-              [
-                "772.94",
-                "1",
                 "0",
                 "1"
               ]
             ],
-            "ts": "1796248159900",
-            "seqId": 3463752921
+            "ts": "1796248198750",
+            "seqId": 3463774558
           }
         ]
       }
     },
     "okx_eea_zec_xperp_trades": {
       "status": "ok",
-      "retrieved_at": "2026-12-02T21:49:20.040446+00:00",
-      "latency_ms": 179,
+      "retrieved_at": "2026-12-02T21:49:58.857701+00:00",
+      "latency_ms": 136,
       "endpoint": "https://eea.okx.com/api/v5/market/trades?instId=ZEC-USD_UM_XPERP-310530&limit=100",
       "data": {
         "code": "0",
         "data": [
+          {
+            "instId": "ZEC-USD_UM_XPERP-310530",
+            "tradeId": "8961641",
+            "px": "775.6",
+            "sz": "25",
+            "side": "buy",
+            "ts": "1796248187941",
+            "source": "0"
+          },
+          {
+            "instId": "ZEC-USD_UM_XPERP-310530",
+            "tradeId": "8961640",
+            "px": "775.37",
+            "sz": "14",
+            "side": "sell",
+            "ts": "1796248181754",
+            "source": "0"
+          },
+          {
+            "instId": "ZEC-USD_UM_XPERP-310530",
+            "tradeId": "8961639",
+            "px": "775.5",
+            "sz": "1",
+            "side": "buy",
+            "ts": "1796248181444",
+            "source": "0"
+          },
+          {
+            "instId": "ZEC-USD_UM_XPERP-310530",
+            "tradeId": "8961638",
+            "px": "774.91",
+            "sz": "25",
+            "side": "buy",
+            "ts": "1796248174550",
+            "source": "0"
+          },
+          {
+            "instId": "ZEC-USD_UM_XPERP-310530",
+            "tradeId": "8961637",
+            "px": "775",
+            "sz": "1",
+            "side": "sell",
+            "ts": "1796248174115",
+            "source": "0"
+          },
+          {
+            "instId": "ZEC-USD_UM_XPERP-310530",
+            "tradeId": "8961636",
+            "px": "775.08",
+            "sz": "14",
+            "side": "sell",
+            "ts": "1796248174111",
+            "source": "0"
+          },
+          {
+            "instId": "ZEC-USD_UM_XPERP-310530",
+            "tradeId": "8961635",
+            "px": "775.2",
+            "sz": "78",
+            "side": "sell",
+            "ts": "1796248171890",
+            "source": "0"
+          },
+          {
+            "instId": "ZEC-USD_UM_XPERP-310530",
+            "tradeId": "8961634",
+            "px": "775.48",
+            "sz": "342",
+            "side": "buy",
+            "ts": "1796248171573",
+            "source": "0"
+          },
+          {
+            "instId": "ZEC-USD_UM_XPERP-310530",
+            "tradeId": "8961633",
+            "px": "775.13",
+            "sz": "13",
+            "side": "sell",
+            "ts": "1796248170741",
+            "source": "0"
+          },
+          {
+            "instId": "ZEC-USD_UM_XPERP-310530",
+            "tradeId": "8961632",
+            "px": "775.13",
+            "sz": "1",
+            "side": "sell",
+            "ts": "1796248170737",
+            "source": "0"
+          },
+          {
+            "instId": "ZEC-USD_UM_XPERP-310530",
+            "tradeId": "8961631",
+            "px": "775.61",
+            "sz": "14",
+            "side": "sell",
+            "ts": "1796248162312",
+            "source": "0"
+          },
+          {
+            "instId": "ZEC-USD_UM_XPERP-310530",
+            "tradeId": "8961630",
+            "px": "775.6",
+            "sz": "14",
+            "side": "sell",
+            "ts": "1796248154880",
+            "source": "0"
+          },
+          {
+            "instId": "ZEC-USD_UM_XPERP-310530",
+            "tradeId": "8961629",
+            "px": "775.8",
+            "sz": "1",
+            "side": "buy",
+            "ts": "1796248151802",
+            "source": "0"
+          },
+          {
+            "instId": "ZEC-USD_UM_XPERP-310530",
+            "tradeId": "8961628",
+            "px": "775.78",
+            "sz": "2",
+            "side": "buy",
+            "ts": "1796248151672",
+            "source": "0"
+          },
+          {
+            "instId": "ZEC-USD_UM_XPERP-310530",
+            "tradeId": "8961627",
+            "px": "775.73",
+            "sz": "1",
+            "side": "buy",
+            "ts": "1796248151671",
+            "source": "0"
+          },
+          {
+            "instId": "ZEC-USD_UM_XPERP-310530",
+            "tradeId": "8961626",
+            "px": "775.73",
+            "sz": "1",
+            "side": "buy",
+            "ts": "1796248151671",
+            "source": "0"
+          },
+          {
+            "instId": "ZEC-USD_UM_XPERP-310530",
+            "tradeId": "8961625",
+            "px": "775.71",
+            "sz": "1",
+            "side": "buy",
+            "ts": "1796248151671",
+            "source": "0"
+          },
+          {
+            "instId": "ZEC-USD_UM_XPERP-310530",
+            "tradeId": "8961624",
+            "px": "775.13",
+            "sz": "25",
+            "side": "buy",
+            "ts": "1796248149984",
+            "source": "0"
+          },
+          {
+            "instId": "ZEC-USD_UM_XPERP-310530",
+            "tradeId": "8961623",
+            "px": "775.35",
+            "sz": "259",
+            "side": "buy",
+            "ts": "1796248149814",
+            "source": "0"
+          },
+          {
+            "instId": "ZEC-USD_UM_XPERP-310530",
+            "tradeId": "8961622",
+            "px": "775.35",
+            "sz": "14",
+            "side": "sell",
+            "ts": "1796248148551",
+            "source": "0"
+          },
+          {
+            "instId": "ZEC-USD_UM_XPERP-310530",
+            "tradeId": "8961621",
+            "px": "775.5",
+            "sz": "1",
+            "side": "buy",
+            "ts": "1796248147948",
+            "source": "0"
+          },
+          {
+            "instId": "ZEC-USD_UM_XPERP-310530",
+            "tradeId": "8961620",
+            "px": "775.49",
+            "sz": "1",
+            "side": "buy",
+            "ts": "1796248147871",
+            "source": "0"
+          },
+          {
+            "instId": "ZEC-USD_UM_XPERP-310530",
+            "tradeId": "8961619",
+            "px": "774.56",
+            "sz": "11",
+            "side": "buy",
+            "ts": "1796248137293",
+            "source": "0"
+          },
+          {
+            "instId": "ZEC-USD_UM_XPERP-310530",
+            "tradeId": "8961618",
+            "px": "774.3",
+            "sz": "64",
+            "side": "buy",
+            "ts": "1796248136244",
+            "source": "0"
+          },
+          {
+            "instId": "ZEC-USD_UM_XPERP-310530",
+            "tradeId": "8961617",
+            "px": "774.02",
+            "sz": "1",
+            "side": "sell",
+            "ts": "1796248134883",
+            "source": "0"
+          },
+          {
+            "instId": "ZEC-USD_UM_XPERP-310530",
+            "tradeId": "8961616",
+            "px": "774.28",
+            "sz": "2",
+            "side": "sell",
+            "ts": "1796248133458",
+            "source": "0"
+          },
+          {
+            "instId": "ZEC-USD_UM_XPERP-310530",
+            "tradeId": "8961615",
+            "px": "774.62",
+            "sz": "14",
+            "side": "sell",
+            "ts": "1796248130951",
+            "source": "0"
+          },
+          {
+            "instId": "ZEC-USD_UM_XPERP-310530",
+            "tradeId": "8961614",
+            "px": "774.92",
+            "sz": "729",
+            "side": "buy",
+            "ts": "1796248127992",
+            "source": "0"
+          },
+          {
+            "instId": "ZEC-USD_UM_XPERP-310530",
+            "tradeId": "8961613",
+            "px": "774.86",
+            "sz": "1",
+            "side": "buy",
+            "ts": "1796248127992",
+            "source": "0"
+          },
+          {
+            "instId": "ZEC-USD_UM_XPERP-310530",
+            "tradeId": "8961612",
+            "px": "774.69",
+            "sz": "879",
+            "side": "buy",
+            "ts": "1796248127992",
+            "source": "0"
+          },
           {
             "instId": "ZEC-USD_UM_XPERP-310530",
             "tradeId": "8961611",
@@ -30042,276 +30281,6 @@
             "side": "sell",
             "ts": "1796248033372",
             "source": "0"
-          },
-          {
-            "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "8961541",
-            "px": "773",
-            "sz": "1",
-            "side": "sell",
-            "ts": "1796248033372",
-            "source": "0"
-          },
-          {
-            "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "8961540",
-            "px": "773",
-            "sz": "63",
-            "side": "sell",
-            "ts": "1796248033372",
-            "source": "0"
-          },
-          {
-            "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "8961539",
-            "px": "773.01",
-            "sz": "13",
-            "side": "sell",
-            "ts": "1796248033372",
-            "source": "0"
-          },
-          {
-            "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "8961538",
-            "px": "773.01",
-            "sz": "1",
-            "side": "sell",
-            "ts": "1796248033258",
-            "source": "0"
-          },
-          {
-            "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "8961537",
-            "px": "773.4",
-            "sz": "14",
-            "side": "sell",
-            "ts": "1796248030186",
-            "source": "0"
-          },
-          {
-            "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "8961536",
-            "px": "773.68",
-            "sz": "14",
-            "side": "sell",
-            "ts": "1796248026162",
-            "source": "0"
-          },
-          {
-            "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "8961535",
-            "px": "773.18",
-            "sz": "75",
-            "side": "buy",
-            "ts": "1796248018603",
-            "source": "0"
-          },
-          {
-            "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "8961534",
-            "px": "773",
-            "sz": "1",
-            "side": "sell",
-            "ts": "1796248016085",
-            "source": "0"
-          },
-          {
-            "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "8961533",
-            "px": "773.14",
-            "sz": "1",
-            "side": "sell",
-            "ts": "1796248015092",
-            "source": "0"
-          },
-          {
-            "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "8961532",
-            "px": "773.15",
-            "sz": "38",
-            "side": "buy",
-            "ts": "1796248014642",
-            "source": "0"
-          },
-          {
-            "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "8961531",
-            "px": "773.15",
-            "sz": "6",
-            "side": "buy",
-            "ts": "1796248014642",
-            "source": "0"
-          },
-          {
-            "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "8961530",
-            "px": "773.38",
-            "sz": "14",
-            "side": "sell",
-            "ts": "1796248013825",
-            "source": "0"
-          },
-          {
-            "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "8961529",
-            "px": "773.6",
-            "sz": "39",
-            "side": "buy",
-            "ts": "1796248012676",
-            "source": "0"
-          },
-          {
-            "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "8961528",
-            "px": "773.6",
-            "sz": "220",
-            "side": "buy",
-            "ts": "1796248012676",
-            "source": "0"
-          },
-          {
-            "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "8961527",
-            "px": "773.6",
-            "sz": "220",
-            "side": "buy",
-            "ts": "1796248012675",
-            "source": "0"
-          },
-          {
-            "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "8961526",
-            "px": "773.6",
-            "sz": "74",
-            "side": "buy",
-            "ts": "1796248012675",
-            "source": "0"
-          },
-          {
-            "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "8961525",
-            "px": "773.6",
-            "sz": "74",
-            "side": "buy",
-            "ts": "1796248012675",
-            "source": "0"
-          },
-          {
-            "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "8961524",
-            "px": "773.6",
-            "sz": "121",
-            "side": "buy",
-            "ts": "1796248012674",
-            "source": "0"
-          },
-          {
-            "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "8961523",
-            "px": "773.6",
-            "sz": "45",
-            "side": "buy",
-            "ts": "1796248012674",
-            "source": "0"
-          },
-          {
-            "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "8961522",
-            "px": "773.6",
-            "sz": "86",
-            "side": "buy",
-            "ts": "1796248012674",
-            "source": "0"
-          },
-          {
-            "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "8961521",
-            "px": "773.38",
-            "sz": "2",
-            "side": "sell",
-            "ts": "1796248007877",
-            "source": "0"
-          },
-          {
-            "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "8961520",
-            "px": "773.93",
-            "sz": "13",
-            "side": "sell",
-            "ts": "1796248006145",
-            "source": "0"
-          },
-          {
-            "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "8961519",
-            "px": "773.93",
-            "sz": "1",
-            "side": "sell",
-            "ts": "1796248006142",
-            "source": "0"
-          },
-          {
-            "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "8961518",
-            "px": "774.1",
-            "sz": "4",
-            "side": "buy",
-            "ts": "1796248005712",
-            "source": "0"
-          },
-          {
-            "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "8961517",
-            "px": "774.1",
-            "sz": "1",
-            "side": "buy",
-            "ts": "1796248005656",
-            "source": "0"
-          },
-          {
-            "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "8961516",
-            "px": "773.8",
-            "sz": "1",
-            "side": "buy",
-            "ts": "1796248005518",
-            "source": "0"
-          },
-          {
-            "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "8961515",
-            "px": "773.75",
-            "sz": "6",
-            "side": "buy",
-            "ts": "1796248005452",
-            "source": "0"
-          },
-          {
-            "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "8961514",
-            "px": "773.75",
-            "sz": "1",
-            "side": "buy",
-            "ts": "1796248005451",
-            "source": "0"
-          },
-          {
-            "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "8961513",
-            "px": "773.57",
-            "sz": "1",
-            "side": "buy",
-            "ts": "1796248001003",
-            "source": "0"
-          },
-          {
-            "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "8961512",
-            "px": "773.5",
-            "sz": "1",
-            "side": "buy",
-            "ts": "1796248000832",
-            "source": "0"
           }
         ],
         "msg": ""
@@ -30319,8 +30288,8 @@
     },
     "okx_eea_zec_xperp_mark": {
       "status": "ok",
-      "retrieved_at": "2026-12-02T21:49:20.142213+00:00",
-      "latency_ms": 165,
+      "retrieved_at": "2026-12-02T21:49:58.872418+00:00",
+      "latency_ms": 147,
       "endpoint": "https://eea.okx.com/api/v5/public/mark-price?instType=FUTURES&instId=ZEC-USD_UM_XPERP-310530",
       "data": {
         "code": "0",
@@ -30328,8 +30297,8 @@
           {
             "instId": "ZEC-USD_UM_XPERP-310530",
             "instType": "FUTURES",
-            "markPx": "775.51",
-            "ts": "1796248160079"
+            "markPx": "776.03",
+            "ts": "1796248198817"
           }
         ],
         "msg": ""
@@ -30337,21 +30306,21 @@
     },
     "okx_eea_zec_index": {
       "status": "ok",
-      "retrieved_at": "2026-12-02T21:49:20.179815+00:00",
-      "latency_ms": 198,
+      "retrieved_at": "2026-12-02T21:49:58.989781+00:00",
+      "latency_ms": 171,
       "endpoint": "https://eea.okx.com/api/v5/market/index-tickers?quoteCcy=USD",
       "data": {
         "code": "0",
         "data": [
           {
             "instId": "ZEC-USD",
-            "idxPx": "775.67",
+            "idxPx": "775.85",
             "high24h": "846.27",
             "low24h": "771.48",
             "open24h": "845.01",
             "sodUtc0": "826.17",
             "sodUtc8": "790.99",
-            "ts": "1796248150070"
+            "ts": "1796248187105"
           }
         ],
         "msg": ""
@@ -30359,15 +30328,15 @@
     },
     "okx_eea_zec_xperp_funding": {
       "status": "ok",
-      "retrieved_at": "2026-12-02T21:49:20.153475+00:00",
-      "latency_ms": 171,
+      "retrieved_at": "2026-12-02T21:49:58.980426+00:00",
+      "latency_ms": 162,
       "endpoint": "https://eea.okx.com/api/v5/public/funding-rate?instId=ZEC-USD_UM_XPERP-310530",
       "data": {
         "code": "0",
         "data": [
           {
             "formulaType": "withRate",
-            "fundingRate": "0.0000693293430844",
+            "fundingRate": "0.0000708648489361",
             "fundingTime": "1796256000000",
             "impactValue": "10000.0000000000000000",
             "instId": "ZEC-USD_UM_XPERP-310530",
@@ -30378,11 +30347,11 @@
             "minFundingRate": "-0.01",
             "nextFundingRate": "",
             "nextFundingTime": "1796284800000",
-            "premium": "-0.0003613943221062",
+            "premium": "-0.0000516783778843",
             "prevFundingTime": "1796227200000",
             "settFundingRate": "0.0000824984302393",
             "settState": "settled",
-            "ts": "1796248088218"
+            "ts": "1796248151906"
           }
         ],
         "msg": ""
@@ -30390,8 +30359,8 @@
     },
     "okx_eea_zec_xperp_oi": {
       "status": "ok",
-      "retrieved_at": "2026-12-02T21:49:20.142698+00:00",
-      "latency_ms": 158,
+      "retrieved_at": "2026-12-02T21:49:58.961373+00:00",
+      "latency_ms": 136,
       "endpoint": "https://eea.okx.com/api/v5/public/open-interest?instType=FUTURES&instId=ZEC-USD_UM_XPERP-310530",
       "data": {
         "code": "0",
@@ -30399,10 +30368,10 @@
           {
             "instId": "ZEC-USD_UM_XPERP-310530",
             "instType": "FUTURES",
-            "oi": "738317",
-            "oiCcy": "7383.17",
-            "oiUsd": "5718708.1552",
-            "ts": "1796248160080"
+            "oi": "738895",
+            "oiCcy": "7388.95",
+            "oiUsd": "5729170.1615",
+            "ts": "1796248198906"
           }
         ],
         "msg": ""
@@ -30410,8 +30379,8 @@
     },
     "okx_eea_zec_xperp_spec": {
       "status": "ok",
-      "retrieved_at": "2026-12-02T21:49:20.214124+00:00",
-      "latency_ms": 177,
+      "retrieved_at": "2026-12-02T21:49:58.963147+00:00",
+      "latency_ms": 138,
       "endpoint": "https://eea.okx.com/api/v5/public/instruments?instType=FUTURES&instId=ZEC-USD_UM_XPERP-310530",
       "data": {
         "code": "0",
