@@ -261,13 +261,25 @@ class TelegramAlert:
         price, level, invalidation = (
             f"{observation[key]:.2f}".replace(".", ",") for key in ("price", "level", "invalidation")
         )
+        context = []
+        flow = observation.get("taker_flow_60s", {})
+        buys, sells = (flow.get(key, 0) for key in ("buy_contracts", "sell_contracts"))
+        if buys + sells > 0:
+            buy_pct = round(100 * buys / (buys + sells))
+            context.append(f"⚖️ Scambi aggressivi 60s · acquisti {buy_pct}% / vendite {100 - buy_pct}%")
+        relative = observation.get("zec_btc_relative_pct", {})
+        changes = [f"{window} {relative[window]:+.2f}%".replace(".", ",")
+                   for window in ("5m", "15m") if window in relative]
+        if changes:
+            context.append("📊 ZEC/BTC spot · " + " · ".join(changes))
+        context_lines = "".join(line + "\n" for line in context)
         text = (
             f"<b>{direction} · ZEC X-Perp</b>\n"
             "⏳ <b>Aspetta conferma · LIMIT non attivo</b>\n\n"
             f"Ora <b>{price} USD</b> · {local_time:%H:%M:%S %Z}\n"
             f"👀 Rottura da seguire: {watch} <b>{level} USD</b>\n"
             f"✖️ Annullato a <b>{invalidation} USD</b> o oltre {cancel}\n"
-            "<i>Preavviso SHADOW</i>"
+            f"{context_lines}<i>Preavviso SHADOW</i>"
         )
         if self.deliver_context("prebreakout", slot, text, now, expires, observation=observation):
             self.last_prebreakout_slot[side] = slot

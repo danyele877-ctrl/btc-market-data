@@ -2,10 +2,11 @@
 
 import asyncio
 from datetime import datetime, timezone
+from math import isfinite
 
 from build_radar_snapshot import build_snapshot, candle_tail
 from capture_render_feed import HYBRID_MODE, collect_rest_snapshot, now, websocket_window_ready
-from render_bridge_publication import _timestamp, build_compact_alert
+from render_bridge_publication import BTC_ID, ZEC_SPOT_ID, _timestamp, build_compact_alert
 from telegram_alert import TelegramAlert
 from zec_impulse_shadow import first_impulse
 from zec_limit_tracking import (
@@ -30,6 +31,34 @@ def relative_move(btc, zec):
         return None
     return round(100 * (float(zec[-1]["close"]) / float(zec[0]["close"])
                        / (float(btc[-1]["close"]) / float(btc[0]["close"])) - 1), 4)
+
+
+def relative_spot_context(instruments, now):
+    """Use aligned, recent closed minute candles for the ZEC/BTC ratio."""
+    end = int(now.timestamp()) // 60 * 60
+    closes = []
+    for instrument in (BTC_ID, ZEC_SPOT_ID):
+        values = {}
+        for bar in instruments.get(instrument, {}).get("1m", ())[-18:]:
+            try:
+                timestamp = _timestamp(bar["completed_at"])
+                value = float(bar["close"])
+            except (KeyError, TypeError, ValueError):
+                continue
+            if timestamp is not None and isfinite(value) and value > 0:
+                values[timestamp.timestamp()] = value
+        closes.append(values)
+    btc, zec = closes
+    shared = btc.keys() & zec.keys()
+    latest = max((time for time in shared if end - 60 <= time <= end), default=None)
+    if latest is None:
+        return {}
+    context = {}
+    for minutes in (5, 15):
+        start = latest - minutes * 60
+        if start in shared:
+            context[f"{minutes}m"] = 100 * (zec[latest] / zec[start] / (btc[latest] / btc[start]) - 1)
+    return context
 
 
 def btc_regime(bars):
@@ -154,11 +183,13 @@ class LiveRadar:
             last_message = service.get("last_message_at")
             if (service.get("connected") and last_message
                     and 0 <= (now - _timestamp(last_message)).total_seconds() <= 30):
-                zec = self.feed.state["instruments"].get("ZEC-USD_UM_XPERP", {})
+                instruments = self.feed.state["instruments"]
+                zec = instruments.get("ZEC-USD_UM_XPERP", {})
                 health = self.feed.microstructure_health()
                 now = datetime.now(timezone.utc)
                 notice = live_prebreakout(now, zec.get("5m", ()), zec.get("1m", ()), health)
                 if notice:
+                    notice["zec_btc_relative_pct"] = relative_spot_context(instruments, now)
                     await asyncio.to_thread(self.telegram.publish_prebreakout, notice, now)
             await asyncio.sleep(3)
 

@@ -5,6 +5,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from unittest.mock import patch
 
+from live_radar import relative_spot_context
 from telegram_alert import TelegramAlert
 from zec_limit_tracking import live_prebreakout
 from zec_prebreakout_tracking import outcome, update_notices
@@ -30,6 +31,10 @@ class PrebreakoutTests(unittest.TestCase):
                                             "imbalance_top10": sign * 0.1}]}
                 result = live_prebreakout(now, closed, minutes, health)
                 self.assertEqual(result["side"], side)
+                expected_flow = {"buy_contracts": 6, "sell_contracts": 0} if sign == 1 else {
+                    "buy_contracts": 0, "sell_contracts": 6,
+                }
+                self.assertEqual(result["taker_flow_60s"], expected_flow)
                 self.assertEqual(result["level"], 800 + sign * 4)
                 self.assertEqual(result["invalidation"], 800 - sign)
                 self.assertIsNone(live_prebreakout(now, closed, minutes, {**health, "cvd": {}}))
@@ -40,6 +45,8 @@ class PrebreakoutTests(unittest.TestCase):
         now = datetime(2026, 11, 26, 21, 2, 15, tzinfo=timezone.utc)
         stamp = now.timestamp()
         notice = {"observed_at": stamp, "side": "SHORT", "price": 801, "level": 800, "invalidation": 805}
+        notice.update(taker_flow_60s={"buy_contracts": 40, "sell_contracts": 60},
+                      zec_btc_relative_pct={"5m": -0.22, "15m": -0.41})
         with tempfile.TemporaryDirectory() as tmp, patch.dict("os.environ", {
             "TELEGRAM_BOT_TOKEN": "fixture", "TELEGRAM_CHAT_ID": "123", "RADAR_TELEGRAM_DATABASE_URL": "",
             "RADAR_TELEGRAM_STATE_PATH": str(Path(tmp) / "delivery.db"),
@@ -56,6 +63,8 @@ class PrebreakoutTests(unittest.TestCase):
             self.assertIn("Ora <b>801,00 USD</b> · 22:02:15 CET", text)
             self.assertIn("Rottura da seguire: sotto il supporto <b>800,00 USD</b>", text)
             self.assertIn("Annullato a <b>805,00 USD</b> o oltre ↑", text)
+            self.assertIn("acquisti 40% / vendite 60%", text)
+            self.assertIn("ZEC/BTC spot · 5m -0,22% · 15m -0,41%", text)
             first_close = int(stamp) // 60 * 60 + 60
             bars = {first_close + offset * 60: (801, 804) for offset in range(16)}
             bars[first_close + 6 * 60] = (799, 804)
@@ -76,6 +85,20 @@ class PrebreakoutTests(unittest.TestCase):
         self.assertTrue(text.startswith("<b>🟢 Possibile LONG · ZEC X-Perp</b>"))
         self.assertIn("Rottura da seguire: sopra la resistenza <b>800,00 USD</b>", text)
         self.assertIn("Annullato a <b>795,00 USD</b> o oltre ↓", text)
+
+    def test_relative_strength_aligns_closed_spot_prices_and_skips_stale_data(self):
+        now = datetime(2026, 12, 2, 12, 15, 4, tzinfo=timezone.utc)
+        end = now.replace(second=0)
+        def bars(past, middle, last):
+            return {"1m": [
+                {"completed_at": (end - timedelta(minutes=m)).isoformat(), "close": price}
+                for m, price in ((15, past), (5, middle), (0, last), (-1, 999))
+            ]}
+        instruments = {"BTC-USDC": bars(100, 100, 110), "ZEC-USDC": bars(50, 55, 55)}
+        result = relative_spot_context(instruments, now)
+        self.assertAlmostEqual(result["5m"], -100 / 11)
+        self.assertAlmostEqual(result["15m"], 0)
+        self.assertEqual(relative_spot_context(instruments, now + timedelta(minutes=4)), {})
 
     def test_partial_candles_and_missing_data_cannot_prove_a_breakout(self):
         notice = {"side": "LONG", "level": 804, "invalidation": 799}
