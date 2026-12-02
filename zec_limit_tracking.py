@@ -250,8 +250,14 @@ def live_prebreakout(now, closed, minutes, health):
     invalidation = round(plan["quote"] - sign * setup["typical_range"] / 2, 2)
     if invalidation <= 0 or sign * (plan["quote"] - invalidation) <= 0:
         return None
+    cutoff_ms = int(plan["signal_at"] * 1000)
+    deltas = [trade["delta_contracts"] for trade in events
+              if cutoff_ms - 60_000 < trade["ts_ms"] <= cutoff_ms]
+    buys = sum(delta for delta in deltas if delta > 0)
+    sells = -sum(delta for delta in deltas if delta < 0)
     return {"side": plan["side"], "observed_at": plan["signal_at"], "price": plan["quote"],
-            "level": level, "invalidation": invalidation}
+            "level": level, "invalidation": invalidation,
+            "taker_flow_60s": {"buy_contracts": buys, "sell_contracts": sells}}
 
 
 def directional_moves(plan, bars):
