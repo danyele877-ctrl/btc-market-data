@@ -249,13 +249,19 @@ class TelegramAlert:
         observed_at = observation["observed_at"]
         side = observation["side"]
         bucket = int(observed_at) // 900
-        slot = -(4 * 10**11 + 2 * bucket + int(side == "SHORT"))
+        continuation = observation.get("kind") == "continuation"
+        namespace = 5 if continuation else 4
+        slot = -(namespace * 10**11 + 2 * bucket + int(side == "SHORT"))
+        key = (continuation, side)
         expires = min(observed_at + 10, (bucket + 1) * 900)
-        if self.last_prebreakout_slot.get(side) == slot or not observed_at <= now.timestamp() < expires:
+        if self.last_prebreakout_slot.get(key) == slot or not observed_at <= now.timestamp() < expires:
             return
         local_time = datetime.fromtimestamp(observed_at, ZoneInfo("Europe/Rome"))
         is_long = side == "LONG"
         direction = "🟢 Possibile LONG" if is_long else "🔴 Possibile SHORT"
+        if continuation:
+            icon = "🟢" if is_long else "🔴"
+            direction = f"{icon} Continuazione {side} · SHADOW"
         watch = "sopra la resistenza" if is_long else "sotto il supporto"
         cancel = "↓" if is_long else "↑"
         price, level, invalidation = (
@@ -272,6 +278,9 @@ class TelegramAlert:
                    for window in ("5m", "15m") if window in relative]
         if changes:
             context.append("📊 ZEC/BTC spot · " + " · ".join(changes))
+        if continuation:
+            entry = f"{observation['paper_entry']:.2f}".replace(".", ",")
+            context.insert(0, f"🧪 Retest simulato dopo rottura · {entry} USD")
         context_lines = "".join(line + "\n" for line in context)
         text = (
             f"<b>{direction} · ZEC X-Perp</b>\n"
@@ -281,8 +290,9 @@ class TelegramAlert:
             f"✖️ Annullato a <b>{invalidation} USD</b> o oltre {cancel}\n"
             f"{context_lines}<i>Preavviso SHADOW</i>"
         )
-        if self.deliver_context("prebreakout", slot, text, now, expires, observation=observation):
-            self.last_prebreakout_slot[side] = slot
+        kind = "continuation" if continuation else "prebreakout"
+        if self.deliver_context(kind, slot, text, now, expires, observation=observation):
+            self.last_prebreakout_slot[key] = slot
 
     def publish_macro_reaction(self, event, released_at, reactions, now):
         if not self.token or not self.chat_id.isdecimal() or not {1, 5} <= reactions.keys():
