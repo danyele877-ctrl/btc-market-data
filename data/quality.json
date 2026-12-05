@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-05T09:37:10.166035+00:00",
-  "snapshot_generated_at": "2026-12-05T09:37:10.103002+00:00",
+  "generated_at": "2026-12-05T10:37:51.798466+00:00",
+  "snapshot_generated_at": "2026-12-05T10:37:51.737641+00:00",
   "snapshot_age_seconds": 0,
   "overall_status": "ok",
   "successful_sources": 28,
@@ -88,7 +88,7 @@
     "swole_liquidations_btc_1d": {
       "status": "ok",
       "required": true,
-      "age_seconds": 1,
+      "age_seconds": 0,
       "reason": null
     },
     "swole_btc_snapshot": {
@@ -136,7 +136,7 @@
     "fred_macro": {
       "status": "ok",
       "required": false,
-      "age_seconds": 1,
+      "age_seconds": 0,
       "reason": null
     },
     "okx_eea_btc_usdc_ticker": {
