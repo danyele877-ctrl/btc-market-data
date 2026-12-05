@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-05T20:02:03.901014+00:00",
-  "snapshot_generated_at": "2026-12-05T20:02:03.828556+00:00",
+  "generated_at": "2026-12-05T20:56:36.467115+00:00",
+  "snapshot_generated_at": "2026-12-05T20:56:36.410369+00:00",
   "snapshot_age_seconds": 0,
   "overall_status": "degraded",
   "successful_sources": 25,
@@ -30,6 +30,7 @@
     "okx_eea_zec_xperp_spec"
   ],
   "required_failed": [
+    "coinboss_funding_btc",
     "coinboss_market_tickers_btc"
   ],
   "checks": {
@@ -72,7 +73,7 @@
     "edge_funding_all_exchanges": {
       "status": "ok",
       "required": false,
-      "age_seconds": 14,
+      "age_seconds": 15,
       "reason": null
     },
     "swole_funding_btc_1d": {
@@ -94,16 +95,16 @@
       "reason": null
     },
     "swole_btc_snapshot": {
-      "status": "warning",
+      "status": "ok",
       "required": false,
-      "age_seconds": 10,
-      "reason": "source_error"
+      "age_seconds": 15,
+      "reason": null
     },
     "coinboss_funding_btc": {
-      "status": "ok",
+      "status": "warning",
       "required": true,
-      "age_seconds": 14,
-      "reason": null
+      "age_seconds": 0,
+      "reason": "source_error"
     },
     "coinboss_open_interest_btc": {
       "status": "ok",
@@ -162,19 +163,19 @@
     "okx_eea_zec_xperp_book": {
       "status": "ok",
       "required": true,
-      "age_seconds": 15,
+      "age_seconds": 14,
       "reason": null
     },
     "okx_eea_zec_xperp_trades": {
       "status": "ok",
       "required": true,
-      "age_seconds": 15,
+      "age_seconds": 14,
       "reason": null
     },
     "okx_eea_zec_xperp_mark": {
       "status": "ok",
       "required": true,
-      "age_seconds": 15,
+      "age_seconds": 14,
       "reason": null
     },
     "okx_eea_zec_index": {
@@ -186,13 +187,13 @@
     "okx_eea_zec_xperp_funding": {
       "status": "ok",
       "required": true,
-      "age_seconds": 15,
+      "age_seconds": 14,
       "reason": null
     },
     "okx_eea_zec_xperp_oi": {
       "status": "ok",
       "required": true,
-      "age_seconds": 15,
+      "age_seconds": 14,
       "reason": null
     },
     "okx_eea_zec_xperp_spec": {
