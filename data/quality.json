@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-05T18:10:33.066014+00:00",
-  "snapshot_generated_at": "2026-12-05T18:10:32.988045+00:00",
+  "generated_at": "2026-12-05T19:00:49.502240+00:00",
+  "snapshot_generated_at": "2026-12-05T19:00:49.424987+00:00",
   "snapshot_age_seconds": 0,
-  "overall_status": "ok",
-  "successful_sources": 27,
+  "overall_status": "degraded",
+  "successful_sources": 24,
   "total_sources": 28,
   "required_sources": [
     "okx_spot",
@@ -29,7 +29,11 @@
     "okx_eea_zec_xperp_oi",
     "okx_eea_zec_xperp_spec"
   ],
-  "required_failed": [],
+  "required_failed": [
+    "coinboss_funding_btc",
+    "coinboss_market_tickers_btc",
+    "coinboss_open_interest_btc"
+  ],
   "checks": {
     "binance_spot": {
       "status": "ok",
@@ -76,7 +80,7 @@
     "swole_funding_btc_1d": {
       "status": "ok",
       "required": true,
-      "age_seconds": 14,
+      "age_seconds": 15,
       "reason": null
     },
     "swole_open_interest_btc_1d": {
@@ -88,7 +92,7 @@
     "swole_liquidations_btc_1d": {
       "status": "ok",
       "required": true,
-      "age_seconds": 14,
+      "age_seconds": 15,
       "reason": null
     },
     "swole_btc_snapshot": {
@@ -98,16 +102,16 @@
       "reason": null
     },
     "coinboss_funding_btc": {
-      "status": "ok",
+      "status": "warning",
       "required": true,
-      "age_seconds": 15,
-      "reason": null
+      "age_seconds": 0,
+      "reason": "source_error"
     },
     "coinboss_open_interest_btc": {
-      "status": "ok",
+      "status": "warning",
       "required": true,
-      "age_seconds": 14,
-      "reason": null
+      "age_seconds": 0,
+      "reason": "source_error"
     },
     "coinboss_liquidations_overview": {
       "status": "ok",
@@ -122,10 +126,10 @@
       "reason": "source_error"
     },
     "coinboss_market_tickers_btc": {
-      "status": "ok",
+      "status": "warning",
       "required": true,
-      "age_seconds": 14,
-      "reason": null
+      "age_seconds": 0,
+      "reason": "source_error"
     },
     "bitcoin_etf_flows_tftc": {
       "status": "ok",
@@ -160,19 +164,19 @@
     "okx_eea_zec_xperp_book": {
       "status": "ok",
       "required": true,
-      "age_seconds": 14,
+      "age_seconds": 15,
       "reason": null
     },
     "okx_eea_zec_xperp_trades": {
       "status": "ok",
       "required": true,
-      "age_seconds": 14,
+      "age_seconds": 15,
       "reason": null
     },
     "okx_eea_zec_xperp_mark": {
       "status": "ok",
       "required": true,
-      "age_seconds": 14,
+      "age_seconds": 15,
       "reason": null
     },
     "okx_eea_zec_index": {
