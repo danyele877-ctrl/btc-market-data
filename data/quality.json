@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-05T20:56:36.467115+00:00",
-  "snapshot_generated_at": "2026-12-05T20:56:36.410369+00:00",
+  "generated_at": "2026-12-05T21:40:13.441177+00:00",
+  "snapshot_generated_at": "2026-12-05T21:40:13.373783+00:00",
   "snapshot_age_seconds": 0,
   "overall_status": "degraded",
-  "successful_sources": 25,
+  "successful_sources": 26,
   "total_sources": 28,
   "required_sources": [
     "okx_spot",
@@ -30,7 +30,6 @@
     "okx_eea_zec_xperp_spec"
   ],
   "required_failed": [
-    "coinboss_funding_btc",
     "coinboss_market_tickers_btc"
   ],
   "checks": {
@@ -73,7 +72,7 @@
     "edge_funding_all_exchanges": {
       "status": "ok",
       "required": false,
-      "age_seconds": 15,
+      "age_seconds": 14,
       "reason": null
     },
     "swole_funding_btc_1d": {
@@ -91,20 +90,20 @@
     "swole_liquidations_btc_1d": {
       "status": "ok",
       "required": true,
-      "age_seconds": 15,
+      "age_seconds": 14,
       "reason": null
     },
     "swole_btc_snapshot": {
       "status": "ok",
       "required": false,
-      "age_seconds": 15,
+      "age_seconds": 14,
       "reason": null
     },
     "coinboss_funding_btc": {
-      "status": "warning",
+      "status": "ok",
       "required": true,
-      "age_seconds": 0,
-      "reason": "source_error"
+      "age_seconds": 14,
+      "reason": null
     },
     "coinboss_open_interest_btc": {
       "status": "ok",
@@ -115,7 +114,7 @@
     "coinboss_liquidations_overview": {
       "status": "ok",
       "required": false,
-      "age_seconds": 14,
+      "age_seconds": 15,
       "reason": null
     },
     "coinboss_liquidations_btc": {
@@ -157,7 +156,7 @@
     "okx_eea_zec_xperp_ticker": {
       "status": "ok",
       "required": true,
-      "age_seconds": 15,
+      "age_seconds": 14,
       "reason": null
     },
     "okx_eea_zec_xperp_book": {
