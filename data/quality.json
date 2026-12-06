@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-06T17:15:29.799290+00:00",
-  "snapshot_generated_at": "2026-12-06T17:15:29.709924+00:00",
+  "generated_at": "2026-12-06T18:11:24.338902+00:00",
+  "snapshot_generated_at": "2026-12-06T18:11:24.255531+00:00",
   "snapshot_age_seconds": 0,
   "overall_status": "ok",
   "successful_sources": 28,
@@ -34,7 +34,7 @@
     "binance_spot": {
       "status": "ok",
       "required": false,
-      "age_seconds": 1,
+      "age_seconds": 0,
       "reason": null
     },
     "okx_spot": {
@@ -64,7 +64,7 @@
     "deribit_btc_perpetual": {
       "status": "ok",
       "required": true,
-      "age_seconds": 2,
+      "age_seconds": 1,
       "reason": null
     },
     "edge_funding_all_exchanges": {
@@ -100,7 +100,7 @@
     "coinboss_funding_btc": {
       "status": "ok",
       "required": true,
-      "age_seconds": 1,
+      "age_seconds": 0,
       "reason": null
     },
     "coinboss_open_interest_btc": {
