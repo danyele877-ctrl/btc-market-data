@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-06T14:39:35.781113+00:00",
-  "snapshot_generated_at": "2026-12-06T14:39:35.722041+00:00",
+  "generated_at": "2026-12-06T15:27:24.137102+00:00",
+  "snapshot_generated_at": "2026-12-06T15:27:24.063664+00:00",
   "snapshot_age_seconds": 0,
   "overall_status": "ok",
   "successful_sources": 28,
@@ -166,13 +166,13 @@
     "okx_eea_zec_xperp_trades": {
       "status": "ok",
       "required": true,
-      "age_seconds": 1,
+      "age_seconds": 0,
       "reason": null
     },
     "okx_eea_zec_xperp_mark": {
       "status": "ok",
       "required": true,
-      "age_seconds": 1,
+      "age_seconds": 0,
       "reason": null
     },
     "okx_eea_zec_index": {
