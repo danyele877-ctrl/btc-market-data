@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-06T05:49:58.264823+00:00",
-  "snapshot_generated_at": "2026-12-06T05:49:58.207188+00:00",
+  "generated_at": "2026-12-06T06:53:56.270166+00:00",
+  "snapshot_generated_at": "2026-12-06T06:53:56.205707+00:00",
   "snapshot_age_seconds": 0,
   "overall_status": "ok",
   "successful_sources": 28,
@@ -76,7 +76,7 @@
     "swole_funding_btc_1d": {
       "status": "ok",
       "required": true,
-      "age_seconds": 1,
+      "age_seconds": 0,
       "reason": null
     },
     "swole_open_interest_btc_1d": {
@@ -94,7 +94,7 @@
     "swole_btc_snapshot": {
       "status": "ok",
       "required": false,
-      "age_seconds": 1,
+      "age_seconds": 0,
       "reason": null
     },
     "coinboss_funding_btc": {
