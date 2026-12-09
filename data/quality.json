@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-09T20:58:28.883151+00:00",
-  "snapshot_generated_at": "2026-12-09T20:58:28.820172+00:00",
+  "generated_at": "2026-12-09T22:05:12.558597+00:00",
+  "snapshot_generated_at": "2026-12-09T22:05:12.483922+00:00",
   "snapshot_age_seconds": 0,
   "overall_status": "ok",
   "successful_sources": 27,
@@ -94,7 +94,7 @@
     "swole_btc_snapshot": {
       "status": "warning",
       "required": false,
-      "age_seconds": 1,
+      "age_seconds": 0,
       "reason": "source_error"
     },
     "coinboss_funding_btc": {
@@ -160,13 +160,13 @@
     "okx_eea_zec_xperp_book": {
       "status": "ok",
       "required": true,
-      "age_seconds": 1,
+      "age_seconds": 0,
       "reason": null
     },
     "okx_eea_zec_xperp_trades": {
       "status": "ok",
       "required": true,
-      "age_seconds": 1,
+      "age_seconds": 0,
       "reason": null
     },
     "okx_eea_zec_xperp_mark": {
