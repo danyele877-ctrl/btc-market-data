@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-09T19:51:08.719556+00:00",
-  "snapshot_generated_at": "2026-12-09T19:51:08.661982+00:00",
+  "generated_at": "2026-12-09T20:58:28.883151+00:00",
+  "snapshot_generated_at": "2026-12-09T20:58:28.820172+00:00",
   "snapshot_age_seconds": 0,
   "overall_status": "ok",
   "successful_sources": 27,
@@ -112,7 +112,7 @@
     "coinboss_liquidations_overview": {
       "status": "ok",
       "required": false,
-      "age_seconds": 1,
+      "age_seconds": 0,
       "reason": null
     },
     "coinboss_liquidations_btc": {
@@ -124,7 +124,7 @@
     "coinboss_market_tickers_btc": {
       "status": "ok",
       "required": true,
-      "age_seconds": 1,
+      "age_seconds": 0,
       "reason": null
     },
     "bitcoin_etf_flows_tftc": {
@@ -154,19 +154,19 @@
     "okx_eea_zec_xperp_ticker": {
       "status": "ok",
       "required": true,
-      "age_seconds": 0,
+      "age_seconds": 1,
       "reason": null
     },
     "okx_eea_zec_xperp_book": {
       "status": "ok",
       "required": true,
-      "age_seconds": 0,
+      "age_seconds": 1,
       "reason": null
     },
     "okx_eea_zec_xperp_trades": {
       "status": "ok",
       "required": true,
-      "age_seconds": 0,
+      "age_seconds": 1,
       "reason": null
     },
     "okx_eea_zec_xperp_mark": {
