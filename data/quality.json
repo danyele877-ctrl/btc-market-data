@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-10T10:23:20.577052+00:00",
-  "snapshot_generated_at": "2026-12-10T10:23:20.516103+00:00",
+  "generated_at": "2026-12-10T12:02:17.277619+00:00",
+  "snapshot_generated_at": "2026-12-10T12:02:17.209843+00:00",
   "snapshot_age_seconds": 0,
   "overall_status": "ok",
   "successful_sources": 27,
@@ -70,7 +70,7 @@
     "edge_funding_all_exchanges": {
       "status": "ok",
       "required": false,
-      "age_seconds": 0,
+      "age_seconds": 1,
       "reason": null
     },
     "swole_funding_btc_1d": {
@@ -106,7 +106,7 @@
     "coinboss_open_interest_btc": {
       "status": "ok",
       "required": true,
-      "age_seconds": 1,
+      "age_seconds": 0,
       "reason": null
     },
     "coinboss_liquidations_overview": {
@@ -118,13 +118,13 @@
     "coinboss_liquidations_btc": {
       "status": "ok",
       "required": false,
-      "age_seconds": 1,
+      "age_seconds": 0,
       "reason": null
     },
     "coinboss_market_tickers_btc": {
       "status": "ok",
       "required": true,
-      "age_seconds": 1,
+      "age_seconds": 0,
       "reason": null
     },
     "bitcoin_etf_flows_tftc": {
