@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-10T04:23:10.364754+00:00",
-  "snapshot_generated_at": "2026-12-10T04:23:10.249323+00:00",
+  "generated_at": "2026-12-10T06:13:58.795626+00:00",
+  "snapshot_generated_at": "2026-12-10T06:13:58.727614+00:00",
   "snapshot_age_seconds": 0,
   "overall_status": "ok",
   "successful_sources": 27,
@@ -118,7 +118,7 @@
     "coinboss_liquidations_btc": {
       "status": "ok",
       "required": false,
-      "age_seconds": 0,
+      "age_seconds": 1,
       "reason": null
     },
     "coinboss_market_tickers_btc": {
