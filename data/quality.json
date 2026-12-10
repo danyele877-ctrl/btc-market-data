@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-10T06:13:58.795626+00:00",
-  "snapshot_generated_at": "2026-12-10T06:13:58.727614+00:00",
+  "generated_at": "2026-12-10T08:19:08.066389+00:00",
+  "snapshot_generated_at": "2026-12-10T08:19:08.007299+00:00",
   "snapshot_age_seconds": 0,
   "overall_status": "ok",
   "successful_sources": 27,
@@ -118,7 +118,7 @@
     "coinboss_liquidations_btc": {
       "status": "ok",
       "required": false,
-      "age_seconds": 1,
+      "age_seconds": 0,
       "reason": null
     },
     "coinboss_market_tickers_btc": {
@@ -172,13 +172,13 @@
     "okx_eea_zec_xperp_mark": {
       "status": "ok",
       "required": true,
-      "age_seconds": 1,
+      "age_seconds": 0,
       "reason": null
     },
     "okx_eea_zec_index": {
       "status": "ok",
       "required": true,
-      "age_seconds": 1,
+      "age_seconds": 0,
       "reason": null
     },
     "okx_eea_zec_xperp_funding": {
@@ -190,13 +190,13 @@
     "okx_eea_zec_xperp_oi": {
       "status": "ok",
       "required": true,
-      "age_seconds": 1,
+      "age_seconds": 0,
       "reason": null
     },
     "okx_eea_zec_xperp_spec": {
       "status": "ok",
       "required": true,
-      "age_seconds": 1,
+      "age_seconds": 0,
       "reason": null
     }
   }
