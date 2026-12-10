@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-09T23:17:33.185748+00:00",
-  "snapshot_generated_at": "2026-12-09T23:17:33.135057+00:00",
+  "generated_at": "2026-12-10T00:32:15.074709+00:00",
+  "snapshot_generated_at": "2026-12-10T00:32:15.018857+00:00",
   "snapshot_age_seconds": 0,
-  "overall_status": "ok",
-  "successful_sources": 27,
+  "overall_status": "degraded",
+  "successful_sources": 23,
   "total_sources": 28,
   "required_sources": [
     "okx_spot",
@@ -29,7 +29,11 @@
     "okx_eea_zec_xperp_oi",
     "okx_eea_zec_xperp_spec"
   ],
-  "required_failed": [],
+  "required_failed": [
+    "coinboss_funding_btc",
+    "coinboss_market_tickers_btc",
+    "coinboss_open_interest_btc"
+  ],
   "checks": {
     "binance_spot": {
       "status": "ok",
@@ -98,16 +102,16 @@
       "reason": "source_error"
     },
     "coinboss_funding_btc": {
-      "status": "ok",
+      "status": "warning",
       "required": true,
       "age_seconds": 1,
-      "reason": null
+      "reason": "source_error"
     },
     "coinboss_open_interest_btc": {
-      "status": "ok",
+      "status": "warning",
       "required": true,
-      "age_seconds": 1,
-      "reason": null
+      "age_seconds": 0,
+      "reason": "source_error"
     },
     "coinboss_liquidations_overview": {
       "status": "ok",
@@ -116,16 +120,16 @@
       "reason": null
     },
     "coinboss_liquidations_btc": {
-      "status": "ok",
+      "status": "warning",
       "required": false,
       "age_seconds": 1,
-      "reason": null
+      "reason": "source_error"
     },
     "coinboss_market_tickers_btc": {
-      "status": "ok",
+      "status": "warning",
       "required": true,
-      "age_seconds": 1,
-      "reason": null
+      "age_seconds": 0,
+      "reason": "source_error"
     },
     "bitcoin_etf_flows_tftc": {
       "status": "ok",
