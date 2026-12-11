@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-11T17:58:38.090259+00:00",
-  "snapshot_generated_at": "2026-12-11T17:58:38.013146+00:00",
+  "generated_at": "2026-12-11T19:11:28.120026+00:00",
+  "snapshot_generated_at": "2026-12-11T19:11:28.052390+00:00",
   "snapshot_age_seconds": 0,
   "overall_status": "degraded",
   "successful_sources": 24,
@@ -44,37 +44,37 @@
     "okx_spot": {
       "status": "ok",
       "required": true,
-      "age_seconds": 10,
+      "age_seconds": 11,
       "reason": null
     },
     "okx_futures_ticker": {
       "status": "ok",
       "required": true,
-      "age_seconds": 10,
+      "age_seconds": 11,
       "reason": null
     },
     "okx_funding": {
       "status": "ok",
       "required": true,
-      "age_seconds": 10,
+      "age_seconds": 11,
       "reason": null
     },
     "okx_open_interest": {
       "status": "ok",
       "required": true,
-      "age_seconds": 10,
+      "age_seconds": 11,
       "reason": null
     },
     "deribit_btc_perpetual": {
       "status": "ok",
       "required": true,
-      "age_seconds": 10,
+      "age_seconds": 11,
       "reason": null
     },
     "edge_funding_all_exchanges": {
       "status": "ok",
       "required": false,
-      "age_seconds": 10,
+      "age_seconds": 9,
       "reason": null
     },
     "swole_funding_btc_1d": {
