@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-12T01:16:35.079115+00:00",
-  "snapshot_generated_at": "2026-12-12T01:16:35.031443+00:00",
+  "generated_at": "2026-12-12T03:02:21.355507+00:00",
+  "snapshot_generated_at": "2026-12-12T03:02:21.303878+00:00",
   "snapshot_age_seconds": 0,
   "overall_status": "degraded",
   "successful_sources": 24,
@@ -44,25 +44,25 @@
     "okx_spot": {
       "status": "ok",
       "required": true,
-      "age_seconds": 10,
+      "age_seconds": 11,
       "reason": null
     },
     "okx_futures_ticker": {
       "status": "ok",
       "required": true,
-      "age_seconds": 10,
+      "age_seconds": 11,
       "reason": null
     },
     "okx_funding": {
       "status": "ok",
       "required": true,
-      "age_seconds": 10,
+      "age_seconds": 11,
       "reason": null
     },
     "okx_open_interest": {
       "status": "ok",
       "required": true,
-      "age_seconds": 10,
+      "age_seconds": 11,
       "reason": null
     },
     "deribit_btc_perpetual": {
@@ -104,7 +104,7 @@
     "coinboss_funding_btc": {
       "status": "ok",
       "required": true,
-      "age_seconds": 9,
+      "age_seconds": 10,
       "reason": null
     },
     "coinboss_open_interest_btc": {
@@ -116,19 +116,19 @@
     "coinboss_liquidations_overview": {
       "status": "ok",
       "required": false,
-      "age_seconds": 9,
+      "age_seconds": 10,
       "reason": null
     },
     "coinboss_liquidations_btc": {
       "status": "ok",
       "required": false,
-      "age_seconds": 9,
+      "age_seconds": 10,
       "reason": null
     },
     "coinboss_market_tickers_btc": {
       "status": "ok",
       "required": true,
-      "age_seconds": 9,
+      "age_seconds": 10,
       "reason": null
     },
     "bitcoin_etf_flows_tftc": {
