@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-12T12:56:23.140628+00:00",
-  "snapshot_generated_at": "2026-12-12T12:56:23.073742+00:00",
+  "generated_at": "2026-12-12T14:20:23.754931+00:00",
+  "snapshot_generated_at": "2026-12-12T14:20:23.696864+00:00",
   "snapshot_age_seconds": 0,
   "overall_status": "degraded",
   "successful_sources": 24,
@@ -74,7 +74,7 @@
     "edge_funding_all_exchanges": {
       "status": "ok",
       "required": false,
-      "age_seconds": 10,
+      "age_seconds": 9,
       "reason": null
     },
     "swole_funding_btc_1d": {
