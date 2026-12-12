@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-12T19:58:31.948176+00:00",
-  "snapshot_generated_at": "2026-12-12T19:58:31.898386+00:00",
+  "generated_at": "2026-12-12T20:57:08.752328+00:00",
+  "snapshot_generated_at": "2026-12-12T20:57:08.706030+00:00",
   "snapshot_age_seconds": 0,
   "overall_status": "degraded",
   "successful_sources": 24,
@@ -44,31 +44,31 @@
     "okx_spot": {
       "status": "ok",
       "required": true,
-      "age_seconds": 10,
+      "age_seconds": 11,
       "reason": null
     },
     "okx_futures_ticker": {
       "status": "ok",
       "required": true,
-      "age_seconds": 10,
+      "age_seconds": 11,
       "reason": null
     },
     "okx_funding": {
       "status": "ok",
       "required": true,
-      "age_seconds": 10,
+      "age_seconds": 11,
       "reason": null
     },
     "okx_open_interest": {
       "status": "ok",
       "required": true,
-      "age_seconds": 10,
+      "age_seconds": 11,
       "reason": null
     },
     "deribit_btc_perpetual": {
       "status": "ok",
       "required": true,
-      "age_seconds": 10,
+      "age_seconds": 11,
       "reason": null
     },
     "edge_funding_all_exchanges": {
