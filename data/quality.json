@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-12T07:45:18.324266+00:00",
-  "snapshot_generated_at": "2026-12-12T07:45:18.259482+00:00",
+  "generated_at": "2026-12-12T09:07:11.471632+00:00",
+  "snapshot_generated_at": "2026-12-12T09:07:11.406810+00:00",
   "snapshot_age_seconds": 0,
   "overall_status": "degraded",
   "successful_sources": 24,
@@ -110,19 +110,19 @@
     "coinboss_open_interest_btc": {
       "status": "ok",
       "required": true,
-      "age_seconds": 9,
+      "age_seconds": 10,
       "reason": null
     },
     "coinboss_liquidations_overview": {
       "status": "ok",
       "required": false,
-      "age_seconds": 9,
+      "age_seconds": 10,
       "reason": null
     },
     "coinboss_liquidations_btc": {
       "status": "ok",
       "required": false,
-      "age_seconds": 9,
+      "age_seconds": 10,
       "reason": null
     },
     "coinboss_market_tickers_btc": {
