@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-14T04:07:34.749008+00:00",
-  "snapshot_generated_at": "2026-12-14T04:07:34.699949+00:00",
+  "generated_at": "2026-12-14T20:48:13.505050+00:00",
+  "snapshot_generated_at": "2026-12-14T20:48:13.439219+00:00",
   "snapshot_age_seconds": 0,
   "overall_status": "degraded",
   "successful_sources": 22,
@@ -141,7 +141,7 @@
     "fred_macro": {
       "status": "ok",
       "required": false,
-      "age_seconds": 5,
+      "age_seconds": 4,
       "reason": null
     },
     "okx_eea_btc_usdc_ticker": {
@@ -195,7 +195,7 @@
     "okx_eea_zec_xperp_oi": {
       "status": "ok",
       "required": true,
-      "age_seconds": 15,
+      "age_seconds": 14,
       "reason": null
     },
     "okx_eea_zec_xperp_spec": {
