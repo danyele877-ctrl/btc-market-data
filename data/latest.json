@@ -1,42 +1,42 @@
 {
   "schema_version": 3,
-  "generated_at": "2026-12-17T17:57:05.269556+00:00",
+  "generated_at": "2026-12-17T21:48:34.778271+00:00",
   "asset": "BTC",
-  "collection_duration_ms": 15183,
+  "collection_duration_ms": 15228,
   "sources": {
     "binance_spot": {
       "status": "ok",
-      "retrieved_at": "2026-12-17T17:56:50.494891+00:00",
-      "latency_ms": 408,
+      "retrieved_at": "2026-12-17T21:48:20.262353+00:00",
+      "latency_ms": 711,
       "endpoint": "https://data-api.binance.vision/api/v3/ticker/24hr?symbol=BTCUSDT",
       "data": {
         "symbol": "BTCUSDT",
-        "priceChange": "3488.27000000",
-        "priceChangePercent": "8.154",
-        "weightedAvgPrice": "44846.08776797",
-        "prevClosePrice": "42780.67000000",
-        "lastPrice": "46268.94000000",
-        "lastQty": "0.21624000",
-        "bidPrice": "46268.93000000",
-        "bidQty": "3.02662000",
-        "askPrice": "46268.94000000",
-        "askQty": "1.72786000",
-        "openPrice": "42780.67000000",
-        "highPrice": "46408.57000000",
-        "lowPrice": "42507.00000000",
-        "volume": "30629.24202000",
-        "quoteVolume": "1373601675.89519360",
-        "openTime": 1797443810011,
-        "closeTime": 1797530210011,
-        "firstId": 7041206129,
-        "lastId": 7045894621,
-        "count": 4688493
+        "priceChange": "1946.07000000",
+        "priceChangePercent": "4.419",
+        "weightedAvgPrice": "45354.73150921",
+        "prevClosePrice": "44033.84000000",
+        "lastPrice": "45979.90000000",
+        "lastQty": "0.00045000",
+        "bidPrice": "45979.89000000",
+        "bidQty": "2.15710000",
+        "askPrice": "45979.90000000",
+        "askQty": "1.62060000",
+        "openPrice": "44033.83000000",
+        "highPrice": "46493.32000000",
+        "lowPrice": "43762.17000000",
+        "volume": "27917.36567000",
+        "quoteVolume": "1266184624.40734820",
+        "openTime": 1797457699011,
+        "closeTime": 1797544099011,
+        "firstId": 7041791018,
+        "lastId": 7046466190,
+        "count": 4675173
       }
     },
     "okx_spot": {
       "status": "ok",
-      "retrieved_at": "2026-12-17T17:56:50.231970+00:00",
-      "latency_ms": 145,
+      "retrieved_at": "2026-12-17T21:48:19.783610+00:00",
+      "latency_ms": 232,
       "endpoint": "https://www.okx.com/api/v5/market/ticker?instId=BTC-USDT",
       "data": {
         "code": "0",
@@ -44,18 +44,18 @@
           {
             "instType": "SPOT",
             "instId": "BTC-USDT",
-            "last": "46268.6",
-            "lastSz": "0.00011241",
-            "askPx": "46268.7",
-            "askSz": "0.05307003",
-            "bidPx": "46268.6",
-            "bidSz": "0.38278664",
-            "open24h": "42758.4",
-            "high24h": "46415.1",
-            "low24h": "42511.6",
-            "volCcy24h": "565722105.925382322",
-            "vol24h": "12614.80659481",
-            "ts": "1797530209080",
+            "last": "45976.2",
+            "lastSz": "0.00002193",
+            "askPx": "45977",
+            "askSz": "0.01393617",
+            "bidPx": "45976.9",
+            "bidSz": "1.09359926",
+            "open24h": "44016.8",
+            "high24h": "46497.2",
+            "low24h": "43760.1",
+            "volCcy24h": "512127131.814648037",
+            "vol24h": "11311.03082151",
+            "ts": "1797544099168",
             "sodUtc0": "44040.7",
             "sodUtc8": "45532.4"
           }
@@ -65,8 +65,8 @@
     },
     "okx_futures_ticker": {
       "status": "ok",
-      "retrieved_at": "2026-12-17T17:56:50.234331+00:00",
-      "latency_ms": 147,
+      "retrieved_at": "2026-12-17T21:48:19.697643+00:00",
+      "latency_ms": 146,
       "endpoint": "https://www.okx.com/api/v5/market/ticker?instId=BTC-USDT-SWAP",
       "data": {
         "code": "0",
@@ -74,18 +74,18 @@
           {
             "instType": "SWAP",
             "instId": "BTC-USDT-SWAP",
-            "last": "46247.1",
-            "lastSz": "0.03",
-            "askPx": "46247.1",
-            "askSz": "588.85",
-            "bidPx": "46247",
-            "bidSz": "880.43",
-            "open24h": "42745",
-            "high24h": "46388",
-            "low24h": "42466.4",
-            "volCcy24h": "200236.8143",
-            "vol24h": "20023681.43",
-            "ts": "1797530209745",
+            "last": "45959.5",
+            "lastSz": "0.01",
+            "askPx": "45959.6",
+            "askSz": "487.72",
+            "bidPx": "45959.5",
+            "bidSz": "843.93",
+            "open24h": "43997.8",
+            "high24h": "46484.8",
+            "low24h": "43730.6",
+            "volCcy24h": "184148.5537",
+            "vol24h": "18414855.37",
+            "ts": "1797544098667",
             "sodUtc0": "44023",
             "sodUtc8": "45514.7"
           }
@@ -95,15 +95,15 @@
     },
     "okx_funding": {
       "status": "ok",
-      "retrieved_at": "2026-12-17T17:56:50.233871+00:00",
-      "latency_ms": 146,
+      "retrieved_at": "2026-12-17T21:48:19.698023+00:00",
+      "latency_ms": 145,
       "endpoint": "https://www.okx.com/api/v5/public/funding-rate?instId=BTC-USDT-SWAP",
       "data": {
         "code": "0",
         "data": [
           {
             "formulaType": "withRate",
-            "fundingRate": "0.0000531105287681",
+            "fundingRate": "0.0000804197031856",
             "fundingTime": "1797552000000",
             "impactValue": "20000.0000000000000000",
             "instId": "BTC-USDT-SWAP",
@@ -114,11 +114,11 @@
             "minFundingRate": "-0.00375",
             "nextFundingRate": "",
             "nextFundingTime": "1797580800000",
-            "premium": "-0.0005469986422325",
+            "premium": "-0.0004285105235223",
             "prevFundingTime": "1797523200000",
             "settFundingRate": "0.0000590258748552",
             "settState": "settled",
-            "ts": "1797530189776"
+            "ts": "1797544097611"
           }
         ],
         "msg": ""
@@ -126,8 +126,8 @@
     },
     "okx_open_interest": {
       "status": "ok",
-      "retrieved_at": "2026-12-17T17:56:50.232129+00:00",
-      "latency_ms": 144,
+      "retrieved_at": "2026-12-17T21:48:19.697816+00:00",
+      "latency_ms": 141,
       "endpoint": "https://www.okx.com/api/v5/public/open-interest?instType=SWAP&instId=BTC-USDT-SWAP",
       "data": {
         "code": "0",
@@ -135,10 +135,10 @@
           {
             "instId": "BTC-USDT-SWAP",
             "instType": "SWAP",
-            "oi": "3144583.44000000944",
-            "oiCcy": "31445.8344000000944",
-            "oiUsd": "1453706333.89416436400816",
-            "ts": "1797530210180"
+            "oi": "3127708.87000001031",
+            "oiCcy": "31277.0887000001031",
+            "oiUsd": "1437288567.86658473779554",
+            "ts": "1797544099641"
           }
         ],
         "msg": ""
@@ -146,50 +146,50 @@
     },
     "deribit_btc_perpetual": {
       "status": "ok",
-      "retrieved_at": "2026-12-17T17:56:50.285258+00:00",
-      "latency_ms": 197,
+      "retrieved_at": "2026-12-17T21:48:19.744295+00:00",
+      "latency_ms": 187,
       "endpoint": "https://www.deribit.com/api/v2/public/get_book_summary_by_instrument?instrument_name=BTC-PERPETUAL",
       "data": {
         "jsonrpc": "2.0",
         "result": [
           {
-            "high": 46359.0,
-            "low": 42433.0,
-            "last": 46223.0,
+            "high": 46459.5,
+            "low": 43702.0,
+            "last": 45932.0,
             "instrument_name": "BTC-PERPETUAL",
-            "bid_price": 46222.0,
-            "ask_price": 46222.5,
-            "open_interest": 755803260,
-            "mark_price": 46221.59,
-            "creation_timestamp": 1797530210206,
-            "volume": 58482.78327804,
+            "bid_price": 45936.0,
+            "ask_price": 45936.5,
+            "open_interest": 734784910,
+            "mark_price": 45933.56,
+            "creation_timestamp": 1797544099662,
+            "volume": 60755.74649876,
             "current_funding": 0.0,
-            "estimated_delivery_price": 46218.45,
-            "funding_8h": 6.59e-06,
-            "price_change": 8.1657,
+            "estimated_delivery_price": 45922.44,
+            "funding_8h": 3e-08,
+            "price_change": 4.4372,
             "base_currency": "BTC",
             "quote_currency": "USD",
             "volume_delayed": 0.0,
-            "volume_realtime": 58482.78327804,
+            "volume_realtime": 60755.74649876,
             "volume_delayed_usd": 0.0,
-            "volume_realtime_usd": 2637023330.0,
-            "volume_usd": 2637023330.0,
+            "volume_realtime_usd": 2755054170.0,
+            "volume_usd": 2755054170.0,
             "volume_delayed_notional": 0.0,
-            "volume_notional": 2637023330.0,
-            "volume_realtime_notional": 2637023330.0,
-            "mid_price": 46222.25
+            "volume_notional": 2755054170.0,
+            "volume_realtime_notional": 2755054170.0,
+            "mid_price": 45936.25
           }
         ],
-        "usIn": 1797530210206443,
-        "usOut": 1797530210206638,
-        "usDiff": 195,
+        "usIn": 1797544099662597,
+        "usOut": 1797544099662836,
+        "usDiff": 239,
         "testnet": false
       }
     },
     "edge_funding_all_exchanges": {
       "status": "ok",
-      "retrieved_at": "2026-12-17T17:56:51.857349+00:00",
-      "latency_ms": 1768,
+      "retrieved_at": "2026-12-17T21:48:20.816604+00:00",
+      "latency_ms": 1258,
       "endpoint": "https://edgeornot.com/api/funding",
       "data": {
         "pairs": [
@@ -9585,22 +9585,22 @@
     },
     "swole_funding_btc_1d": {
       "status": "ok",
-      "retrieved_at": "2026-12-17T17:56:50.738627+00:00",
-      "latency_ms": 644,
+      "retrieved_at": "2026-12-17T21:48:19.859164+00:00",
+      "latency_ms": 300,
       "endpoint": "https://swolecharts.com/api/series/funding?base=BTC&range=1d&step=1h",
       "data": {
         "metric": "funding",
         "step": 3600000,
-        "start": 1797440400000,
-        "end": 1797530210635,
+        "start": 1797454800000,
+        "end": 1797544099756,
         "source": "market_1h",
         "fields": [
           "v"
         ],
         "gaps": [
           [
-            1797440400000,
-            1797530210635
+            1797454800000,
+            1797544099756
           ]
         ],
         "db": true,
@@ -9614,22 +9614,22 @@
     },
     "swole_open_interest_btc_1d": {
       "status": "ok",
-      "retrieved_at": "2026-12-17T17:56:50.762042+00:00",
-      "latency_ms": 667,
+      "retrieved_at": "2026-12-17T21:48:19.859835+00:00",
+      "latency_ms": 301,
       "endpoint": "https://swolecharts.com/api/series/oi?base=BTC&range=1d&step=1h",
       "data": {
         "metric": "oi",
         "step": 3600000,
-        "start": 1797440400000,
-        "end": 1797530210658,
+        "start": 1797454800000,
+        "end": 1797544099757,
         "source": "market_1h",
         "fields": [
           "v"
         ],
         "gaps": [
           [
-            1797440400000,
-            1797530210658
+            1797454800000,
+            1797544099757
           ]
         ],
         "db": true,
@@ -9643,14 +9643,14 @@
     },
     "swole_liquidations_btc_1d": {
       "status": "ok",
-      "retrieved_at": "2026-12-17T17:56:50.711396+00:00",
-      "latency_ms": 611,
+      "retrieved_at": "2026-12-17T21:48:19.843094+00:00",
+      "latency_ms": 284,
       "endpoint": "https://swolecharts.com/api/series/liquidations?base=BTC&range=1d&step=1h",
       "data": {
         "metric": "liquidations",
         "step": 3600000,
-        "start": 1797440400000,
-        "end": 1797530210610,
+        "start": 1797454800000,
+        "end": 1797544099738,
         "source": "liquidations",
         "fields": [
           "long",
@@ -9658,8 +9658,8 @@
         ],
         "gaps": [
           [
-            1797440400000,
-            1797530210610
+            1797454800000,
+            1797544099738
           ]
         ],
         "db": true,
@@ -9674,34 +9674,34 @@
     },
     "swole_btc_snapshot": {
       "status": "error",
-      "retrieved_at": "2026-12-17T17:56:50.704806+00:00",
+      "retrieved_at": "2026-12-17T21:48:19.845085+00:00",
       "error": "RuntimeError: https://swolecharts.com/api/coin/BTC: HTTPError: HTTP Error 503: Service Unavailable"
     },
     "coinboss_funding_btc": {
       "status": "ok",
-      "retrieved_at": "2026-12-17T17:56:50.889382+00:00",
-      "latency_ms": 788,
+      "retrieved_at": "2026-12-17T21:48:19.842876+00:00",
+      "latency_ms": 281,
       "endpoint": "https://www.coinboss.com/api/sd/funding?coin=BTC",
       "data": {
         "success": true,
         "coin": "BTC",
-        "now": 1797523951934,
+        "now": 1797543825377,
         "unit": "fraction",
-        "avg_8h": 5.232739130434783e-05,
-        "oi_weighted_8h": 4.867723029554445e-05,
-        "apr_pct": 5.3302,
+        "avg_8h": 4.551826086956521e-05,
+        "oi_weighted_8h": 4.9002269050380055e-05,
+        "apr_pct": 5.3657,
         "apr_basis": "oi_weighted_8h",
         "n_exchanges": 23,
         "n_normalized": 23,
         "n_unknown_interval": 0,
         "settled_cum_7d": {
           "avg": 0.00046285333333333326,
-          "oi_weighted": 0.0005892917026550001,
+          "oi_weighted": 0.0005889793064553784,
           "n": 6
         },
         "settled_cum_30d": {
           "avg": 0.002010811666666667,
-          "oi_weighted": 0.002293962670994409,
+          "oi_weighted": 0.002294091040793773,
           "n": 6
         },
         "by_exchange": [
@@ -9711,16 +9711,16 @@
             "margin": "usdt",
             "kind": "linear",
             "primary": true,
-            "rate": 5.375e-05,
+            "rate": 2.989e-05,
             "interval_h": 8,
-            "rate_8h": 5.375e-05,
-            "apr_pct": 5.8856,
+            "rate_8h": 2.989e-05,
+            "apr_pct": 3.273,
             "next_funding_time": 1797552000000,
             "next_derived": false,
             "predicted_rate": null,
-            "oi_usd": 5206308521.03,
-            "updated_at": 1797526364000,
-            "age_s": 0,
+            "oi_usd": 5186911839.93,
+            "updated_at": 1797543824000,
+            "age_s": 1,
             "is_stale": false,
             "settled": {
               "last_rate": 6.037e-05,
@@ -9743,16 +9743,16 @@
             "margin": "usdt",
             "kind": "linear",
             "primary": true,
-            "rate": 5.2e-05,
+            "rate": 3e-05,
             "interval_h": 8,
-            "rate_8h": 5.2e-05,
-            "apr_pct": 5.694,
+            "rate_8h": 3e-05,
+            "apr_pct": 3.285,
             "next_funding_time": 1797552000000,
             "next_derived": false,
             "predicted_rate": null,
-            "oi_usd": 3800655507.6,
-            "updated_at": 1797526370000,
-            "age_s": 0,
+            "oi_usd": 3855587427.84,
+            "updated_at": 1797543770000,
+            "age_s": 55,
             "is_stale": false,
             "settled": {
               "last_rate": 6.1e-05,
@@ -9775,16 +9775,16 @@
             "margin": "usdt",
             "kind": "linear",
             "primary": true,
-            "rate": -2.8e-06,
+            "rate": 4.53e-05,
             "interval_h": 8,
-            "rate_8h": -2.8e-06,
-            "apr_pct": -0.3066,
+            "rate_8h": 4.53e-05,
+            "apr_pct": 4.9604,
             "next_funding_time": 1797552000000,
             "next_derived": false,
             "predicted_rate": null,
-            "oi_usd": 3645200207.68,
-            "updated_at": 1797526204000,
-            "age_s": 0,
+            "oi_usd": 3591846848.66,
+            "updated_at": 1797543608000,
+            "age_s": 217,
             "is_stale": false,
             "settled": {
               "last_rate": 8.01e-05,
@@ -9807,16 +9807,16 @@
             "margin": "usdt",
             "kind": "linear",
             "primary": true,
-            "rate": 3.96e-05,
+            "rate": 5.223e-05,
             "interval_h": 8,
-            "rate_8h": 3.96e-05,
-            "apr_pct": 4.3362,
+            "rate_8h": 5.223e-05,
+            "apr_pct": 5.7192,
             "next_funding_time": 1797552000000,
             "next_derived": false,
             "predicted_rate": null,
-            "oi_usd": 3081604243.92,
-            "updated_at": 1797526365000,
-            "age_s": 0,
+            "oi_usd": 3040337683.75,
+            "updated_at": 1797543766000,
+            "age_s": 59,
             "is_stale": false,
             "settled": {
               "last_rate": 5.401e-05,
@@ -9843,12 +9843,12 @@
             "interval_h": 1,
             "rate_8h": 0.0001,
             "apr_pct": 10.95,
-            "next_funding_time": 1797526800000,
+            "next_funding_time": 1797544800000,
             "next_derived": true,
             "predicted_rate": null,
-            "oi_usd": 2173623336.86,
-            "updated_at": 1797526375000,
-            "age_s": 0,
+            "oi_usd": 2113840396.75,
+            "updated_at": 1797543776000,
+            "age_s": 49,
             "is_stale": false,
             "settled": {
               "last_rate": 1.28e-06,
@@ -9858,11 +9858,11 @@
               "n_7d": 0,
               "n_7d_expected": 168,
               "cum_7d_complete": false,
-              "cum_30d": 0.00089354,
-              "n_30d": 165,
+              "cum_30d": 0.0008393,
+              "n_30d": 160,
               "n_30d_expected": 720,
               "cum_30d_complete": false,
-              "history_from": 1794934800000
+              "history_from": 1794952800000
             }
           },
           {
@@ -9871,16 +9871,16 @@
             "margin": "usdt",
             "kind": "linear",
             "primary": true,
-            "rate": 1.9e-05,
+            "rate": 2.9e-05,
             "interval_h": 8,
-            "rate_8h": 1.9e-05,
-            "apr_pct": 2.0805,
+            "rate_8h": 2.9e-05,
+            "apr_pct": 3.1755,
             "next_funding_time": 1797552000000,
             "next_derived": false,
             "predicted_rate": null,
-            "oi_usd": 1697209413.32,
-            "updated_at": 1797526366000,
-            "age_s": 0,
+            "oi_usd": 1690561006.46,
+            "updated_at": 1797543766000,
+            "age_s": 59,
             "is_stale": false,
             "settled": {
               "last_rate": 1.7e-05,
@@ -9903,16 +9903,16 @@
             "margin": "usdt",
             "kind": "linear",
             "primary": true,
-            "rate": 5.717e-05,
+            "rate": 7.925e-05,
             "interval_h": 8,
-            "rate_8h": 5.717e-05,
-            "apr_pct": 6.2601,
+            "rate_8h": 7.925e-05,
+            "apr_pct": 8.6779,
             "next_funding_time": 1797552000000,
             "next_derived": false,
             "predicted_rate": null,
-            "oi_usd": 1433451402.45,
-            "updated_at": 1797526146000,
-            "age_s": 0,
+            "oi_usd": 1433480755.16,
+            "updated_at": 1797543546000,
+            "age_s": 279,
             "is_stale": false,
             "settled": {
               "last_rate": 5.903e-05,
@@ -9930,53 +9930,21 @@
             }
           },
           {
-            "exchange": "bingx",
-            "symbol": "BTC-USDT",
-            "margin": "usdt",
-            "kind": "linear",
-            "primary": true,
-            "rate": 5.7e-05,
-            "interval_h": 8,
-            "rate_8h": 5.7e-05,
-            "apr_pct": 6.2415,
-            "next_funding_time": 1797552000000,
-            "next_derived": false,
-            "predicted_rate": null,
-            "oi_usd": 1046468668.4,
-            "updated_at": 1797526146000,
-            "age_s": 0,
-            "is_stale": false,
-            "settled": {
-              "last_rate": 6.3e-05,
-              "last_time": 1795507200000,
-              "interval_h": 8,
-              "cum_7d": null,
-              "n_7d": 0,
-              "n_7d_expected": 21,
-              "cum_7d_complete": false,
-              "cum_30d": 0.0007,
-              "n_30d": 20,
-              "n_30d_expected": 90,
-              "cum_30d_complete": false,
-              "history_from": 1794960000000
-            }
-          },
-          {
             "exchange": "whitebit",
             "symbol": "BTCUSDT",
             "margin": "usdt",
             "kind": "linear",
             "primary": true,
-            "rate": 0.0001,
+            "rate": 5.15e-05,
             "interval_h": 8,
-            "rate_8h": 0.0001,
-            "apr_pct": 10.95,
+            "rate_8h": 5.15e-05,
+            "apr_pct": 5.6393,
             "next_funding_time": 1797552000000,
             "next_derived": false,
             "predicted_rate": null,
-            "oi_usd": 999498385.51,
-            "updated_at": 1797526372000,
-            "age_s": 0,
+            "oi_usd": 996417420.06,
+            "updated_at": 1797543772000,
+            "age_s": 53,
             "is_stale": false,
             "settled": {
               "last_rate": -4.392e-05,
@@ -9994,21 +9962,53 @@
             }
           },
           {
+            "exchange": "bingx",
+            "symbol": "BTC-USDT",
+            "margin": "usdt",
+            "kind": "linear",
+            "primary": true,
+            "rate": 7.9e-05,
+            "interval_h": 8,
+            "rate_8h": 7.9e-05,
+            "apr_pct": 8.6505,
+            "next_funding_time": 1797552000000,
+            "next_derived": false,
+            "predicted_rate": null,
+            "oi_usd": 962237475,
+            "updated_at": 1797543546000,
+            "age_s": 279,
+            "is_stale": false,
+            "settled": {
+              "last_rate": 6.3e-05,
+              "last_time": 1795507200000,
+              "interval_h": 8,
+              "cum_7d": null,
+              "n_7d": 0,
+              "n_7d_expected": 21,
+              "cum_7d_complete": false,
+              "cum_30d": 0.0007,
+              "n_30d": 20,
+              "n_30d_expected": 90,
+              "cum_30d_complete": false,
+              "history_from": 1794960000000
+            }
+          },
+          {
             "exchange": "deribit",
             "symbol": "BTCUSDT",
             "margin": "coin",
             "kind": "inverse",
             "primary": true,
-            "rate": 6.69e-06,
+            "rate": 2e-08,
             "interval_h": 8,
-            "rate_8h": 6.69e-06,
-            "apr_pct": 0.7326,
+            "rate_8h": 2e-08,
+            "apr_pct": 0.0022,
             "next_funding_time": null,
             "next_derived": false,
             "predicted_rate": null,
-            "oi_usd": 749225380,
-            "updated_at": 1797526380000,
-            "age_s": 0,
+            "oi_usd": 735331680,
+            "updated_at": 1797543780000,
+            "age_s": 45,
             "is_stale": false,
             "settled": {
               "last_rate": 0,
@@ -10018,11 +10018,11 @@
               "n_7d": 0,
               "n_7d_expected": 168,
               "cum_7d_complete": false,
-              "cum_30d": -0.00035486,
-              "n_30d": 164,
+              "cum_30d": -0.00035499,
+              "n_30d": 159,
               "n_30d_expected": 720,
               "cum_30d_complete": false,
-              "history_from": 1794934800000
+              "history_from": 1794952800000
             }
           },
           {
@@ -10035,12 +10035,12 @@
             "interval_h": 8,
             "rate_8h": 0.0001,
             "apr_pct": 10.95,
-            "next_funding_time": 1797552000123,
+            "next_funding_time": 1797552000132,
             "next_derived": false,
             "predicted_rate": null,
-            "oi_usd": 510699547.26,
-            "updated_at": 1797526371000,
-            "age_s": 0,
+            "oi_usd": 528660804.06,
+            "updated_at": 1797543770000,
+            "age_s": 55,
             "is_stale": false,
             "settled": {
               "last_rate": 2e-05,
@@ -10070,9 +10070,9 @@
             "next_funding_time": 1797552000000,
             "next_derived": false,
             "predicted_rate": null,
-            "oi_usd": 447814019.12,
-            "updated_at": 1797526376000,
-            "age_s": 0,
+            "oi_usd": 449537035.8,
+            "updated_at": 1797543777000,
+            "age_s": 48,
             "is_stale": false,
             "settled": null
           },
@@ -10082,16 +10082,16 @@
             "margin": "other",
             "kind": "linear",
             "primary": true,
-            "rate": 7e-07,
+            "rate": 6.97e-06,
             "interval_h": 1,
-            "rate_8h": 5.6e-06,
-            "apr_pct": 0.6132,
-            "next_funding_time": 1797526800000,
+            "rate_8h": 5.576e-05,
+            "apr_pct": 6.1057,
+            "next_funding_time": 1797544800000,
             "next_derived": true,
             "predicted_rate": null,
-            "oi_usd": 276459594.8,
-            "updated_at": 1797526220000,
-            "age_s": 0,
+            "oi_usd": 277278420.77,
+            "updated_at": 1797543618000,
+            "age_s": 207,
             "is_stale": false,
             "settled": {
               "last_rate": 3.75e-06,
@@ -10101,11 +10101,11 @@
               "n_7d": 0,
               "n_7d_expected": 168,
               "cum_7d_complete": false,
-              "cum_30d": 0.00089152,
-              "n_30d": 164,
+              "cum_30d": 0.00089062,
+              "n_30d": 159,
               "n_30d_expected": 720,
               "cum_30d_complete": false,
-              "history_from": 1794934800000
+              "history_from": 1794952800000
             }
           },
           {
@@ -10114,16 +10114,16 @@
             "margin": "usdt",
             "kind": "linear",
             "primary": true,
-            "rate": 5.817e-05,
+            "rate": 3.397e-05,
             "interval_h": 8,
-            "rate_8h": 5.817e-05,
-            "apr_pct": 6.3696,
+            "rate_8h": 3.397e-05,
+            "apr_pct": 3.7197,
             "next_funding_time": 1797552000000,
             "next_derived": false,
             "predicted_rate": null,
-            "oi_usd": 250474668.18,
-            "updated_at": 1797526166000,
-            "age_s": 0,
+            "oi_usd": 252850304.27,
+            "updated_at": 1797543569000,
+            "age_s": 256,
             "is_stale": false,
             "settled": {
               "last_rate": 9.309e-05,
@@ -10146,16 +10146,16 @@
             "margin": "other",
             "kind": "linear",
             "primary": true,
-            "rate": 3.96e-06,
+            "rate": -2.34e-06,
             "interval_h": 1,
-            "rate_8h": 3.168e-05,
-            "apr_pct": 3.469,
-            "next_funding_time": 1797526800000,
+            "rate_8h": -1.872e-05,
+            "apr_pct": -2.0498,
+            "next_funding_time": 1797544800000,
             "next_derived": true,
             "predicted_rate": null,
-            "oi_usd": 140453203.06,
-            "updated_at": 1797526378000,
-            "age_s": 0,
+            "oi_usd": 140893296.62,
+            "updated_at": 1797543779000,
+            "age_s": 46,
             "is_stale": false,
             "settled": {
               "last_rate": -1.725e-05,
@@ -10165,11 +10165,11 @@
               "n_7d": 0,
               "n_7d_expected": 168,
               "cum_7d_complete": false,
-              "cum_30d": 0.00114507,
-              "n_30d": 161,
+              "cum_30d": 0.0010637,
+              "n_30d": 156,
               "n_30d_expected": 720,
               "cum_30d_complete": false,
-              "history_from": 1794934800000
+              "history_from": 1794952800000
             }
           },
           {
@@ -10178,16 +10178,16 @@
             "margin": "other",
             "kind": "linear",
             "primary": true,
-            "rate": -5.794e-05,
+            "rate": -5.711e-05,
             "interval_h": 4,
-            "rate_8h": -0.00011588,
-            "apr_pct": -12.6889,
-            "next_funding_time": 1797537600000,
+            "rate_8h": -0.00011422,
+            "apr_pct": -12.5071,
+            "next_funding_time": 1797552000000,
             "next_derived": false,
             "predicted_rate": null,
-            "oi_usd": 126072378.64,
-            "updated_at": 1797526341000,
-            "age_s": 0,
+            "oi_usd": 127489138.73,
+            "updated_at": 1797543736000,
+            "age_s": 89,
             "is_stale": false,
             "settled": null
           },
@@ -10197,16 +10197,16 @@
             "margin": "usdc",
             "kind": "linear",
             "primary": true,
-            "rate": 1.2e-05,
+            "rate": -3e-06,
             "interval_h": 1,
-            "rate_8h": 9.6e-05,
-            "apr_pct": 10.512,
-            "next_funding_time": 1797526800000,
+            "rate_8h": -2.4e-05,
+            "apr_pct": -2.628,
+            "next_funding_time": 1797544800000,
             "next_derived": true,
             "predicted_rate": null,
-            "oi_usd": 89742966.29,
-            "updated_at": 1797526376000,
-            "age_s": 0,
+            "oi_usd": 88673855.61,
+            "updated_at": 1797543776000,
+            "age_s": 49,
             "is_stale": false,
             "settled": null
           },
@@ -10216,16 +10216,16 @@
             "margin": "usdt",
             "kind": "linear",
             "primary": true,
-            "rate": 9.506e-05,
+            "rate": 3.165e-05,
             "interval_h": 8,
-            "rate_8h": 9.506e-05,
-            "apr_pct": 10.4091,
+            "rate_8h": 3.165e-05,
+            "apr_pct": 3.4657,
             "next_funding_time": 1797552000000,
             "next_derived": false,
             "predicted_rate": null,
-            "oi_usd": 44972320.97,
-            "updated_at": 1797526206000,
-            "age_s": 0,
+            "oi_usd": 46866977.24,
+            "updated_at": 1797543610000,
+            "age_s": 215,
             "is_stale": false,
             "settled": {
               "last_rate": 4.593e-05,
@@ -10252,12 +10252,12 @@
             "interval_h": 1,
             "rate_8h": 0.0001,
             "apr_pct": 10.95,
-            "next_funding_time": 1797526800000,
+            "next_funding_time": 1797544800000,
             "next_derived": false,
             "predicted_rate": null,
-            "oi_usd": 16821863.83,
-            "updated_at": 1797526382000,
-            "age_s": 0,
+            "oi_usd": 17525740,
+            "updated_at": 1797543782000,
+            "age_s": 43,
             "is_stale": false,
             "settled": null
           },
@@ -10267,16 +10267,16 @@
             "margin": "usdc",
             "kind": "linear",
             "primary": true,
-            "rate": 3.44e-05,
+            "rate": 6.267e-05,
             "interval_h": 8,
-            "rate_8h": 3.44e-05,
-            "apr_pct": 3.7668,
+            "rate_8h": 6.267e-05,
+            "apr_pct": 6.8624,
             "next_funding_time": null,
             "next_derived": false,
             "predicted_rate": null,
-            "oi_usd": 14736158.56,
-            "updated_at": 1797526381000,
-            "age_s": 0,
+            "oi_usd": 14770665.43,
+            "updated_at": 1797543781000,
+            "age_s": 44,
             "is_stale": false,
             "settled": null
           },
@@ -10286,16 +10286,16 @@
             "margin": "usdc",
             "kind": "linear",
             "primary": true,
-            "rate": -1.2e-06,
+            "rate": 5.79e-06,
             "interval_h": 1,
-            "rate_8h": -9.6e-06,
-            "apr_pct": -1.0512,
-            "next_funding_time": 1797526800000,
+            "rate_8h": 4.632e-05,
+            "apr_pct": 5.072,
+            "next_funding_time": 1797544800000,
             "next_derived": true,
             "predicted_rate": null,
-            "oi_usd": 7772569,
-            "updated_at": 1797526373000,
-            "age_s": 0,
+            "oi_usd": 7311780.04,
+            "updated_at": 1797543773000,
+            "age_s": 52,
             "is_stale": false,
             "settled": {
               "last_rate": 8.8e-07,
@@ -10305,11 +10305,11 @@
               "n_7d": 0,
               "n_7d_expected": 168,
               "cum_7d_complete": false,
-              "cum_30d": 0.00053755,
-              "n_30d": 164,
+              "cum_30d": 0.00051379,
+              "n_30d": 159,
               "n_30d_expected": 720,
               "cum_30d_complete": false,
-              "history_from": 1794934800000
+              "history_from": 1794952800000
             }
           },
           {
@@ -10318,16 +10318,16 @@
             "margin": "usdt",
             "kind": "linear",
             "primary": true,
-            "rate": 5.67e-05,
+            "rate": 3.217e-05,
             "interval_h": 8,
-            "rate_8h": 5.67e-05,
-            "apr_pct": 6.2087,
+            "rate_8h": 3.217e-05,
+            "apr_pct": 3.5226,
             "next_funding_time": 1797552000000,
             "next_derived": false,
             "predicted_rate": null,
             "oi_usd": null,
-            "updated_at": 1797526166000,
-            "age_s": 0,
+            "updated_at": 1797543568000,
+            "age_s": 257,
             "is_stale": false,
             "settled": null
           },
@@ -10337,16 +10337,16 @@
             "margin": "usdt",
             "kind": "linear",
             "primary": true,
-            "rate": 5.375e-05,
+            "rate": 2.989e-05,
             "interval_h": 8,
-            "rate_8h": 5.375e-05,
-            "apr_pct": 5.8856,
+            "rate_8h": 2.989e-05,
+            "apr_pct": 3.273,
             "next_funding_time": 1797552000000,
             "next_derived": false,
             "predicted_rate": null,
             "oi_usd": null,
-            "updated_at": 1797526374000,
-            "age_s": 0,
+            "updated_at": 1797543774000,
+            "age_s": 51,
             "is_stale": false,
             "settled": null
           }
@@ -10358,16 +10358,16 @@
             "margin": "usdc",
             "kind": "linear",
             "primary": false,
-            "rate": 6.48e-06,
+            "rate": 2e-08,
             "interval_h": 8,
-            "rate_8h": 6.48e-06,
-            "apr_pct": 0.7096,
+            "rate_8h": 2e-08,
+            "apr_pct": 0.0022,
             "next_funding_time": null,
             "next_derived": false,
             "predicted_rate": null,
-            "oi_usd": 117869185.91,
-            "updated_at": 1797526380000,
-            "age_s": 0,
+            "oi_usd": 111426848.5,
+            "updated_at": 1797543780000,
+            "age_s": 45,
             "is_stale": false,
             "settled": null
           }
@@ -10416,70 +10416,70 @@
     },
     "coinboss_open_interest_btc": {
       "status": "ok",
-      "retrieved_at": "2026-12-17T17:56:50.960333+00:00",
-      "latency_ms": 728,
+      "retrieved_at": "2026-12-17T21:48:20.084721+00:00",
+      "latency_ms": 387,
       "endpoint": "https://www.coinboss.com/api/sd/oi?coin=BTC",
       "data": {
         "success": true,
         "coin": "BTC",
-        "now": 1797526130887,
-        "total_usd": 32263256696.09,
+        "now": 1797543285357,
+        "total_usd": 32063362715.09,
         "n_exchanges": 22,
         "n_contracts": 26,
-        "asof": 1797526850000,
-        "total_usd_single_adjusted": 28905560486.140003,
+        "asof": 1797543415000,
+        "total_usd_single_adjusted": 28737687558.000004,
         "double_sided": {
           "exchanges": [
             "gate",
             "bybit"
           ],
-          "oi_usd": 6715392419.9
+          "oi_usd": 6651350314.18
         },
         "by_kind": {
-          "linear_usd": 31511589636.09,
-          "inverse_usd": 751667060
+          "linear_usd": 31328067425.09,
+          "inverse_usd": 735295290
         },
         "by_margin": {
-          "usdt": 22230693806.480003,
-          "other": 5335925061.409999,
-          "usdc": 3944970768.2000003,
-          "coin": 751667060
+          "usdt": 22139162609.660004,
+          "other": 5336754934.79,
+          "usdc": 3852149880.64,
+          "coin": 735295290
         },
         "by_contract_type": {
-          "perpetual_usd": 27419254128.46,
-          "delivery_usd": 4844002567.63
+          "perpetual_usd": 27219194309.09,
+          "delivery_usd": 4844168406
         },
         "change": {
           "h1": {
-            "pct": 0.35,
-            "cur": 27473323781.4,
-            "prev": 27377833433.2,
+            "pct": -0.49,
+            "cur": 27273429800.4,
+            "prev": 27407803441.45,
             "n_matched": 25,
             "n_total": 25,
             "matched_share_pct": 100,
-            "prev_ts": 1797522300000,
-            "span_min": 64,
+            "prev_ts": 1797539400000,
+            "span_min": 65,
             "basis": "15m_snapshot"
           },
           "h4": {
-            "pct": -0.9,
-            "cur": 27473323781.4,
-            "prev": 27722910524.73,
+            "pct": -1.86,
+            "cur": 27273429800.4,
+            "prev": 27789067581.69,
             "n_matched": 25,
             "n_total": 25,
             "matched_share_pct": 100,
-            "prev_ts": 1797511500000,
-            "span_min": 244,
+            "prev_ts": 1797528600000,
+            "span_min": 245,
             "basis": "15m_snapshot"
           },
           "h24": {
-            "pct": 4.97,
-            "cur": 32263256696.09,
-            "prev": 30735606726.55,
+            "pct": 0.98,
+            "cur": 32063362715.09,
+            "prev": 31751690053.31,
             "n_matched": 22,
             "n_total": 22,
-            "prev_ts": 1797440400000,
-            "span_min": 1429,
+            "prev_ts": 1797458400000,
+            "span_min": 1415,
             "basis": "hourly_snapshot_by_exchange",
             "frozen_excluded": {
               "n_baseline": 0,
@@ -10492,23 +10492,23 @@
         "by_exchange": [
           {
             "exchange": "binance",
-            "oi_usd": 6792770432.12,
-            "share_pct": 21.05,
+            "oi_usd": 6754279343.56,
+            "share_pct": 21.07,
             "n_contracts": 4,
-            "linear_usd": 6792770432.12,
+            "linear_usd": 6754279343.56,
             "inverse_usd": 0,
-            "perpetual_usd": 6738700779.18,
-            "delivery_usd": 54069652.94,
+            "perpetual_usd": 6700043852.25,
+            "delivery_usd": 54235491.31,
             "oi_side": "unstated",
             "oi_usd_single_adjusted": null,
-            "updated_at": 1797526847000,
+            "updated_at": 1797543407000,
             "age_s": 0,
             "is_stale": false
           },
           {
             "exchange": "cme",
             "oi_usd": 4789932914.69,
-            "share_pct": 14.85,
+            "share_pct": 14.94,
             "n_contracts": 1,
             "linear_usd": 4789932914.69,
             "inverse_usd": 0,
@@ -10517,306 +10517,306 @@
             "oi_side": "unstated",
             "oi_usd_single_adjusted": null,
             "updated_at": 1797480613000,
-            "age_s": 45518,
+            "age_s": 62672,
             "is_stale": false
           },
           {
             "exchange": "mexc",
-            "oi_usd": 3811753842.29,
-            "share_pct": 11.81,
+            "oi_usd": 3859697737.91,
+            "share_pct": 12.04,
             "n_contracts": 1,
-            "linear_usd": 3811753842.29,
+            "linear_usd": 3859697737.91,
             "inverse_usd": 0,
-            "perpetual_usd": 3811753842.29,
+            "perpetual_usd": 3859697737.91,
             "delivery_usd": 0,
             "oi_side": "unstated",
             "oi_usd_single_adjusted": null,
-            "updated_at": 1797526850000,
+            "updated_at": 1797543411000,
             "age_s": 0,
             "is_stale": false
           },
           {
             "exchange": "gate",
-            "oi_usd": 3623073886.38,
-            "share_pct": 11.23,
+            "oi_usd": 3602911503.37,
+            "share_pct": 11.24,
             "n_contracts": 1,
-            "linear_usd": 3623073886.38,
+            "linear_usd": 3602911503.37,
             "inverse_usd": 0,
-            "perpetual_usd": 3623073886.38,
+            "perpetual_usd": 3602911503.37,
             "delivery_usd": 0,
             "oi_side": "double",
-            "oi_usd_single_adjusted": 1811536943.19,
-            "updated_at": 1797526808000,
+            "oi_usd_single_adjusted": 1801455751.685,
+            "updated_at": 1797543306000,
             "age_s": 0,
             "is_stale": false
           },
           {
             "exchange": "bybit",
-            "oi_usd": 3092318533.52,
-            "share_pct": 9.58,
+            "oi_usd": 3048438810.81,
+            "share_pct": 9.51,
             "n_contracts": 1,
-            "linear_usd": 3092318533.52,
+            "linear_usd": 3048438810.81,
             "inverse_usd": 0,
-            "perpetual_usd": 3092318533.52,
+            "perpetual_usd": 3048438810.81,
             "delivery_usd": 0,
             "oi_side": "double",
-            "oi_usd_single_adjusted": 1546159266.76,
-            "updated_at": 1797526845000,
+            "oi_usd_single_adjusted": 1524219405.405,
+            "updated_at": 1797543405000,
             "age_s": 0,
             "is_stale": false
           },
           {
             "exchange": "hyperliquid",
-            "oi_usd": 2202613663.78,
-            "share_pct": 6.83,
+            "oi_usd": 2112079545.79,
+            "share_pct": 6.59,
             "n_contracts": 1,
-            "linear_usd": 2202613663.78,
+            "linear_usd": 2112079545.79,
             "inverse_usd": 0,
-            "perpetual_usd": 2202613663.78,
+            "perpetual_usd": 2112079545.79,
             "delivery_usd": 0,
             "oi_side": "unstated",
             "oi_usd_single_adjusted": null,
-            "updated_at": 1797526807000,
+            "updated_at": 1797543357000,
             "age_s": 0,
             "is_stale": false
           },
           {
             "exchange": "bitget",
-            "oi_usd": 1696897585.13,
-            "share_pct": 5.26,
+            "oi_usd": 1692837430.79,
+            "share_pct": 5.28,
             "n_contracts": 1,
-            "linear_usd": 1696897585.13,
+            "linear_usd": 1692837430.79,
             "inverse_usd": 0,
-            "perpetual_usd": 1696897585.13,
+            "perpetual_usd": 1692837430.79,
             "delivery_usd": 0,
             "oi_side": "unstated",
             "oi_usd_single_adjusted": null,
-            "updated_at": 1797526846000,
+            "updated_at": 1797543406000,
             "age_s": 0,
             "is_stale": false
           },
           {
             "exchange": "okx",
-            "oi_usd": 1443813978.44,
-            "share_pct": 4.48,
+            "oi_usd": 1439010999.24,
+            "share_pct": 4.49,
             "n_contracts": 1,
-            "linear_usd": 1443813978.44,
+            "linear_usd": 1439010999.24,
             "inverse_usd": 0,
-            "perpetual_usd": 1443813978.44,
+            "perpetual_usd": 1439010999.24,
             "delivery_usd": 0,
             "oi_side": "unstated",
             "oi_usd_single_adjusted": null,
-            "updated_at": 1797526844000,
-            "age_s": 0,
-            "is_stale": false
-          },
-          {
-            "exchange": "bingx",
-            "oi_usd": 1015265282.4,
-            "share_pct": 3.15,
-            "n_contracts": 1,
-            "linear_usd": 1015265282.4,
-            "inverse_usd": 0,
-            "perpetual_usd": 1015265282.4,
-            "delivery_usd": 0,
-            "oi_side": "unstated",
-            "oi_usd_single_adjusted": null,
-            "updated_at": 1797526768000,
+            "updated_at": 1797543404000,
             "age_s": 0,
             "is_stale": false
           },
           {
             "exchange": "whitebit",
-            "oi_usd": 1003785143.01,
-            "share_pct": 3.11,
+            "oi_usd": 999115899.31,
+            "share_pct": 3.12,
             "n_contracts": 1,
-            "linear_usd": 1003785143.01,
+            "linear_usd": 999115899.31,
             "inverse_usd": 0,
-            "perpetual_usd": 1003785143.01,
+            "perpetual_usd": 999115899.31,
             "delivery_usd": 0,
             "oi_side": "unstated",
             "oi_usd_single_adjusted": null,
-            "updated_at": 1797526801000,
+            "updated_at": 1797543413000,
             "age_s": 0,
             "is_stale": false
           },
           {
-            "exchange": "deribit",
-            "oi_usd": 869888500.96,
-            "share_pct": 2.7,
-            "n_contracts": 2,
-            "linear_usd": 118221440.96,
-            "inverse_usd": 751667060,
-            "perpetual_usd": 869888500.96,
+            "exchange": "bingx",
+            "oi_usd": 962237475,
+            "share_pct": 3,
+            "n_contracts": 1,
+            "linear_usd": 962237475,
+            "inverse_usd": 0,
+            "perpetual_usd": 962237475,
             "delivery_usd": 0,
             "oi_side": "unstated",
             "oi_usd_single_adjusted": null,
-            "updated_at": 1797526813000,
+            "updated_at": 1797543267000,
+            "age_s": 18,
+            "is_stale": false
+          },
+          {
+            "exchange": "deribit",
+            "oi_usd": 846785448.24,
+            "share_pct": 2.64,
+            "n_contracts": 2,
+            "linear_usd": 111490158.24,
+            "inverse_usd": 735295290,
+            "perpetual_usd": 846785448.24,
+            "delivery_usd": 0,
+            "oi_side": "unstated",
+            "oi_usd_single_adjusted": null,
+            "updated_at": 1797543361000,
             "age_s": 0,
             "is_stale": false
           },
           {
             "exchange": "kucoin",
-            "oi_usd": 517189468.49,
-            "share_pct": 1.6,
+            "oi_usd": 529759175.7,
+            "share_pct": 1.65,
             "n_contracts": 1,
-            "linear_usd": 517189468.49,
+            "linear_usd": 529759175.7,
             "inverse_usd": 0,
-            "perpetual_usd": 517189468.49,
+            "perpetual_usd": 529759175.7,
             "delivery_usd": 0,
             "oi_side": "unstated",
             "oi_usd_single_adjusted": null,
-            "updated_at": 1797526791000,
+            "updated_at": 1797543412000,
             "age_s": 0,
             "is_stale": false
           },
           {
             "exchange": "bitfinex",
-            "oi_usd": 449244925.36,
-            "share_pct": 1.39,
+            "oi_usd": 450566548.58,
+            "share_pct": 1.41,
             "n_contracts": 1,
-            "linear_usd": 449244925.36,
+            "linear_usd": 450566548.58,
             "inverse_usd": 0,
-            "perpetual_usd": 449244925.36,
+            "perpetual_usd": 450566548.58,
             "delivery_usd": 0,
             "oi_side": "unstated",
             "oi_usd_single_adjusted": null,
-            "updated_at": 1797526809000,
+            "updated_at": 1797543358000,
             "age_s": 0,
             "is_stale": false
           },
           {
             "exchange": "cryptocom",
-            "oi_usd": 277478090.21,
-            "share_pct": 0.86,
+            "oi_usd": 277782422.93,
+            "share_pct": 0.87,
             "n_contracts": 1,
-            "linear_usd": 277478090.21,
+            "linear_usd": 277782422.93,
             "inverse_usd": 0,
-            "perpetual_usd": 277478090.21,
+            "perpetual_usd": 277782422.93,
             "delivery_usd": 0,
             "oi_side": "unstated",
             "oi_usd_single_adjusted": null,
-            "updated_at": 1797526804000,
+            "updated_at": 1797543415000,
             "age_s": 0,
             "is_stale": false
           },
           {
             "exchange": "aster",
-            "oi_usd": 251331808.29,
-            "share_pct": 0.78,
+            "oi_usd": 253427607.86,
+            "share_pct": 0.79,
             "n_contracts": 1,
-            "linear_usd": 251331808.29,
+            "linear_usd": 253427607.86,
             "inverse_usd": 0,
-            "perpetual_usd": 251331808.29,
+            "perpetual_usd": 253427607.86,
             "delivery_usd": 0,
             "oi_side": "unstated",
             "oi_usd_single_adjusted": null,
-            "updated_at": 1797526807000,
+            "updated_at": 1797543305000,
             "age_s": 0,
             "is_stale": false
           },
           {
             "exchange": "kraken",
-            "oi_usd": 141726436.11,
+            "oi_usd": 141232738.5,
             "share_pct": 0.44,
             "n_contracts": 1,
-            "linear_usd": 141726436.11,
+            "linear_usd": 141232738.5,
             "inverse_usd": 0,
-            "perpetual_usd": 141726436.11,
+            "perpetual_usd": 141232738.5,
             "delivery_usd": 0,
             "oi_side": "unstated",
             "oi_usd_single_adjusted": null,
-            "updated_at": 1797526811000,
+            "updated_at": 1797543360000,
             "age_s": 0,
             "is_stale": false
           },
           {
             "exchange": "edgex",
-            "oi_usd": 126787620.4,
-            "share_pct": 0.39,
+            "oi_usd": 127806858.67,
+            "share_pct": 0.4,
             "n_contracts": 1,
-            "linear_usd": 126787620.4,
+            "linear_usd": 127806858.67,
             "inverse_usd": 0,
-            "perpetual_usd": 126787620.4,
+            "perpetual_usd": 127806858.67,
             "delivery_usd": 0,
             "oi_side": "unstated",
             "oi_usd_single_adjusted": null,
-            "updated_at": 1797526647000,
-            "age_s": 0,
+            "updated_at": 1797543133000,
+            "age_s": 152,
             "is_stale": false
           },
           {
             "exchange": "lighter",
-            "oi_usd": 89528489.15,
+            "oi_usd": 88795520.17,
             "share_pct": 0.28,
             "n_contracts": 1,
-            "linear_usd": 89528489.15,
+            "linear_usd": 88795520.17,
             "inverse_usd": 0,
-            "perpetual_usd": 89528489.15,
+            "perpetual_usd": 88795520.17,
             "delivery_usd": 0,
             "oi_side": "unstated",
             "oi_usd_single_adjusted": null,
-            "updated_at": 1797526807000,
+            "updated_at": 1797543357000,
             "age_s": 0,
             "is_stale": false
           },
           {
             "exchange": "htx",
-            "oi_usd": 28614887.3,
-            "share_pct": 0.09,
+            "oi_usd": 46999194.04,
+            "share_pct": 0.15,
             "n_contracts": 1,
-            "linear_usd": 28614887.3,
+            "linear_usd": 46999194.04,
             "inverse_usd": 0,
-            "perpetual_usd": 28614887.3,
+            "perpetual_usd": 46999194.04,
             "delivery_usd": 0,
             "oi_side": "unstated",
             "oi_usd_single_adjusted": null,
-            "updated_at": 1797526811000,
+            "updated_at": 1797543309000,
             "age_s": 0,
             "is_stale": false
           },
           {
             "exchange": "backpack",
-            "oi_usd": 16864693.17,
+            "oi_usd": 17538237.18,
             "share_pct": 0.05,
             "n_contracts": 1,
-            "linear_usd": 16864693.17,
+            "linear_usd": 17538237.18,
             "inverse_usd": 0,
-            "perpetual_usd": 16864693.17,
+            "perpetual_usd": 17538237.18,
             "delivery_usd": 0,
             "oi_side": "unstated",
             "oi_usd_single_adjusted": null,
-            "updated_at": 1797526815000,
+            "updated_at": 1797543363000,
             "age_s": 0,
             "is_stale": false
           },
           {
             "exchange": "paradex",
-            "oi_usd": 14813962.58,
+            "oi_usd": 14797967.05,
             "share_pct": 0.05,
             "n_contracts": 1,
-            "linear_usd": 14813962.58,
+            "linear_usd": 14797967.05,
             "inverse_usd": 0,
-            "perpetual_usd": 14813962.58,
+            "perpetual_usd": 14797967.05,
             "delivery_usd": 0,
             "oi_side": "unstated",
             "oi_usd_single_adjusted": null,
-            "updated_at": 1797526814000,
+            "updated_at": 1797543362000,
             "age_s": 0,
             "is_stale": false
           },
           {
             "exchange": "dydx",
-            "oi_usd": 7562552.31,
+            "oi_usd": 7329335.7,
             "share_pct": 0.02,
             "n_contracts": 1,
-            "linear_usd": 7562552.31,
+            "linear_usd": 7329335.7,
             "inverse_usd": 0,
-            "perpetual_usd": 7562552.31,
+            "perpetual_usd": 7329335.7,
             "delivery_usd": 0,
             "oi_side": "unstated",
             "oi_usd_single_adjusted": null,
-            "updated_at": 1797526804000,
+            "updated_at": 1797543415000,
             "age_s": 0,
             "is_stale": false
           }
@@ -10826,7 +10826,7 @@
             "exchange": "binance",
             "symbol": "BTCUSDT",
             "native_symbol": null,
-            "oi_usd": 5243334812.93,
+            "oi_usd": 5199924735.74,
             "oi_side": "unstated",
             "oi_usd_single": null,
             "margin": "usdt",
@@ -10834,7 +10834,7 @@
             "contract_type": "perpetual",
             "expiry_ts": null,
             "margin_basis": "venue_default",
-            "updated_at": 1797526847000,
+            "updated_at": 1797543407000,
             "age_s": 0,
             "is_stale": false,
             "collector": "metrics",
@@ -10853,7 +10853,7 @@
             "expiry_ts": null,
             "margin_basis": "venue_default",
             "updated_at": 1797480613000,
-            "age_s": 45518,
+            "age_s": 62672,
             "is_stale": false,
             "collector": "metrics",
             "included_since": null
@@ -10862,7 +10862,7 @@
             "exchange": "mexc",
             "symbol": "BTC_USDT",
             "native_symbol": null,
-            "oi_usd": 3811753842.29,
+            "oi_usd": 3859697737.91,
             "oi_side": "unstated",
             "oi_usd_single": null,
             "margin": "usdt",
@@ -10870,7 +10870,7 @@
             "contract_type": "perpetual",
             "expiry_ts": null,
             "margin_basis": "venue_default",
-            "updated_at": 1797526850000,
+            "updated_at": 1797543411000,
             "age_s": 0,
             "is_stale": false,
             "collector": "metrics",
@@ -10880,15 +10880,15 @@
             "exchange": "gate",
             "symbol": "BTC_USDT",
             "native_symbol": null,
-            "oi_usd": 3623073886.38,
+            "oi_usd": 3602911503.37,
             "oi_side": "double",
-            "oi_usd_single": 1811536943.19,
+            "oi_usd_single": 1801455751.685,
             "margin": "usdt",
             "kind": "linear",
             "contract_type": "perpetual",
             "expiry_ts": null,
             "margin_basis": "venue_default",
-            "updated_at": 1797526808000,
+            "updated_at": 1797543306000,
             "age_s": 0,
             "is_stale": false,
             "collector": "metrics",
@@ -10898,15 +10898,15 @@
             "exchange": "bybit",
             "symbol": "BTCUSDT",
             "native_symbol": null,
-            "oi_usd": 3092318533.52,
+            "oi_usd": 3048438810.81,
             "oi_side": "double",
-            "oi_usd_single": 1546159266.76,
+            "oi_usd_single": 1524219405.405,
             "margin": "usdt",
             "kind": "linear",
             "contract_type": "perpetual",
             "expiry_ts": null,
             "margin_basis": "venue_default",
-            "updated_at": 1797526845000,
+            "updated_at": 1797543405000,
             "age_s": 0,
             "is_stale": false,
             "collector": "metrics",
@@ -10916,7 +10916,7 @@
             "exchange": "hyperliquid",
             "symbol": "BTCUSDT",
             "native_symbol": null,
-            "oi_usd": 2202613663.78,
+            "oi_usd": 2112079545.79,
             "oi_side": "unstated",
             "oi_usd_single": null,
             "margin": "usdc",
@@ -10924,7 +10924,7 @@
             "contract_type": "perpetual",
             "expiry_ts": null,
             "margin_basis": "venue_default",
-            "updated_at": 1797526807000,
+            "updated_at": 1797543357000,
             "age_s": 0,
             "is_stale": false,
             "collector": "metrics",
@@ -10934,7 +10934,7 @@
             "exchange": "bitget",
             "symbol": "BTCUSDT",
             "native_symbol": null,
-            "oi_usd": 1696897585.13,
+            "oi_usd": 1692837430.79,
             "oi_side": "unstated",
             "oi_usd_single": null,
             "margin": "usdt",
@@ -10942,7 +10942,7 @@
             "contract_type": "perpetual",
             "expiry_ts": null,
             "margin_basis": "venue_default",
-            "updated_at": 1797526846000,
+            "updated_at": 1797543406000,
             "age_s": 0,
             "is_stale": false,
             "collector": "metrics",
@@ -10952,7 +10952,7 @@
             "exchange": "binance",
             "symbol": "BTCUSDC",
             "native_symbol": "BTCUSDC",
-            "oi_usd": 1495365966.25,
+            "oi_usd": 1500119116.51,
             "oi_side": "unstated",
             "oi_usd_single": null,
             "margin": "usdc",
@@ -10960,7 +10960,7 @@
             "contract_type": "perpetual",
             "expiry_ts": null,
             "margin_basis": "contract_spec",
-            "updated_at": 1797526847000,
+            "updated_at": 1797543407000,
             "age_s": 0,
             "is_stale": false,
             "collector": "selfdata",
@@ -10970,7 +10970,7 @@
             "exchange": "okx",
             "symbol": "BTC-USDT-SWAP",
             "native_symbol": null,
-            "oi_usd": 1443813978.44,
+            "oi_usd": 1439010999.24,
             "oi_side": "unstated",
             "oi_usd_single": null,
             "margin": "usdt",
@@ -10978,25 +10978,7 @@
             "contract_type": "perpetual",
             "expiry_ts": null,
             "margin_basis": "venue_default",
-            "updated_at": 1797526844000,
-            "age_s": 0,
-            "is_stale": false,
-            "collector": "metrics",
-            "included_since": null
-          },
-          {
-            "exchange": "bingx",
-            "symbol": "BTC-USDT",
-            "native_symbol": null,
-            "oi_usd": 1015265282.4,
-            "oi_side": "unstated",
-            "oi_usd_single": null,
-            "margin": "usdt",
-            "kind": "linear",
-            "contract_type": "perpetual",
-            "expiry_ts": null,
-            "margin_basis": "venue_default",
-            "updated_at": 1797526768000,
+            "updated_at": 1797543404000,
             "age_s": 0,
             "is_stale": false,
             "collector": "metrics",
@@ -11006,7 +10988,7 @@
             "exchange": "whitebit",
             "symbol": "BTCUSDT",
             "native_symbol": null,
-            "oi_usd": 1003785143.01,
+            "oi_usd": 999115899.31,
             "oi_side": "unstated",
             "oi_usd_single": null,
             "margin": "usdt",
@@ -11014,8 +10996,26 @@
             "contract_type": "perpetual",
             "expiry_ts": null,
             "margin_basis": "venue_default",
-            "updated_at": 1797526801000,
+            "updated_at": 1797543413000,
             "age_s": 0,
+            "is_stale": false,
+            "collector": "metrics",
+            "included_since": null
+          },
+          {
+            "exchange": "bingx",
+            "symbol": "BTC-USDT",
+            "native_symbol": null,
+            "oi_usd": 962237475,
+            "oi_side": "unstated",
+            "oi_usd_single": null,
+            "margin": "usdt",
+            "kind": "linear",
+            "contract_type": "perpetual",
+            "expiry_ts": null,
+            "margin_basis": "venue_default",
+            "updated_at": 1797543267000,
+            "age_s": 18,
             "is_stale": false,
             "collector": "metrics",
             "included_since": null
@@ -11024,7 +11024,7 @@
             "exchange": "deribit",
             "symbol": "BTCUSDT",
             "native_symbol": null,
-            "oi_usd": 751667060,
+            "oi_usd": 735295290,
             "oi_side": "unstated",
             "oi_usd_single": null,
             "margin": "coin",
@@ -11032,7 +11032,7 @@
             "contract_type": "perpetual",
             "expiry_ts": null,
             "margin_basis": "venue_default",
-            "updated_at": 1797526813000,
+            "updated_at": 1797543361000,
             "age_s": 0,
             "is_stale": false,
             "collector": "metrics",
@@ -11042,7 +11042,7 @@
             "exchange": "kucoin",
             "symbol": "BTCUSDT",
             "native_symbol": null,
-            "oi_usd": 517189468.49,
+            "oi_usd": 529759175.7,
             "oi_side": "unstated",
             "oi_usd_single": null,
             "margin": "usdt",
@@ -11050,7 +11050,7 @@
             "contract_type": "perpetual",
             "expiry_ts": null,
             "margin_basis": "venue_default",
-            "updated_at": 1797526791000,
+            "updated_at": 1797543412000,
             "age_s": 0,
             "is_stale": false,
             "collector": "metrics",
@@ -11060,7 +11060,7 @@
             "exchange": "bitfinex",
             "symbol": "BTCUSDT",
             "native_symbol": null,
-            "oi_usd": 449244925.36,
+            "oi_usd": 450566548.58,
             "oi_side": "unstated",
             "oi_usd_single": null,
             "margin": "usdt",
@@ -11068,7 +11068,7 @@
             "contract_type": "perpetual",
             "expiry_ts": null,
             "margin_basis": "venue_default",
-            "updated_at": 1797526809000,
+            "updated_at": 1797543358000,
             "age_s": 0,
             "is_stale": false,
             "collector": "metrics",
@@ -11078,7 +11078,7 @@
             "exchange": "cryptocom",
             "symbol": "BTCUSDT",
             "native_symbol": null,
-            "oi_usd": 277478090.21,
+            "oi_usd": 277782422.93,
             "oi_side": "unstated",
             "oi_usd_single": null,
             "margin": "other",
@@ -11086,7 +11086,7 @@
             "contract_type": "perpetual",
             "expiry_ts": null,
             "margin_basis": "venue_default",
-            "updated_at": 1797526804000,
+            "updated_at": 1797543415000,
             "age_s": 0,
             "is_stale": false,
             "collector": "metrics",
@@ -11096,7 +11096,7 @@
             "exchange": "aster",
             "symbol": "BTCUSDT",
             "native_symbol": null,
-            "oi_usd": 251331808.29,
+            "oi_usd": 253427607.86,
             "oi_side": "unstated",
             "oi_usd_single": null,
             "margin": "usdt",
@@ -11104,7 +11104,7 @@
             "contract_type": "perpetual",
             "expiry_ts": null,
             "margin_basis": "venue_default",
-            "updated_at": 1797526807000,
+            "updated_at": 1797543305000,
             "age_s": 0,
             "is_stale": false,
             "collector": "metrics",
@@ -11114,7 +11114,7 @@
             "exchange": "kraken",
             "symbol": "BTCUSDT",
             "native_symbol": null,
-            "oi_usd": 141726436.11,
+            "oi_usd": 141232738.5,
             "oi_side": "unstated",
             "oi_usd_single": null,
             "margin": "other",
@@ -11122,7 +11122,7 @@
             "contract_type": "perpetual",
             "expiry_ts": null,
             "margin_basis": "venue_default",
-            "updated_at": 1797526811000,
+            "updated_at": 1797543360000,
             "age_s": 0,
             "is_stale": false,
             "collector": "metrics",
@@ -11132,7 +11132,7 @@
             "exchange": "edgex",
             "symbol": "BTCUSDC",
             "native_symbol": null,
-            "oi_usd": 126787620.4,
+            "oi_usd": 127806858.67,
             "oi_side": "unstated",
             "oi_usd_single": null,
             "margin": "other",
@@ -11140,8 +11140,8 @@
             "contract_type": "perpetual",
             "expiry_ts": null,
             "margin_basis": "venue_default",
-            "updated_at": 1797526647000,
-            "age_s": 0,
+            "updated_at": 1797543133000,
+            "age_s": 152,
             "is_stale": false,
             "collector": "metrics",
             "included_since": null
@@ -11150,7 +11150,7 @@
             "exchange": "deribit",
             "symbol": "BTCUSDC",
             "native_symbol": null,
-            "oi_usd": 118221440.96,
+            "oi_usd": 111490158.24,
             "oi_side": "unstated",
             "oi_usd_single": null,
             "margin": "usdc",
@@ -11158,7 +11158,7 @@
             "contract_type": "perpetual",
             "expiry_ts": null,
             "margin_basis": "venue_default",
-            "updated_at": 1797526813000,
+            "updated_at": 1797543361000,
             "age_s": 0,
             "is_stale": false,
             "collector": "metrics",
@@ -11168,7 +11168,7 @@
             "exchange": "lighter",
             "symbol": "BTCUSDT",
             "native_symbol": null,
-            "oi_usd": 89528489.15,
+            "oi_usd": 88795520.17,
             "oi_side": "unstated",
             "oi_usd_single": null,
             "margin": "usdc",
@@ -11176,25 +11176,7 @@
             "contract_type": "perpetual",
             "expiry_ts": null,
             "margin_basis": "venue_default",
-            "updated_at": 1797526807000,
-            "age_s": 0,
-            "is_stale": false,
-            "collector": "metrics",
-            "included_since": null
-          },
-          {
-            "exchange": "binance",
-            "symbol": "BTCUSDT_261225",
-            "native_symbol": null,
-            "oi_usd": 31887350.67,
-            "oi_side": "unstated",
-            "oi_usd_single": null,
-            "margin": "usdt",
-            "kind": "linear",
-            "contract_type": "delivery",
-            "expiry_ts": null,
-            "margin_basis": "venue_default",
-            "updated_at": 1797526847000,
+            "updated_at": 1797543357000,
             "age_s": 0,
             "is_stale": false,
             "collector": "metrics",
@@ -11204,7 +11186,7 @@
             "exchange": "htx",
             "symbol": "BTC-USDT",
             "native_symbol": null,
-            "oi_usd": 28614887.3,
+            "oi_usd": 46999194.04,
             "oi_side": "unstated",
             "oi_usd_single": null,
             "margin": "usdt",
@@ -11212,7 +11194,25 @@
             "contract_type": "perpetual",
             "expiry_ts": null,
             "margin_basis": "venue_default",
-            "updated_at": 1797526811000,
+            "updated_at": 1797543309000,
+            "age_s": 0,
+            "is_stale": false,
+            "collector": "metrics",
+            "included_since": null
+          },
+          {
+            "exchange": "binance",
+            "symbol": "BTCUSDT_261225",
+            "native_symbol": null,
+            "oi_usd": 31920303.53,
+            "oi_side": "unstated",
+            "oi_usd_single": null,
+            "margin": "usdt",
+            "kind": "linear",
+            "contract_type": "delivery",
+            "expiry_ts": null,
+            "margin_basis": "venue_default",
+            "updated_at": 1797543407000,
             "age_s": 0,
             "is_stale": false,
             "collector": "metrics",
@@ -11222,7 +11222,7 @@
             "exchange": "binance",
             "symbol": "BTCUSDT_270326",
             "native_symbol": null,
-            "oi_usd": 22182302.27,
+            "oi_usd": 22315187.78,
             "oi_side": "unstated",
             "oi_usd_single": null,
             "margin": "usdt",
@@ -11230,8 +11230,8 @@
             "contract_type": "delivery",
             "expiry_ts": null,
             "margin_basis": "venue_default",
-            "updated_at": 1797526744000,
-            "age_s": 0,
+            "updated_at": 1797543244000,
+            "age_s": 41,
             "is_stale": false,
             "collector": "metrics",
             "included_since": null
@@ -11240,7 +11240,7 @@
             "exchange": "backpack",
             "symbol": "BTCUSDT",
             "native_symbol": null,
-            "oi_usd": 16864693.17,
+            "oi_usd": 17538237.18,
             "oi_side": "unstated",
             "oi_usd_single": null,
             "margin": "usdc",
@@ -11248,7 +11248,7 @@
             "contract_type": "perpetual",
             "expiry_ts": null,
             "margin_basis": "venue_default",
-            "updated_at": 1797526815000,
+            "updated_at": 1797543363000,
             "age_s": 0,
             "is_stale": false,
             "collector": "metrics",
@@ -11258,7 +11258,7 @@
             "exchange": "paradex",
             "symbol": "BTCUSDT",
             "native_symbol": null,
-            "oi_usd": 14813962.58,
+            "oi_usd": 14797967.05,
             "oi_side": "unstated",
             "oi_usd_single": null,
             "margin": "usdc",
@@ -11266,7 +11266,7 @@
             "contract_type": "perpetual",
             "expiry_ts": null,
             "margin_basis": "venue_default",
-            "updated_at": 1797526814000,
+            "updated_at": 1797543362000,
             "age_s": 0,
             "is_stale": false,
             "collector": "metrics",
@@ -11276,7 +11276,7 @@
             "exchange": "dydx",
             "symbol": "BTCUSDT",
             "native_symbol": null,
-            "oi_usd": 7562552.31,
+            "oi_usd": 7329335.7,
             "oi_side": "unstated",
             "oi_usd_single": null,
             "margin": "usdc",
@@ -11284,7 +11284,7 @@
             "contract_type": "perpetual",
             "expiry_ts": null,
             "margin_basis": "venue_default",
-            "updated_at": 1797526804000,
+            "updated_at": 1797543415000,
             "age_s": 0,
             "is_stale": false,
             "collector": "metrics",
@@ -11301,8 +11301,8 @@
             "hyperliquid",
             "bitget",
             "okx",
-            "bingx",
             "whitebit",
+            "bingx",
             "deribit",
             "kucoin",
             "bitfinex",
@@ -11332,53 +11332,53 @@
     },
     "coinboss_liquidations_overview": {
       "status": "ok",
-      "retrieved_at": "2026-12-17T17:56:50.833775+00:00",
-      "latency_ms": 602,
+      "retrieved_at": "2026-12-17T21:48:19.910160+00:00",
+      "latency_ms": 212,
       "endpoint": "https://www.coinboss.com/api/liquidations/overview",
       "data": {
         "success": true,
         "data": {
           "1h": {
-            "long_usd": 1427030.9699999997,
-            "short_usd": 13765891.929999996,
-            "total_usd": 15192922.899999995,
-            "cnt": 1942
+            "long_usd": 1424155.3799999987,
+            "short_usd": 1122305.94,
+            "total_usd": 2546461.3199999984,
+            "cnt": 628
           },
           "4h": {
-            "long_usd": 17304431.550000004,
-            "short_usd": 93574250.3399999,
-            "total_usd": 110878681.8899999,
-            "cnt": 13356
+            "long_usd": 5050644.88,
+            "short_usd": 7446593.10000001,
+            "total_usd": 12497237.98000001,
+            "cnt": 3838
           },
           "12h": {
-            "long_usd": 33712639.59999994,
-            "short_usd": 156561939.0699998,
-            "total_usd": 190274578.66999975,
-            "cnt": 33412
+            "long_usd": 29313113.44,
+            "short_usd": 147887080.44,
+            "total_usd": 177200193.88,
+            "cnt": 28867
           },
           "24h": {
-            "long_usd": 56455328.46000001,
-            "short_usd": 332314527.51000196,
-            "total_usd": 388769855.97000194,
-            "cnt": 65076
+            "long_usd": 51280939.919999994,
+            "short_usd": 287203278.0500016,
+            "total_usd": 338484217.97000164,
+            "cnt": 58478
           }
         }
       }
     },
     "coinboss_liquidations_btc": {
       "status": "error",
-      "retrieved_at": "2026-12-17T17:57:05.268915+00:00",
+      "retrieved_at": "2026-12-17T21:48:34.730917+00:00",
       "error": "RuntimeError: https://www.coinboss.com/api/liquidations?symbol=BTCUSDT&limit=100: TimeoutError: The read operation timed out"
     },
     "coinboss_market_tickers_btc": {
       "status": "error",
-      "retrieved_at": "2026-12-17T17:57:05.265438+00:00",
+      "retrieved_at": "2026-12-17T21:48:34.777357+00:00",
       "error": "RuntimeError: https://www.coinboss.com/api/market/tickers?coin=BTC: TimeoutError: The read operation timed out"
     },
     "bitcoin_etf_flows_tftc": {
       "status": "ok",
-      "retrieved_at": "2026-12-17T17:56:50.347968+00:00",
-      "latency_ms": 63,
+      "retrieved_at": "2026-12-17T21:48:19.847928+00:00",
+      "latency_ms": 64,
       "endpoint": "https://www.tftc.io/bitcoin-etf-flows/latest.json",
       "data": {
         "name": "US Spot Bitcoin ETF Flows, latest session",
@@ -11468,8 +11468,8 @@
     },
     "fred_macro": {
       "status": "ok",
-      "retrieved_at": "2026-12-17T17:57:00.468176+00:00",
-      "latency_ms": 10118,
+      "retrieved_at": "2026-12-17T21:48:30.060688+00:00",
+      "latency_ms": 10215,
       "endpoint": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=<one-series-per-request>",
       "data": {
         "provider": "FRED",
@@ -11482,15 +11482,15 @@
           "UNRATE"
         ],
         "latest_observation": {
-          "date": "2026-12-15",
+          "date": "2026-12-16",
           "values": {
-            "DGS10": 4.84
+            "DGS10": 4.9
           }
         },
         "latest_by_series": {
           "DGS10": {
-            "date": "2026-12-15",
-            "value": 4.84
+            "date": "2026-12-16",
+            "value": 4.9
           },
           "DTWEXBGS": {
             "date": "2026-12-11",
@@ -11514,13 +11514,6 @@
           }
         },
         "observations": [
-          {
-            "date": "2026-10-13",
-            "values": {
-              "DGS10": 5.21,
-              "DTWEXBGS": 121.4433
-            }
-          },
           {
             "date": "2026-10-14",
             "values": {
@@ -11828,14 +11821,20 @@
             "values": {
               "DGS10": 4.84
             }
+          },
+          {
+            "date": "2026-12-16",
+            "values": {
+              "DGS10": 4.9
+            }
           }
         ]
       }
     },
     "okx_eea_btc_usdc_ticker": {
       "status": "ok",
-      "retrieved_at": "2026-12-17T17:56:50.683083+00:00",
-      "latency_ms": 188,
+      "retrieved_at": "2026-12-17T21:48:20.069210+00:00",
+      "latency_ms": 226,
       "endpoint": "https://eea.okx.com/api/v5/market/ticker?instId=BTC-USDC",
       "data": {
         "code": "0",
@@ -11843,18 +11842,18 @@
           {
             "instType": "SPOT",
             "instId": "BTC-USDC",
-            "last": "46222.3",
-            "lastSz": "0.00011141",
-            "askPx": "46225.7",
-            "askSz": "0.02258034",
-            "bidPx": "46225.6",
-            "bidSz": "0.15829027",
-            "open24h": "42712.3",
-            "high24h": "46359.2",
-            "low24h": "42463.7",
-            "volCcy24h": "109349146.937565875",
-            "vol24h": "2443.79242953",
-            "ts": "1797530209567",
+            "last": "45931.7",
+            "lastSz": "0.00945255",
+            "askPx": "45934.2",
+            "askSz": "0.0718894",
+            "bidPx": "45934.1",
+            "bidSz": "0.05573103",
+            "open24h": "43961.5",
+            "high24h": "46450",
+            "low24h": "43706.9",
+            "volCcy24h": "89877219.083007712",
+            "vol24h": "1989.3326617",
+            "ts": "1797544099366",
             "sodUtc0": "43992",
             "sodUtc8": "45506.5"
           }
@@ -11864,8 +11863,8 @@
     },
     "okx_eea_zec_usdc_ticker": {
       "status": "ok",
-      "retrieved_at": "2026-12-17T17:56:50.886041+00:00",
-      "latency_ms": 203,
+      "retrieved_at": "2026-12-17T21:48:20.070272+00:00",
+      "latency_ms": 225,
       "endpoint": "https://eea.okx.com/api/v5/market/ticker?instId=ZEC-USDC",
       "data": {
         "code": "0",
@@ -11873,18 +11872,18 @@
           {
             "instType": "SPOT",
             "instId": "ZEC-USDC",
-            "last": "674.44",
-            "lastSz": "0.01483",
-            "askPx": "674.6",
-            "askSz": "0.23162",
-            "bidPx": "674.35",
-            "bidSz": "0.17315",
-            "open24h": "604.35",
-            "high24h": "682.42",
-            "low24h": "602.85",
-            "volCcy24h": "3748564.866448",
-            "vol24h": "5715.94441",
-            "ts": "1797530209372",
+            "last": "676.16",
+            "lastSz": "0.02917",
+            "askPx": "676.46",
+            "askSz": "0.02979",
+            "bidPx": "676.36",
+            "bidSz": "1.10908",
+            "open24h": "626.72",
+            "high24h": "689.83",
+            "low24h": "626.35",
+            "volCcy24h": "3794122.2493673",
+            "vol24h": "5716.36794",
+            "ts": "1797544099371",
             "sodUtc0": "651.64",
             "sodUtc8": "658.43"
           }
@@ -11894,8 +11893,8 @@
     },
     "okx_eea_zec_xperp_ticker": {
       "status": "ok",
-      "retrieved_at": "2026-12-17T17:56:50.886760+00:00",
-      "latency_ms": 182,
+      "retrieved_at": "2026-12-17T21:48:20.070411+00:00",
+      "latency_ms": 222,
       "endpoint": "https://eea.okx.com/api/v5/market/ticker?instId=ZEC-USD_UM_XPERP-310530",
       "data": {
         "code": "0",
@@ -11903,18 +11902,18 @@
           {
             "instType": "FUTURES",
             "instId": "ZEC-USD_UM_XPERP-310530",
-            "last": "673.89",
-            "lastSz": "1",
-            "askPx": "673.97",
-            "askSz": "12",
-            "bidPx": "673.87",
-            "bidSz": "12",
-            "open24h": "604",
-            "high24h": "682",
-            "low24h": "602.48",
-            "volCcy24h": "30918.88",
-            "vol24h": "3091888",
-            "ts": "1797530209468",
+            "last": "675.76",
+            "lastSz": "29",
+            "askPx": "676.04",
+            "askSz": "295",
+            "bidPx": "675.93",
+            "bidSz": "42",
+            "open24h": "626.63",
+            "high24h": "689.99",
+            "low24h": "625.75",
+            "volCcy24h": "33156.58",
+            "vol24h": "3315658",
+            "ts": "1797544099675",
             "sodUtc0": "651.4",
             "sodUtc8": "657.52"
           }
@@ -11924,8 +11923,8 @@
     },
     "okx_eea_zec_xperp_book": {
       "status": "ok",
-      "retrieved_at": "2026-12-17T17:56:50.904418+00:00",
-      "latency_ms": 193,
+      "retrieved_at": "2026-12-17T21:48:20.055760+00:00",
+      "latency_ms": 197,
       "endpoint": "https://eea.okx.com/api/v5/market/books?instId=ZEC-USD_UM_XPERP-310530&sz=50",
       "data": {
         "code": "0",
@@ -11934,272 +11933,140 @@
           {
             "asks": [
               [
-                "673.97",
+                "675.96",
+                "94",
+                "0",
+                "1"
+              ],
+              [
+                "675.97",
                 "12",
                 "0",
                 "1"
               ],
               [
-                "673.99",
+                "675.98",
                 "12",
                 "0",
                 "1"
-              ],
-              [
-                "674",
-                "26",
-                "0",
-                "2"
-              ],
-              [
-                "674.02",
-                "12",
-                "0",
-                "1"
-              ],
-              [
-                "674.03",
-                "12",
-                "0",
-                "1"
-              ],
-              [
-                "674.1",
-                "373",
-                "0",
-                "1"
-              ],
-              [
-                "674.31",
-                "373",
-                "0",
-                "1"
-              ],
-              [
-                "674.35",
-                "1013",
-                "0",
-                "1"
-              ],
-              [
-                "674.52",
-                "373",
-                "0",
-                "1"
-              ],
-              [
-                "674.61",
-                "8302",
-                "0",
-                "1"
-              ],
-              [
-                "674.72",
-                "148",
-                "0",
-                "1"
-              ],
-              [
-                "674.73",
-                "373",
-                "0",
-                "1"
-              ],
-              [
-                "674.84",
-                "222",
-                "0",
-                "1"
-              ],
-              [
-                "674.9",
-                "148",
-                "0",
-                "1"
-              ],
-              [
-                "674.91",
-                "60",
-                "0",
-                "1"
-              ],
-              [
-                "675.05",
-                "373",
-                "0",
-                "1"
-              ],
-              [
-                "675.06",
-                "148",
-                "0",
-                "1"
-              ],
-              [
-                "675.14",
-                "2",
-                "0",
-                "1"
-              ],
-              [
-                "675.17",
-                "429",
-                "0",
-                "1"
-              ],
-              [
-                "675.23",
-                "148",
-                "0",
-                "1"
-              ],
-              [
-                "675.27",
-                "373",
-                "0",
-                "1"
-              ],
-              [
-                "675.42",
-                "429",
-                "0",
-                "1"
-              ],
-              [
-                "675.48",
-                "148",
-                "0",
-                "1"
-              ],
-              [
-                "675.5",
-                "4",
-                "0",
-                "1"
-              ],
-              [
-                "675.55",
-                "373",
-                "0",
-                "1"
-              ],
-              [
-                "675.73",
-                "295",
-                "0",
-                "1"
-              ],
-              [
-                "675.75",
-                "429",
-                "0",
-                "1"
-              ],
-              [
-                "675.91",
-                "817",
-                "0",
-                "2"
               ],
               [
                 "675.99",
-                "7",
-                "0",
-                "2"
-              ],
-              [
-                "676",
-                "428",
+                "12",
                 "0",
                 "1"
               ],
               [
-                "676.02",
-                "29",
+                "676.03",
+                "12",
                 "0",
                 "1"
               ],
               [
-                "676.04",
-                "2",
+                "676.06",
+                "12",
                 "0",
                 "1"
               ],
               [
-                "676.09",
-                "9",
+                "676.07",
+                "440",
                 "0",
                 "1"
               ],
               [
                 "676.1",
-                "1",
-                "0",
-                "1"
-              ],
-              [
-                "676.11",
-                "14791",
+                "12",
                 "0",
                 "1"
               ],
               [
                 "676.12",
-                "373",
+                "12",
                 "0",
                 "1"
               ],
               [
                 "676.14",
-                "9",
+                "12",
                 "0",
                 "1"
               ],
               [
-                "676.16",
-                "148",
+                "676.15",
+                "12",
+                "0",
+                "1"
+              ],
+              [
+                "676.2",
+                "12",
+                "0",
+                "1"
+              ],
+              [
+                "676.27",
+                "94",
+                "0",
+                "1"
+              ],
+              [
+                "676.28",
+                "440",
+                "0",
+                "1"
+              ],
+              [
+                "676.45",
+                "94",
+                "0",
+                "1"
+              ],
+              [
+                "676.48",
+                "94",
+                "0",
+                "1"
+              ],
+              [
+                "676.49",
+                "147",
+                "0",
+                "1"
+              ],
+              [
+                "676.53",
+                "662",
                 "0",
                 "2"
               ],
               [
-                "676.39",
-                "1",
-                "0",
-                "1"
-              ],
-              [
-                "676.44",
-                "1",
-                "0",
-                "1"
-              ],
-              [
-                "676.52",
-                "2",
-                "0",
-                "1"
-              ],
-              [
-                "676.67",
-                "295",
-                "0",
-                "1"
-              ],
-              [
                 "676.7",
-                "295",
+                "147",
+                "0",
+                "1"
+              ],
+              [
+                "676.74",
+                "440",
+                "0",
+                "1"
+              ],
+              [
+                "676.87",
+                "60",
                 "0",
                 "1"
               ],
               [
                 "676.88",
-                "4",
+                "147",
                 "0",
                 "1"
               ],
               [
-                "676.92",
-                "73",
+                "676.89",
+                "8282",
                 "0",
                 "1"
               ],
@@ -12210,82 +12077,424 @@
                 "1"
               ],
               [
-                "677",
-                "14",
-                "0",
-                "3"
-              ],
-              [
-                "677.09",
-                "29",
+                "676.95",
+                "440",
                 "0",
                 "1"
               ],
               [
-                "677.12",
+                "677",
+                "3",
+                "0",
+                "1"
+              ],
+              [
+                "677.06",
                 "147",
                 "0",
                 "1"
               ],
               [
-                "677.13",
-                "148",
+                "677.12",
+                "428",
+                "0",
+                "1"
+              ],
+              [
+                "677.16",
+                "440",
+                "0",
+                "1"
+              ],
+              [
+                "677.37",
+                "440",
+                "0",
+                "1"
+              ],
+              [
+                "677.44",
+                "723",
                 "0",
                 "2"
+              ],
+              [
+                "677.56",
+                "147",
+                "0",
+                "1"
+              ],
+              [
+                "677.59",
+                "440",
+                "0",
+                "1"
+              ],
+              [
+                "677.66",
+                "7",
+                "0",
+                "2"
+              ],
+              [
+                "677.69",
+                "427",
+                "0",
+                "1"
+              ],
+              [
+                "677.76",
+                "443",
+                "0",
+                "1"
+              ],
+              [
+                "677.77",
+                "147",
+                "0",
+                "1"
+              ],
+              [
+                "677.8",
+                "1",
+                "0",
+                "1"
+              ],
+              [
+                "677.83",
+                "2",
+                "0",
+                "1"
+              ],
+              [
+                "677.92",
+                "427",
+                "0",
+                "1"
+              ],
+              [
+                "677.96",
+                "29",
+                "0",
+                "1"
+              ],
+              [
+                "677.97",
+                "1",
+                "0",
+                "1"
+              ],
+              [
+                "678",
+                "3",
+                "0",
+                "1"
+              ],
+              [
+                "678.11",
+                "9",
+                "0",
+                "1"
+              ],
+              [
+                "678.12",
+                "2",
+                "0",
+                "1"
+              ],
+              [
+                "678.22",
+                "1",
+                "0",
+                "1"
+              ],
+              [
+                "678.23",
+                "14745",
+                "0",
+                "1"
+              ],
+              [
+                "678.24",
+                "294",
+                "0",
+                "1"
+              ],
+              [
+                "678.33",
+                "73",
+                "0",
+                "1"
+              ],
+              [
+                "678.52",
+                "294",
+                "0",
+                "1"
               ]
             ],
             "bids": [
               [
-                "673.87",
+                "675.68",
+                "8",
+                "0",
+                "2"
+              ],
+              [
+                "675.67",
                 "12",
                 "0",
                 "1"
               ],
               [
-                "673.86",
-                "12",
+                "675.65",
+                "70",
                 "0",
                 "1"
               ],
               [
-                "673.84",
-                "67",
+                "675.63",
+                "43",
                 "0",
                 "1"
               ],
               [
-                "673.83",
-                "12",
+                "675.6",
+                "94",
                 "0",
                 "1"
               ],
               [
-                "673.78",
-                "90",
+                "675.54",
+                "94",
                 "0",
                 "1"
               ],
               [
-                "673.77",
-                "67",
+                "675.53",
+                "593",
                 "0",
                 "1"
               ],
               [
-                "673.76",
-                "12",
+                "675.48",
+                "440",
                 "0",
                 "1"
               ],
               [
-                "673.74",
-                "12",
+                "675.43",
+                "2",
                 "0",
                 "1"
               ],
               [
-                "673.72",
-                "90",
+                "675.26",
+                "440",
+                "0",
+                "1"
+              ],
+              [
+                "675.2",
+                "5",
+                "0",
+                "1"
+              ],
+              [
+                "675.19",
+                "147",
+                "0",
+                "1"
+              ],
+              [
+                "675.18",
+                "60",
+                "0",
+                "1"
+              ],
+              [
+                "675.14",
+                "2",
+                "0",
+                "1"
+              ],
+              [
+                "675.11",
+                "1",
+                "0",
+                "1"
+              ],
+              [
+                "675.05",
+                "226",
+                "0",
+                "1"
+              ],
+              [
+                "675",
+                "3",
+                "0",
+                "1"
+              ],
+              [
+                "674.99",
+                "148",
+                "0",
+                "1"
+              ],
+              [
+                "674.97",
+                "429",
+                "0",
+                "1"
+              ],
+              [
+                "674.93",
+                "2",
+                "0",
+                "1"
+              ],
+              [
+                "674.86",
+                "8300",
+                "0",
+                "2"
+              ],
+              [
+                "674.85",
+                "440",
+                "0",
+                "1"
+              ],
+              [
+                "674.82",
+                "1",
+                "0",
+                "1"
+              ],
+              [
+                "674.81",
+                "148",
+                "0",
+                "1"
+              ],
+              [
+                "674.67",
+                "1",
+                "0",
+                "1"
+              ],
+              [
+                "674.64",
+                "148",
+                "0",
+                "1"
+              ],
+              [
+                "674.58",
+                "429",
+                "0",
+                "1"
+              ],
+              [
+                "674.53",
+                "440",
+                "0",
+                "1"
+              ],
+              [
+                "674.49",
+                "443",
+                "0",
+                "1"
+              ],
+              [
+                "674.4",
+                "1",
+                "0",
+                "1"
+              ],
+              [
+                "674.34",
+                "148",
+                "0",
+                "1"
+              ],
+              [
+                "674.33",
+                "7",
+                "0",
+                "2"
+              ],
+              [
+                "674.25",
+                "2",
+                "0",
+                "1"
+              ],
+              [
+                "674.21",
+                "296",
+                "0",
+                "1"
+              ],
+              [
+                "674.18",
+                "9",
+                "0",
+                "1"
+              ],
+              [
+                "674.17",
+                "430",
+                "0",
+                "1"
+              ],
+              [
+                "674.12",
+                "440",
+                "0",
+                "1"
+              ],
+              [
+                "674.07",
+                "2",
+                "0",
+                "1"
+              ],
+              [
+                "674.01",
+                "1",
+                "0",
+                "1"
+              ],
+              [
+                "674",
+                "10",
+                "0",
+                "2"
+              ],
+              [
+                "673.89",
+                "1",
+                "0",
+                "1"
+              ],
+              [
+                "673.85",
+                "296",
+                "0",
+                "1"
+              ],
+              [
+                "673.82",
+                "1",
+                "0",
+                "1"
+              ],
+              [
+                "673.71",
+                "440",
                 "0",
                 "1"
               ],
@@ -12296,1158 +12505,948 @@
                 "1"
               ],
               [
-                "673.66",
-                "90",
+                "673.6",
+                "2",
                 "0",
                 "1"
               ],
               [
-                "673.64",
-                "90",
-                "0",
-                "1"
-              ],
-              [
-                "673.63",
-                "373",
-                "0",
-                "1"
-              ],
-              [
-                "673.57",
-                "219",
+                "673.54",
+                "430",
                 "0",
                 "1"
               ],
               [
                 "673.5",
-                "1134",
+                "18",
                 "0",
                 "1"
               ],
               [
-                "673.42",
-                "594",
+                "673.46",
+                "296",
                 "0",
                 "1"
               ],
               [
-                "673.4",
-                "5",
+                "673.41",
+                "296",
                 "0",
                 "1"
-              ],
-              [
-                "673.39",
-                "373",
-                "0",
-                "1"
-              ],
-              [
-                "673.36",
-                "2",
-                "0",
-                "1"
-              ],
-              [
-                "673.34",
-                "2",
-                "0",
-                "1"
-              ],
-              [
-                "673.33",
-                "1",
-                "0",
-                "1"
-              ],
-              [
-                "673.3",
-                "148",
-                "0",
-                "1"
-              ],
-              [
-                "673.29",
-                "60",
-                "0",
-                "1"
-              ],
-              [
-                "673.24",
-                "1",
-                "0",
-                "1"
-              ],
-              [
-                "673.19",
-                "148",
-                "0",
-                "1"
-              ],
-              [
-                "673.14",
-                "2",
-                "0",
-                "1"
-              ],
-              [
-                "673.05",
-                "578",
-                "0",
-                "2"
-              ],
-              [
-                "672.98",
-                "373",
-                "0",
-                "1"
-              ],
-              [
-                "672.9",
-                "1",
-                "0",
-                "1"
-              ],
-              [
-                "672.84",
-                "148",
-                "0",
-                "1"
-              ],
-              [
-                "672.83",
-                "8302",
-                "0",
-                "1"
-              ],
-              [
-                "672.79",
-                "1",
-                "0",
-                "1"
-              ],
-              [
-                "672.76",
-                "148",
-                "0",
-                "1"
-              ],
-              [
-                "672.7",
-                "150",
-                "0",
-                "3"
-              ],
-              [
-                "672.66",
-                "7",
-                "0",
-                "2"
-              ],
-              [
-                "672.61",
-                "431",
-                "0",
-                "1"
-              ],
-              [
-                "672.57",
-                "373",
-                "0",
-                "1"
-              ],
-              [
-                "672.56",
-                "2",
-                "0",
-                "1"
-              ],
-              [
-                "672.54",
-                "148",
-                "0",
-                "1"
-              ],
-              [
-                "672.49",
-                "444",
-                "0",
-                "1"
-              ],
-              [
-                "672.47",
-                "2",
-                "0",
-                "1"
-              ],
-              [
-                "672.39",
-                "44",
-                "0",
-                "1"
-              ],
-              [
-                "672.34",
-                "431",
-                "0",
-                "1"
-              ],
-              [
-                "672.31",
-                "297",
-                "0",
-                "1"
-              ],
-              [
-                "672.23",
-                "9",
-                "0",
-                "1"
-              ],
-              [
-                "672.22",
-                "148",
-                "0",
-                "1"
-              ],
-              [
-                "672.16",
-                "373",
-                "0",
-                "1"
-              ],
-              [
-                "672.14",
-                "19",
-                "0",
-                "1"
-              ],
-              [
-                "672.01",
-                "14881",
-                "0",
-                "1"
-              ],
-              [
-                "672",
-                "35",
-                "0",
-                "4"
               ]
             ],
-            "ts": "1797530210754",
-            "seqId": 4165858263
+            "ts": "1797544099906",
+            "seqId": 4170302747
           }
         ]
       }
     },
     "okx_eea_zec_xperp_trades": {
       "status": "ok",
-      "retrieved_at": "2026-12-17T17:56:50.919211+00:00",
-      "latency_ms": 181,
+      "retrieved_at": "2026-12-17T21:48:20.046643+00:00",
+      "latency_ms": 187,
       "endpoint": "https://eea.okx.com/api/v5/market/trades?instId=ZEC-USD_UM_XPERP-310530&limit=100",
       "data": {
         "code": "0",
         "data": [
           {
             "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "10113434",
-            "px": "674.14",
-            "sz": "2",
-            "side": "buy",
-            "ts": "1797530191767",
+            "tradeId": "10123574",
+            "px": "676.16",
+            "sz": "12",
+            "side": "sell",
+            "ts": "1797544066241",
             "source": "0"
           },
           {
             "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "10113433",
-            "px": "674.14",
+            "tradeId": "10123573",
+            "px": "676",
+            "sz": "29",
+            "side": "sell",
+            "ts": "1797544061559",
+            "source": "0"
+          },
+          {
+            "instId": "ZEC-USD_UM_XPERP-310530",
+            "tradeId": "10123572",
+            "px": "675.86",
+            "sz": "60",
+            "side": "buy",
+            "ts": "1797544059885",
+            "source": "0"
+          },
+          {
+            "instId": "ZEC-USD_UM_XPERP-310530",
+            "tradeId": "10123571",
+            "px": "675.86",
+            "sz": "42",
+            "side": "buy",
+            "ts": "1797544059885",
+            "source": "0"
+          },
+          {
+            "instId": "ZEC-USD_UM_XPERP-310530",
+            "tradeId": "10123570",
+            "px": "675.86",
             "sz": "12",
             "side": "buy",
-            "ts": "1797530191764",
+            "ts": "1797544059885",
             "source": "0"
           },
           {
             "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "10113432",
-            "px": "673.82",
-            "sz": "1",
-            "side": "sell",
-            "ts": "1797530182812",
-            "source": "0"
-          },
-          {
-            "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "10113431",
-            "px": "674",
-            "sz": "30",
-            "side": "sell",
-            "ts": "1797530182792",
-            "source": "0"
-          },
-          {
-            "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "10113430",
-            "px": "674.19",
-            "sz": "26",
+            "tradeId": "10123569",
+            "px": "675.87",
+            "sz": "4",
             "side": "buy",
-            "ts": "1797530181539",
+            "ts": "1797544057651",
             "source": "0"
           },
           {
             "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "10113429",
-            "px": "674.19",
-            "sz": "37",
+            "tradeId": "10123568",
+            "px": "675.87",
+            "sz": "4",
             "side": "buy",
-            "ts": "1797530181539",
+            "ts": "1797544057650",
             "source": "0"
           },
           {
             "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "10113428",
-            "px": "674.18",
-            "sz": "9",
-            "side": "sell",
-            "ts": "1797530181460",
-            "source": "0"
-          },
-          {
-            "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "10113427",
-            "px": "674.25",
-            "sz": "2",
-            "side": "sell",
-            "ts": "1797530177665",
-            "source": "0"
-          },
-          {
-            "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "10113426",
-            "px": "674.31",
-            "sz": "14",
-            "side": "sell",
-            "ts": "1797530176421",
-            "source": "0"
-          },
-          {
-            "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "10113425",
-            "px": "674.31",
-            "sz": "19",
-            "side": "sell",
-            "ts": "1797530176419",
-            "source": "0"
-          },
-          {
-            "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "10113424",
-            "px": "674.32",
+            "tradeId": "10123567",
+            "px": "675.65",
             "sz": "29",
-            "side": "buy",
-            "ts": "1797530176259",
-            "source": "0"
-          },
-          {
-            "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "10113423",
-            "px": "674.31",
-            "sz": "153",
             "side": "sell",
-            "ts": "1797530176234",
+            "ts": "1797544050937",
             "source": "0"
           },
           {
             "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "10113422",
-            "px": "674.31",
-            "sz": "180",
-            "side": "sell",
-            "ts": "1797530176234",
-            "source": "0"
-          },
-          {
-            "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "10113421",
-            "px": "674.31",
-            "sz": "84",
-            "side": "sell",
-            "ts": "1797530176233",
-            "source": "0"
-          },
-          {
-            "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "10113420",
-            "px": "674.31",
-            "sz": "30",
-            "side": "sell",
-            "ts": "1797530176233",
-            "source": "0"
-          },
-          {
-            "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "10113419",
-            "px": "674.31",
-            "sz": "55",
-            "side": "sell",
-            "ts": "1797530176232",
-            "source": "0"
-          },
-          {
-            "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "10113418",
-            "px": "674.31",
-            "sz": "55",
-            "side": "sell",
-            "ts": "1797530176232",
-            "source": "0"
-          },
-          {
-            "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "10113417",
-            "px": "674.33",
+            "tradeId": "10123566",
+            "px": "675.99",
             "sz": "6",
             "side": "sell",
-            "ts": "1797530176231",
+            "ts": "1797544040045",
             "source": "0"
           },
           {
             "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "10113416",
-            "px": "674.33",
+            "tradeId": "10123565",
+            "px": "675.99",
             "sz": "1",
             "side": "sell",
-            "ts": "1797530176231",
+            "ts": "1797544040045",
             "source": "0"
           },
           {
             "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "10113415",
-            "px": "674.33",
-            "sz": "1569",
+            "tradeId": "10123564",
+            "px": "676",
+            "sz": "3",
             "side": "sell",
-            "ts": "1797530176231",
+            "ts": "1797544040022",
             "source": "0"
           },
           {
             "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "10113414",
-            "px": "674.33",
-            "sz": "55",
-            "side": "sell",
-            "ts": "1797530176231",
-            "source": "0"
-          },
-          {
-            "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "10113413",
-            "px": "674.33",
-            "sz": "55",
-            "side": "sell",
-            "ts": "1797530176230",
-            "source": "0"
-          },
-          {
-            "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "10113412",
-            "px": "674.33",
-            "sz": "110",
-            "side": "sell",
-            "ts": "1797530176229",
-            "source": "0"
-          },
-          {
-            "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "10113411",
-            "px": "674.33",
-            "sz": "110",
-            "side": "sell",
-            "ts": "1797530176229",
-            "source": "0"
-          },
-          {
-            "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "10113410",
-            "px": "674.33",
-            "sz": "55",
-            "side": "sell",
-            "ts": "1797530176229",
-            "source": "0"
-          },
-          {
-            "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "10113409",
-            "px": "674.33",
-            "sz": "13",
-            "side": "sell",
-            "ts": "1797530176229",
-            "source": "0"
-          },
-          {
-            "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "10113408",
-            "px": "674.33",
-            "sz": "148",
-            "side": "sell",
-            "ts": "1797530176182",
-            "source": "0"
-          },
-          {
-            "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "10113407",
-            "px": "674.33",
-            "sz": "55",
-            "side": "sell",
-            "ts": "1797530176181",
-            "source": "0"
-          },
-          {
-            "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "10113406",
-            "px": "674.33",
-            "sz": "148",
-            "side": "sell",
-            "ts": "1797530176180",
-            "source": "0"
-          },
-          {
-            "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "10113405",
-            "px": "674.33",
-            "sz": "148",
-            "side": "sell",
-            "ts": "1797530176180",
-            "source": "0"
-          },
-          {
-            "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "10113404",
-            "px": "674.33",
-            "sz": "1",
-            "side": "sell",
-            "ts": "1797530176180",
-            "source": "0"
-          },
-          {
-            "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "10113403",
-            "px": "674.33",
-            "sz": "55",
-            "side": "sell",
-            "ts": "1797530176180",
-            "source": "0"
-          },
-          {
-            "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "10113402",
-            "px": "674.33",
-            "sz": "11",
-            "side": "sell",
-            "ts": "1797530176164",
-            "source": "0"
-          },
-          {
-            "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "10113401",
-            "px": "674.33",
-            "sz": "16",
-            "side": "sell",
-            "ts": "1797530176155",
-            "source": "0"
-          },
-          {
-            "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "10113400",
-            "px": "674.33",
-            "sz": "321",
-            "side": "sell",
-            "ts": "1797530175996",
-            "source": "0"
-          },
-          {
-            "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "10113399",
-            "px": "674.33",
-            "sz": "320",
-            "side": "sell",
-            "ts": "1797530175991",
-            "source": "0"
-          },
-          {
-            "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "10113398",
-            "px": "674.33",
-            "sz": "1",
-            "side": "sell",
-            "ts": "1797530175990",
-            "source": "0"
-          },
-          {
-            "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "10113397",
-            "px": "674.33",
-            "sz": "1",
-            "side": "sell",
-            "ts": "1797530175990",
-            "source": "0"
-          },
-          {
-            "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "10113396",
-            "px": "674.33",
-            "sz": "1",
-            "side": "sell",
-            "ts": "1797530175985",
-            "source": "0"
-          },
-          {
-            "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "10113395",
-            "px": "674.33",
-            "sz": "357",
-            "side": "sell",
-            "ts": "1797530175791",
-            "source": "0"
-          },
-          {
-            "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "10113394",
-            "px": "674.33",
-            "sz": "358",
-            "side": "sell",
-            "ts": "1797530175786",
-            "source": "0"
-          },
-          {
-            "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "10113393",
-            "px": "674.73",
-            "sz": "1",
-            "side": "buy",
-            "ts": "1797530169048",
-            "source": "0"
-          },
-          {
-            "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "10113392",
-            "px": "674.6",
-            "sz": "14",
-            "side": "buy",
-            "ts": "1797530161772",
-            "source": "0"
-          },
-          {
-            "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "10113391",
-            "px": "674.4",
-            "sz": "12",
-            "side": "buy",
-            "ts": "1797530156568",
-            "source": "0"
-          },
-          {
-            "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "10113390",
-            "px": "674.34",
-            "sz": "12",
-            "side": "buy",
-            "ts": "1797530156568",
-            "source": "0"
-          },
-          {
-            "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "10113389",
-            "px": "674.34",
-            "sz": "12",
-            "side": "buy",
-            "ts": "1797530154157",
-            "source": "0"
-          },
-          {
-            "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "10113388",
-            "px": "674.37",
-            "sz": "1",
-            "side": "sell",
-            "ts": "1797530153775",
-            "source": "0"
-          },
-          {
-            "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "10113387",
-            "px": "674.4",
+            "tradeId": "10123563",
+            "px": "676.04",
             "sz": "2",
-            "side": "buy",
-            "ts": "1797530149208",
-            "source": "0"
-          },
-          {
-            "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "10113386",
-            "px": "674.4",
-            "sz": "12",
-            "side": "buy",
-            "ts": "1797530149206",
-            "source": "0"
-          },
-          {
-            "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "10113385",
-            "px": "674.38",
-            "sz": "12",
-            "side": "buy",
-            "ts": "1797530149169",
-            "source": "0"
-          },
-          {
-            "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "10113384",
-            "px": "674.8",
-            "sz": "73",
-            "side": "buy",
-            "ts": "1797530146322",
-            "source": "0"
-          },
-          {
-            "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "10113383",
-            "px": "674.78",
-            "sz": "178",
             "side": "sell",
-            "ts": "1797530144326",
+            "ts": "1797544040009",
             "source": "0"
           },
           {
             "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "10113382",
-            "px": "675.01",
-            "sz": "12",
-            "side": "sell",
-            "ts": "1797530138604",
-            "source": "0"
-          },
-          {
-            "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "10113381",
-            "px": "674.94",
-            "sz": "29",
-            "side": "buy",
-            "ts": "1797530138029",
-            "source": "0"
-          },
-          {
-            "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "10113380",
-            "px": "674.94",
-            "sz": "12",
-            "side": "buy",
-            "ts": "1797530138029",
-            "source": "0"
-          },
-          {
-            "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "10113379",
-            "px": "674.92",
-            "sz": "14",
-            "side": "buy",
-            "ts": "1797530138029",
-            "source": "0"
-          },
-          {
-            "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "10113378",
-            "px": "674.92",
-            "sz": "11",
-            "side": "buy",
-            "ts": "1797530138029",
-            "source": "0"
-          },
-          {
-            "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "10113377",
-            "px": "674.92",
-            "sz": "1",
-            "side": "buy",
-            "ts": "1797530138029",
-            "source": "0"
-          },
-          {
-            "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "10113376",
-            "px": "674.97",
-            "sz": "1",
-            "side": "buy",
-            "ts": "1797530128599",
-            "source": "0"
-          },
-          {
-            "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "10113375",
-            "px": "674.85",
-            "sz": "2",
-            "side": "buy",
-            "ts": "1797530127374",
-            "source": "0"
-          },
-          {
-            "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "10113374",
-            "px": "674.85",
-            "sz": "12",
-            "side": "buy",
-            "ts": "1797530127357",
-            "source": "0"
-          },
-          {
-            "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "10113373",
-            "px": "674.72",
-            "sz": "12",
-            "side": "sell",
-            "ts": "1797530123822",
-            "source": "0"
-          },
-          {
-            "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "10113372",
-            "px": "674.74",
-            "sz": "14",
-            "side": "buy",
-            "ts": "1797530123255",
-            "source": "0"
-          },
-          {
-            "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "10113371",
-            "px": "674.74",
-            "sz": "12",
-            "side": "buy",
-            "ts": "1797530123255",
-            "source": "0"
-          },
-          {
-            "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "10113370",
-            "px": "674.54",
-            "sz": "14",
-            "side": "buy",
-            "ts": "1797530120073",
-            "source": "0"
-          },
-          {
-            "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "10113369",
-            "px": "674.54",
-            "sz": "20",
-            "side": "buy",
-            "ts": "1797530120073",
-            "source": "0"
-          },
-          {
-            "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "10113368",
-            "px": "674.41",
-            "sz": "14",
-            "side": "buy",
-            "ts": "1797530116610",
-            "source": "0"
-          },
-          {
-            "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "10113367",
-            "px": "674.4",
+            "tradeId": "10123562",
+            "px": "676.1",
             "sz": "1",
             "side": "sell",
-            "ts": "1797530115146",
+            "ts": "1797544039999",
             "source": "0"
           },
           {
             "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "10113366",
-            "px": "674.67",
+            "tradeId": "10123561",
+            "px": "676.39",
             "sz": "1",
             "side": "sell",
-            "ts": "1797530113086",
+            "ts": "1797544039968",
             "source": "0"
           },
           {
             "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "10113365",
-            "px": "674.92",
+            "tradeId": "10123560",
+            "px": "676.82",
             "sz": "17",
             "side": "sell",
-            "ts": "1797530111759",
+            "ts": "1797544027664",
             "source": "0"
           },
           {
             "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "10113364",
-            "px": "674.92",
+            "tradeId": "10123559",
+            "px": "676.82",
             "sz": "12",
             "side": "sell",
-            "ts": "1797530111758",
+            "ts": "1797544027664",
             "source": "0"
           },
           {
             "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "10113363",
-            "px": "674.72",
-            "sz": "217",
+            "tradeId": "10123558",
+            "px": "676.93",
+            "sz": "2",
             "side": "sell",
-            "ts": "1797530109567",
+            "ts": "1797544026831",
             "source": "0"
           },
           {
             "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "10113362",
-            "px": "674.73",
-            "sz": "517",
-            "side": "sell",
-            "ts": "1797530109567",
-            "source": "0"
-          },
-          {
-            "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "10113361",
-            "px": "674.74",
+            "tradeId": "10123557",
+            "px": "677.51",
             "sz": "12",
             "side": "sell",
-            "ts": "1797530109567",
+            "ts": "1797544010287",
             "source": "0"
           },
           {
             "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "10113360",
-            "px": "674.76",
-            "sz": "395",
+            "tradeId": "10123556",
+            "px": "677.72",
+            "sz": "17",
             "side": "sell",
-            "ts": "1797530109008",
+            "ts": "1797544003812",
             "source": "0"
           },
           {
             "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "10113359",
-            "px": "674.76",
-            "sz": "595",
+            "tradeId": "10123555",
+            "px": "677.72",
+            "sz": "17",
             "side": "sell",
-            "ts": "1797530109008",
+            "ts": "1797544003812",
             "source": "0"
           },
           {
             "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "10113358",
-            "px": "674.8",
-            "sz": "755",
-            "side": "sell",
-            "ts": "1797530109008",
+            "tradeId": "10123554",
+            "px": "677.97",
+            "sz": "1",
+            "side": "buy",
+            "ts": "1797543992212",
             "source": "0"
           },
           {
             "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "10113357",
-            "px": "674.82",
+            "tradeId": "10123553",
+            "px": "677.83",
+            "sz": "2",
+            "side": "buy",
+            "ts": "1797543990549",
+            "source": "0"
+          },
+          {
+            "instId": "ZEC-USD_UM_XPERP-310530",
+            "tradeId": "10123552",
+            "px": "677.81",
+            "sz": "1",
+            "side": "buy",
+            "ts": "1797543988298",
+            "source": "0"
+          },
+          {
+            "instId": "ZEC-USD_UM_XPERP-310530",
+            "tradeId": "10123551",
+            "px": "677.8",
+            "sz": "1",
+            "side": "buy",
+            "ts": "1797543988245",
+            "source": "0"
+          },
+          {
+            "instId": "ZEC-USD_UM_XPERP-310530",
+            "tradeId": "10123550",
+            "px": "677.78",
+            "sz": "2",
+            "side": "buy",
+            "ts": "1797543988148",
+            "source": "0"
+          },
+          {
+            "instId": "ZEC-USD_UM_XPERP-310530",
+            "tradeId": "10123549",
+            "px": "677.71",
+            "sz": "2",
+            "side": "buy",
+            "ts": "1797543986746",
+            "source": "0"
+          },
+          {
+            "instId": "ZEC-USD_UM_XPERP-310530",
+            "tradeId": "10123548",
+            "px": "676.97",
             "sz": "12",
             "side": "sell",
-            "ts": "1797530109008",
+            "ts": "1797543977701",
             "source": "0"
           },
           {
             "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "10113356",
-            "px": "674.82",
+            "tradeId": "10123547",
+            "px": "677.08",
+            "sz": "12",
+            "side": "sell",
+            "ts": "1797543977700",
+            "source": "0"
+          },
+          {
+            "instId": "ZEC-USD_UM_XPERP-310530",
+            "tradeId": "10123546",
+            "px": "677.13",
+            "sz": "12",
+            "side": "sell",
+            "ts": "1797543977699",
+            "source": "0"
+          },
+          {
+            "instId": "ZEC-USD_UM_XPERP-310530",
+            "tradeId": "10123545",
+            "px": "677.14",
+            "sz": "12",
+            "side": "sell",
+            "ts": "1797543977699",
+            "source": "0"
+          },
+          {
+            "instId": "ZEC-USD_UM_XPERP-310530",
+            "tradeId": "10123544",
+            "px": "677.19",
+            "sz": "12",
+            "side": "sell",
+            "ts": "1797543977699",
+            "source": "0"
+          },
+          {
+            "instId": "ZEC-USD_UM_XPERP-310530",
+            "tradeId": "10123543",
+            "px": "677.2",
+            "sz": "11",
+            "side": "sell",
+            "ts": "1797543977699",
+            "source": "0"
+          },
+          {
+            "instId": "ZEC-USD_UM_XPERP-310530",
+            "tradeId": "10123542",
+            "px": "677.21",
+            "sz": "12",
+            "side": "sell",
+            "ts": "1797543977699",
+            "source": "0"
+          },
+          {
+            "instId": "ZEC-USD_UM_XPERP-310530",
+            "tradeId": "10123541",
+            "px": "677.2",
             "sz": "1",
             "side": "sell",
-            "ts": "1797530109008",
+            "ts": "1797543977699",
             "source": "0"
           },
           {
             "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "10113355",
-            "px": "674.83",
-            "sz": "12",
-            "side": "sell",
-            "ts": "1797530109008",
-            "source": "0"
-          },
-          {
-            "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "10113354",
-            "px": "674.98",
-            "sz": "8",
-            "side": "sell",
-            "ts": "1797530105673",
-            "source": "0"
-          },
-          {
-            "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "10113353",
-            "px": "674.93",
-            "sz": "12",
-            "side": "buy",
-            "ts": "1797530105283",
-            "source": "0"
-          },
-          {
-            "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "10113352",
-            "px": "674.86",
-            "sz": "298",
-            "side": "sell",
-            "ts": "1797530105070",
-            "source": "0"
-          },
-          {
-            "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "10113351",
-            "px": "674.93",
-            "sz": "2",
-            "side": "sell",
-            "ts": "1797530105070",
-            "source": "0"
-          },
-          {
-            "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "10113350",
-            "px": "675.09",
-            "sz": "12",
-            "side": "sell",
-            "ts": "1797530103315",
-            "source": "0"
-          },
-          {
-            "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "10113349",
-            "px": "675.1",
-            "sz": "12",
-            "side": "sell",
-            "ts": "1797530103314",
-            "source": "0"
-          },
-          {
-            "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "10113348",
-            "px": "675.19",
+            "tradeId": "10123540",
+            "px": "677.69",
             "sz": "29",
             "side": "sell",
-            "ts": "1797530103314",
+            "ts": "1797543977139",
             "source": "0"
           },
           {
             "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "10113347",
-            "px": "675.13",
-            "sz": "109",
-            "side": "sell",
-            "ts": "1797530102334",
+            "tradeId": "10123539",
+            "px": "677.7",
+            "sz": "429",
+            "side": "buy",
+            "ts": "1797543975673",
             "source": "0"
           },
           {
             "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "10113346",
-            "px": "675.14",
+            "tradeId": "10123538",
+            "px": "677.67",
+            "sz": "819",
+            "side": "buy",
+            "ts": "1797543975673",
+            "source": "0"
+          },
+          {
+            "instId": "ZEC-USD_UM_XPERP-310530",
+            "tradeId": "10123537",
+            "px": "677.66",
+            "sz": "516",
+            "side": "buy",
+            "ts": "1797543975673",
+            "source": "0"
+          },
+          {
+            "instId": "ZEC-USD_UM_XPERP-310530",
+            "tradeId": "10123536",
+            "px": "677.66",
+            "sz": "6",
+            "side": "buy",
+            "ts": "1797543975673",
+            "source": "0"
+          },
+          {
+            "instId": "ZEC-USD_UM_XPERP-310530",
+            "tradeId": "10123535",
+            "px": "677.66",
+            "sz": "1",
+            "side": "buy",
+            "ts": "1797543975673",
+            "source": "0"
+          },
+          {
+            "instId": "ZEC-USD_UM_XPERP-310530",
+            "tradeId": "10123534",
+            "px": "677.57",
+            "sz": "19",
+            "side": "buy",
+            "ts": "1797543975537",
+            "source": "0"
+          },
+          {
+            "instId": "ZEC-USD_UM_XPERP-310530",
+            "tradeId": "10123533",
+            "px": "677.56",
+            "sz": "259",
+            "side": "buy",
+            "ts": "1797543972211",
+            "source": "0"
+          },
+          {
+            "instId": "ZEC-USD_UM_XPERP-310530",
+            "tradeId": "10123532",
+            "px": "677.53",
+            "sz": "12",
+            "side": "buy",
+            "ts": "1797543972211",
+            "source": "0"
+          },
+          {
+            "instId": "ZEC-USD_UM_XPERP-310530",
+            "tradeId": "10123531",
+            "px": "677.53",
+            "sz": "1",
+            "side": "buy",
+            "ts": "1797543972211",
+            "source": "0"
+          },
+          {
+            "instId": "ZEC-USD_UM_XPERP-310530",
+            "tradeId": "10123530",
+            "px": "677.52",
+            "sz": "12",
+            "side": "buy",
+            "ts": "1797543972211",
+            "source": "0"
+          },
+          {
+            "instId": "ZEC-USD_UM_XPERP-310530",
+            "tradeId": "10123529",
+            "px": "677.5",
+            "sz": "516",
+            "side": "buy",
+            "ts": "1797543972211",
+            "source": "0"
+          },
+          {
+            "instId": "ZEC-USD_UM_XPERP-310530",
+            "tradeId": "10123528",
+            "px": "677.52",
             "sz": "12",
             "side": "sell",
-            "ts": "1797530102334",
+            "ts": "1797543971563",
             "source": "0"
           },
           {
             "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "10113345",
-            "px": "675.15",
+            "tradeId": "10123527",
+            "px": "677.48",
+            "sz": "47",
+            "side": "buy",
+            "ts": "1797543970707",
+            "source": "0"
+          },
+          {
+            "instId": "ZEC-USD_UM_XPERP-310530",
+            "tradeId": "10123526",
+            "px": "677.42",
+            "sz": "1",
+            "side": "buy",
+            "ts": "1797543970707",
+            "source": "0"
+          },
+          {
+            "instId": "ZEC-USD_UM_XPERP-310530",
+            "tradeId": "10123525",
+            "px": "677.13",
+            "sz": "1",
+            "side": "buy",
+            "ts": "1797543967889",
+            "source": "0"
+          },
+          {
+            "instId": "ZEC-USD_UM_XPERP-310530",
+            "tradeId": "10123524",
+            "px": "676.99",
+            "sz": "8",
+            "side": "buy",
+            "ts": "1797543964343",
+            "source": "0"
+          },
+          {
+            "instId": "ZEC-USD_UM_XPERP-310530",
+            "tradeId": "10123523",
+            "px": "676.93",
+            "sz": "29",
+            "side": "buy",
+            "ts": "1797543964336",
+            "source": "0"
+          },
+          {
+            "instId": "ZEC-USD_UM_XPERP-310530",
+            "tradeId": "10123522",
+            "px": "676.71",
+            "sz": "21",
+            "side": "sell",
+            "ts": "1797543954631",
+            "source": "0"
+          },
+          {
+            "instId": "ZEC-USD_UM_XPERP-310530",
+            "tradeId": "10123521",
+            "px": "676.76",
+            "sz": "20",
+            "side": "sell",
+            "ts": "1797543954630",
+            "source": "0"
+          },
+          {
+            "instId": "ZEC-USD_UM_XPERP-310530",
+            "tradeId": "10123520",
+            "px": "676.76",
+            "sz": "7",
+            "side": "sell",
+            "ts": "1797543954630",
+            "source": "0"
+          },
+          {
+            "instId": "ZEC-USD_UM_XPERP-310530",
+            "tradeId": "10123519",
+            "px": "676.76",
             "sz": "12",
             "side": "sell",
-            "ts": "1797530102334",
+            "ts": "1797543954629",
             "source": "0"
           },
           {
             "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "10113344",
-            "px": "675.27",
+            "tradeId": "10123518",
+            "px": "676.76",
+            "sz": "1",
+            "side": "sell",
+            "ts": "1797543954629",
+            "source": "0"
+          },
+          {
+            "instId": "ZEC-USD_UM_XPERP-310530",
+            "tradeId": "10123517",
+            "px": "676.67",
+            "sz": "139",
+            "side": "sell",
+            "ts": "1797543941205",
+            "source": "0"
+          },
+          {
+            "instId": "ZEC-USD_UM_XPERP-310530",
+            "tradeId": "10123516",
+            "px": "676.67",
+            "sz": "12",
+            "side": "sell",
+            "ts": "1797543940962",
+            "source": "0"
+          },
+          {
+            "instId": "ZEC-USD_UM_XPERP-310530",
+            "tradeId": "10123515",
+            "px": "676.75",
+            "sz": "8",
+            "side": "buy",
+            "ts": "1797543931217",
+            "source": "0"
+          },
+          {
+            "instId": "ZEC-USD_UM_XPERP-310530",
+            "tradeId": "10123514",
+            "px": "677",
+            "sz": "7",
+            "side": "buy",
+            "ts": "1797543903207",
+            "source": "0"
+          },
+          {
+            "instId": "ZEC-USD_UM_XPERP-310530",
+            "tradeId": "10123513",
+            "px": "677",
+            "sz": "5",
+            "side": "buy",
+            "ts": "1797543903207",
+            "source": "0"
+          },
+          {
+            "instId": "ZEC-USD_UM_XPERP-310530",
+            "tradeId": "10123512",
+            "px": "677",
+            "sz": "3",
+            "side": "buy",
+            "ts": "1797543903207",
+            "source": "0"
+          },
+          {
+            "instId": "ZEC-USD_UM_XPERP-310530",
+            "tradeId": "10123511",
+            "px": "676.93",
+            "sz": "2",
+            "side": "buy",
+            "ts": "1797543902403",
+            "source": "0"
+          },
+          {
+            "instId": "ZEC-USD_UM_XPERP-310530",
+            "tradeId": "10123510",
+            "px": "676.75",
+            "sz": "10",
+            "side": "buy",
+            "ts": "1797543900894",
+            "source": "0"
+          },
+          {
+            "instId": "ZEC-USD_UM_XPERP-310530",
+            "tradeId": "10123509",
+            "px": "676.55",
+            "sz": "149",
+            "side": "buy",
+            "ts": "1797543872190",
+            "source": "0"
+          },
+          {
+            "instId": "ZEC-USD_UM_XPERP-310530",
+            "tradeId": "10123508",
+            "px": "676.52",
+            "sz": "2",
+            "side": "buy",
+            "ts": "1797543863170",
+            "source": "0"
+          },
+          {
+            "instId": "ZEC-USD_UM_XPERP-310530",
+            "tradeId": "10123507",
+            "px": "676.44",
+            "sz": "1",
+            "side": "buy",
+            "ts": "1797543862846",
+            "source": "0"
+          },
+          {
+            "instId": "ZEC-USD_UM_XPERP-310530",
+            "tradeId": "10123506",
+            "px": "676.39",
+            "sz": "12",
+            "side": "buy",
+            "ts": "1797543862187",
+            "source": "0"
+          },
+          {
+            "instId": "ZEC-USD_UM_XPERP-310530",
+            "tradeId": "10123505",
+            "px": "676.39",
+            "sz": "1",
+            "side": "buy",
+            "ts": "1797543862187",
+            "source": "0"
+          },
+          {
+            "instId": "ZEC-USD_UM_XPERP-310530",
+            "tradeId": "10123504",
+            "px": "676.38",
+            "sz": "12",
+            "side": "buy",
+            "ts": "1797543862186",
+            "source": "0"
+          },
+          {
+            "instId": "ZEC-USD_UM_XPERP-310530",
+            "tradeId": "10123503",
+            "px": "676.2",
+            "sz": "1",
+            "side": "buy",
+            "ts": "1797543860411",
+            "source": "0"
+          },
+          {
+            "instId": "ZEC-USD_UM_XPERP-310530",
+            "tradeId": "10123502",
+            "px": "676.14",
+            "sz": "9",
+            "side": "buy",
+            "ts": "1797543859012",
+            "source": "0"
+          },
+          {
+            "instId": "ZEC-USD_UM_XPERP-310530",
+            "tradeId": "10123501",
+            "px": "676.1",
+            "sz": "1",
+            "side": "buy",
+            "ts": "1797543858617",
+            "source": "0"
+          },
+          {
+            "instId": "ZEC-USD_UM_XPERP-310530",
+            "tradeId": "10123500",
+            "px": "676.1",
+            "sz": "1",
+            "side": "buy",
+            "ts": "1797543858612",
+            "source": "0"
+          },
+          {
+            "instId": "ZEC-USD_UM_XPERP-310530",
+            "tradeId": "10123499",
+            "px": "676.04",
+            "sz": "2",
+            "side": "buy",
+            "ts": "1797543858335",
+            "source": "0"
+          },
+          {
+            "instId": "ZEC-USD_UM_XPERP-310530",
+            "tradeId": "10123498",
+            "px": "676",
+            "sz": "3",
+            "side": "buy",
+            "ts": "1797543858334",
+            "source": "0"
+          },
+          {
+            "instId": "ZEC-USD_UM_XPERP-310530",
+            "tradeId": "10123497",
+            "px": "675.99",
+            "sz": "6",
+            "side": "buy",
+            "ts": "1797543858334",
+            "source": "0"
+          },
+          {
+            "instId": "ZEC-USD_UM_XPERP-310530",
+            "tradeId": "10123496",
+            "px": "675.99",
+            "sz": "1",
+            "side": "buy",
+            "ts": "1797543858334",
+            "source": "0"
+          },
+          {
+            "instId": "ZEC-USD_UM_XPERP-310530",
+            "tradeId": "10123495",
+            "px": "675.98",
+            "sz": "23",
+            "side": "buy",
+            "ts": "1797543856217",
+            "source": "0"
+          },
+          {
+            "instId": "ZEC-USD_UM_XPERP-310530",
+            "tradeId": "10123494",
+            "px": "675.83",
             "sz": "29",
             "side": "sell",
-            "ts": "1797530101105",
+            "ts": "1797543851682",
             "source": "0"
           },
           {
             "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "10113343",
-            "px": "675.59",
-            "sz": "8",
-            "side": "sell",
-            "ts": "1797530100082",
-            "source": "0"
-          },
-          {
-            "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "10113342",
-            "px": "675.54",
-            "sz": "14",
-            "side": "buy",
-            "ts": "1797530097928",
-            "source": "0"
-          },
-          {
-            "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "10113341",
-            "px": "675.52",
+            "tradeId": "10123493",
+            "px": "675.65",
             "sz": "12",
             "side": "buy",
-            "ts": "1797530097875",
+            "ts": "1797543843311",
             "source": "0"
           },
           {
             "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "10113340",
-            "px": "675.38",
-            "sz": "276",
+            "tradeId": "10123492",
+            "px": "675.47",
+            "sz": "48",
             "side": "sell",
-            "ts": "1797530097490",
+            "ts": "1797543820733",
             "source": "0"
           },
           {
             "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "10113339",
-            "px": "675.38",
+            "tradeId": "10123491",
+            "px": "675.47",
             "sz": "12",
             "side": "sell",
-            "ts": "1797530097490",
+            "ts": "1797543820733",
             "source": "0"
           },
           {
             "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "10113338",
-            "px": "675.39",
-            "sz": "12",
-            "side": "sell",
-            "ts": "1797530097490",
-            "source": "0"
-          },
-          {
-            "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "10113337",
-            "px": "675.23",
-            "sz": "14",
+            "tradeId": "10123490",
+            "px": "675.51",
+            "sz": "233",
             "side": "buy",
-            "ts": "1797530094572",
+            "ts": "1797543816845",
             "source": "0"
           },
           {
             "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "10113336",
-            "px": "675.12",
-            "sz": "254",
-            "side": "sell",
-            "ts": "1797530093969",
-            "source": "0"
-          },
-          {
-            "instId": "ZEC-USD_UM_XPERP-310530",
-            "tradeId": "10113335",
+            "tradeId": "10123489",
             "px": "675.14",
             "sz": "2",
+            "side": "buy",
+            "ts": "1797543803340",
+            "source": "0"
+          },
+          {
+            "instId": "ZEC-USD_UM_XPERP-310530",
+            "tradeId": "10123488",
+            "px": "675.05",
+            "sz": "2",
+            "side": "buy",
+            "ts": "1797543803337",
+            "source": "0"
+          },
+          {
+            "instId": "ZEC-USD_UM_XPERP-310530",
+            "tradeId": "10123487",
+            "px": "675.05",
+            "sz": "29",
+            "side": "buy",
+            "ts": "1797543803336",
+            "source": "0"
+          },
+          {
+            "instId": "ZEC-USD_UM_XPERP-310530",
+            "tradeId": "10123486",
+            "px": "675.05",
+            "sz": "101",
+            "side": "buy",
+            "ts": "1797543803336",
+            "source": "0"
+          },
+          {
+            "instId": "ZEC-USD_UM_XPERP-310530",
+            "tradeId": "10123485",
+            "px": "674.99",
+            "sz": "10",
+            "side": "buy",
+            "ts": "1797543803335",
+            "source": "0"
+          },
+          {
+            "instId": "ZEC-USD_UM_XPERP-310530",
+            "tradeId": "10123484",
+            "px": "674.99",
+            "sz": "19",
+            "side": "buy",
+            "ts": "1797543803335",
+            "source": "0"
+          },
+          {
+            "instId": "ZEC-USD_UM_XPERP-310530",
+            "tradeId": "10123483",
+            "px": "674.94",
+            "sz": "1",
             "side": "sell",
-            "ts": "1797530093969",
+            "ts": "1797543761871",
+            "source": "0"
+          },
+          {
+            "instId": "ZEC-USD_UM_XPERP-310530",
+            "tradeId": "10123482",
+            "px": "674.94",
+            "sz": "28",
+            "side": "sell",
+            "ts": "1797543761871",
+            "source": "0"
+          },
+          {
+            "instId": "ZEC-USD_UM_XPERP-310530",
+            "tradeId": "10123481",
+            "px": "675",
+            "sz": "3",
+            "side": "buy",
+            "ts": "1797543753789",
+            "source": "0"
+          },
+          {
+            "instId": "ZEC-USD_UM_XPERP-310530",
+            "tradeId": "10123480",
+            "px": "674.68",
+            "sz": "29",
+            "side": "buy",
+            "ts": "1797543752384",
+            "source": "0"
+          },
+          {
+            "instId": "ZEC-USD_UM_XPERP-310530",
+            "tradeId": "10123479",
+            "px": "674.52",
+            "sz": "29",
+            "side": "buy",
+            "ts": "1797543749915",
+            "source": "0"
+          },
+          {
+            "instId": "ZEC-USD_UM_XPERP-310530",
+            "tradeId": "10123478",
+            "px": "674.48",
+            "sz": "9",
+            "side": "sell",
+            "ts": "1797543743353",
+            "source": "0"
+          },
+          {
+            "instId": "ZEC-USD_UM_XPERP-310530",
+            "tradeId": "10123477",
+            "px": "674.5",
+            "sz": "25",
+            "side": "sell",
+            "ts": "1797543743353",
+            "source": "0"
+          },
+          {
+            "instId": "ZEC-USD_UM_XPERP-310530",
+            "tradeId": "10123476",
+            "px": "674.5",
+            "sz": "25",
+            "side": "sell",
+            "ts": "1797543743353",
+            "source": "0"
+          },
+          {
+            "instId": "ZEC-USD_UM_XPERP-310530",
+            "tradeId": "10123475",
+            "px": "674.58",
+            "sz": "12",
+            "side": "sell",
+            "ts": "1797543740573",
             "source": "0"
           }
         ],
@@ -13456,8 +13455,8 @@
     },
     "okx_eea_zec_xperp_mark": {
       "status": "ok",
-      "retrieved_at": "2026-12-17T17:56:50.967406+00:00",
-      "latency_ms": 205,
+      "retrieved_at": "2026-12-17T21:48:20.094332+00:00",
+      "latency_ms": 184,
       "endpoint": "https://eea.okx.com/api/v5/public/mark-price?instType=FUTURES&instId=ZEC-USD_UM_XPERP-310530",
       "data": {
         "code": "0",
@@ -13465,8 +13464,8 @@
           {
             "instId": "ZEC-USD_UM_XPERP-310530",
             "instType": "FUTURES",
-            "markPx": "673.9",
-            "ts": "1797530210887"
+            "markPx": "675.74",
+            "ts": "1797544100016"
           }
         ],
         "msg": ""
@@ -13474,21 +13473,21 @@
     },
     "okx_eea_zec_index": {
       "status": "ok",
-      "retrieved_at": "2026-12-17T17:56:51.087101+00:00",
-      "latency_ms": 253,
+      "retrieved_at": "2026-12-17T21:48:20.274956+00:00",
+      "latency_ms": 228,
       "endpoint": "https://eea.okx.com/api/v5/market/index-tickers?quoteCcy=USD",
       "data": {
         "code": "0",
         "data": [
           {
             "instId": "ZEC-USD",
-            "idxPx": "674.3",
-            "high24h": "682.34",
-            "low24h": "602.74",
-            "open24h": "604.42",
+            "idxPx": "676.2",
+            "high24h": "689.15",
+            "low24h": "625.81",
+            "open24h": "626.9",
             "sodUtc0": "651.23",
             "sodUtc8": "658.4",
-            "ts": "1797530205111"
+            "ts": "1797544099047"
           }
         ],
         "msg": ""
@@ -13496,15 +13495,15 @@
     },
     "okx_eea_zec_xperp_funding": {
       "status": "ok",
-      "retrieved_at": "2026-12-17T17:56:51.070934+00:00",
-      "latency_ms": 185,
+      "retrieved_at": "2026-12-17T21:48:20.257064+00:00",
+      "latency_ms": 201,
       "endpoint": "https://eea.okx.com/api/v5/public/funding-rate?instId=ZEC-USD_UM_XPERP-310530",
       "data": {
         "code": "0",
         "data": [
           {
             "formulaType": "withRate",
-            "fundingRate": "0.0000029238289364",
+            "fundingRate": "-0.0000169230703600",
             "fundingTime": "1797552000000",
             "impactValue": "10000.0000000000000000",
             "instId": "ZEC-USD_UM_XPERP-310530",
@@ -13515,11 +13514,11 @@
             "minFundingRate": "-0.01",
             "nextFundingRate": "",
             "nextFundingTime": "1797580800000",
-            "premium": "-0.0010778647830845",
+            "premium": "-0.0004832868810244",
             "prevFundingTime": "1797523200000",
             "settFundingRate": "0.0000892518210021",
             "settState": "settled",
-            "ts": "1797530116617"
+            "ts": "1797544027447"
           }
         ],
         "msg": ""
@@ -13527,8 +13526,8 @@
     },
     "okx_eea_zec_xperp_oi": {
       "status": "ok",
-      "retrieved_at": "2026-12-17T17:56:51.066203+00:00",
-      "latency_ms": 179,
+      "retrieved_at": "2026-12-17T21:48:20.253362+00:00",
+      "latency_ms": 184,
       "endpoint": "https://eea.okx.com/api/v5/public/open-interest?instType=FUTURES&instId=ZEC-USD_UM_XPERP-310530",
       "data": {
         "code": "0",
@@ -13536,10 +13535,10 @@
           {
             "instId": "ZEC-USD_UM_XPERP-310530",
             "instType": "FUTURES",
-            "oi": "623861",
-            "oiCcy": "6238.61",
-            "oiUsd": "4204136.8929",
-            "ts": "1797530210989"
+            "oi": "655932",
+            "oiCcy": "6559.32",
+            "oiUsd": "4435149.8112",
+            "ts": "1797544100176"
           }
         ],
         "msg": ""
@@ -13547,8 +13546,8 @@
     },
     "okx_eea_zec_xperp_spec": {
       "status": "ok",
-      "retrieved_at": "2026-12-17T17:56:51.073517+00:00",
-      "latency_ms": 184,
+      "retrieved_at": "2026-12-17T21:48:20.250939+00:00",
+      "latency_ms": 181,
       "endpoint": "https://eea.okx.com/api/v5/public/instruments?instType=FUTURES&instId=ZEC-USD_UM_XPERP-310530",
       "data": {
         "code": "0",

@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-17T17:57:05.321470+00:00",
-  "snapshot_generated_at": "2026-12-17T17:57:05.269556+00:00",
+  "generated_at": "2026-12-17T21:48:34.826592+00:00",
+  "snapshot_generated_at": "2026-12-17T21:48:34.778271+00:00",
   "snapshot_age_seconds": 0,
   "overall_status": "degraded",
   "successful_sources": 22,
@@ -75,7 +75,7 @@
     "edge_funding_all_exchanges": {
       "status": "ok",
       "required": false,
-      "age_seconds": 13,
+      "age_seconds": 14,
       "reason": null
     },
     "swole_funding_btc_1d": {
@@ -105,19 +105,19 @@
     "coinboss_funding_btc": {
       "status": "ok",
       "required": true,
-      "age_seconds": 14,
+      "age_seconds": 15,
       "reason": null
     },
     "coinboss_open_interest_btc": {
       "status": "ok",
       "required": true,
-      "age_seconds": 14,
+      "age_seconds": 15,
       "reason": null
     },
     "coinboss_liquidations_overview": {
       "status": "ok",
       "required": false,
-      "age_seconds": 14,
+      "age_seconds": 15,
       "reason": null
     },
     "coinboss_liquidations_btc": {
@@ -153,55 +153,55 @@
     "okx_eea_zec_usdc_ticker": {
       "status": "ok",
       "required": true,
-      "age_seconds": 14,
+      "age_seconds": 15,
       "reason": null
     },
     "okx_eea_zec_xperp_ticker": {
       "status": "ok",
       "required": true,
-      "age_seconds": 14,
+      "age_seconds": 15,
       "reason": null
     },
     "okx_eea_zec_xperp_book": {
       "status": "ok",
       "required": true,
-      "age_seconds": 14,
+      "age_seconds": 15,
       "reason": null
     },
     "okx_eea_zec_xperp_trades": {
       "status": "ok",
       "required": true,
-      "age_seconds": 14,
+      "age_seconds": 15,
       "reason": null
     },
     "okx_eea_zec_xperp_mark": {
       "status": "ok",
       "required": true,
-      "age_seconds": 14,
+      "age_seconds": 15,
       "reason": null
     },
     "okx_eea_zec_index": {
       "status": "ok",
       "required": true,
-      "age_seconds": 14,
+      "age_seconds": 15,
       "reason": null
     },
     "okx_eea_zec_xperp_funding": {
       "status": "ok",
       "required": true,
-      "age_seconds": 14,
+      "age_seconds": 15,
       "reason": null
     },
     "okx_eea_zec_xperp_oi": {
       "status": "ok",
       "required": true,
-      "age_seconds": 14,
+      "age_seconds": 15,
       "reason": null
     },
     "okx_eea_zec_xperp_spec": {
       "status": "ok",
       "required": true,
-      "age_seconds": 14,
+      "age_seconds": 15,
       "reason": null
     }
   }
