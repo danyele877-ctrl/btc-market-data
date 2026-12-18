@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-18T18:16:11.094189+00:00",
-  "snapshot_generated_at": "2026-12-18T18:16:11.028806+00:00",
+  "generated_at": "2026-12-18T22:16:52.856792+00:00",
+  "snapshot_generated_at": "2026-12-18T22:16:52.787316+00:00",
   "snapshot_age_seconds": 0,
   "overall_status": "ok",
-  "successful_sources": 28,
+  "successful_sources": 27,
   "total_sources": 28,
   "required_sources": [
     "okx_spot",
@@ -100,7 +100,7 @@
     "coinboss_funding_btc": {
       "status": "ok",
       "required": true,
-      "age_seconds": 9,
+      "age_seconds": 10,
       "reason": null
     },
     "coinboss_open_interest_btc": {
@@ -112,19 +112,19 @@
     "coinboss_liquidations_overview": {
       "status": "ok",
       "required": false,
-      "age_seconds": 9,
+      "age_seconds": 10,
       "reason": null
     },
     "coinboss_liquidations_btc": {
       "status": "ok",
       "required": false,
-      "age_seconds": 9,
+      "age_seconds": 10,
       "reason": null
     },
     "coinboss_market_tickers_btc": {
       "status": "ok",
       "required": true,
-      "age_seconds": 10,
+      "age_seconds": 9,
       "reason": null
     },
     "bitcoin_etf_flows_tftc": {
@@ -134,10 +134,10 @@
       "reason": null
     },
     "fred_macro": {
-      "status": "ok",
+      "status": "warning",
       "required": false,
       "age_seconds": 0,
-      "reason": null
+      "reason": "source_error"
     },
     "okx_eea_btc_usdc_ticker": {
       "status": "ok",
@@ -190,7 +190,7 @@
     "okx_eea_zec_xperp_oi": {
       "status": "ok",
       "required": true,
-      "age_seconds": 10,
+      "age_seconds": 8,
       "reason": null
     },
     "okx_eea_zec_xperp_spec": {
