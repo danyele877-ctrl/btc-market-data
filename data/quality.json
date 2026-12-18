@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-17T21:48:34.826592+00:00",
-  "snapshot_generated_at": "2026-12-17T21:48:34.778271+00:00",
+  "generated_at": "2026-12-18T01:11:40.514747+00:00",
+  "snapshot_generated_at": "2026-12-18T01:11:40.460362+00:00",
   "snapshot_age_seconds": 0,
   "overall_status": "degraded",
-  "successful_sources": 22,
+  "successful_sources": 23,
   "total_sources": 28,
   "required_sources": [
     "okx_spot",
@@ -75,7 +75,7 @@
     "edge_funding_all_exchanges": {
       "status": "ok",
       "required": false,
-      "age_seconds": 14,
+      "age_seconds": 15,
       "reason": null
     },
     "swole_funding_btc_1d": {
@@ -121,10 +121,10 @@
       "reason": null
     },
     "coinboss_liquidations_btc": {
-      "status": "warning",
+      "status": "ok",
       "required": false,
-      "age_seconds": 0,
-      "reason": "source_error"
+      "age_seconds": 10,
+      "reason": null
     },
     "coinboss_market_tickers_btc": {
       "status": "warning",
