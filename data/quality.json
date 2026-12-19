@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-18T22:16:52.856792+00:00",
-  "snapshot_generated_at": "2026-12-18T22:16:52.787316+00:00",
+  "generated_at": "2026-12-19T01:29:00.903417+00:00",
+  "snapshot_generated_at": "2026-12-19T01:29:00.850459+00:00",
   "snapshot_age_seconds": 0,
   "overall_status": "ok",
   "successful_sources": 27,
@@ -190,7 +190,7 @@
     "okx_eea_zec_xperp_oi": {
       "status": "ok",
       "required": true,
-      "age_seconds": 8,
+      "age_seconds": 10,
       "reason": null
     },
     "okx_eea_zec_xperp_spec": {
