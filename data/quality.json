@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-20T21:57:45.350049+00:00",
-  "snapshot_generated_at": "2026-12-20T21:57:45.259827+00:00",
+  "generated_at": "2026-12-21T00:57:13.163272+00:00",
+  "snapshot_generated_at": "2026-12-21T00:57:13.069310+00:00",
   "snapshot_age_seconds": 0,
   "overall_status": "ok",
   "successful_sources": 27,
@@ -40,31 +40,31 @@
     "okx_spot": {
       "status": "ok",
       "required": true,
-      "age_seconds": 10,
+      "age_seconds": 11,
       "reason": null
     },
     "okx_futures_ticker": {
       "status": "ok",
       "required": true,
-      "age_seconds": 10,
+      "age_seconds": 11,
       "reason": null
     },
     "okx_funding": {
       "status": "ok",
       "required": true,
-      "age_seconds": 10,
+      "age_seconds": 11,
       "reason": null
     },
     "okx_open_interest": {
       "status": "ok",
       "required": true,
-      "age_seconds": 10,
+      "age_seconds": 11,
       "reason": null
     },
     "deribit_btc_perpetual": {
       "status": "ok",
       "required": true,
-      "age_seconds": 10,
+      "age_seconds": 11,
       "reason": null
     },
     "edge_funding_all_exchanges": {
@@ -124,7 +124,7 @@
     "coinboss_market_tickers_btc": {
       "status": "ok",
       "required": true,
-      "age_seconds": 9,
+      "age_seconds": 10,
       "reason": null
     },
     "bitcoin_etf_flows_tftc": {
@@ -196,7 +196,7 @@
     "okx_eea_zec_xperp_spec": {
       "status": "ok",
       "required": true,
-      "age_seconds": 9,
+      "age_seconds": 10,
       "reason": null
     }
   }
