@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-23T10:43:56.871446+00:00",
-  "snapshot_generated_at": "2026-12-23T10:43:56.802091+00:00",
+  "generated_at": "2026-12-23T17:36:37.546657+00:00",
+  "snapshot_generated_at": "2026-12-23T17:36:37.470343+00:00",
   "snapshot_age_seconds": 0,
   "overall_status": "ok",
   "successful_sources": 28,
@@ -34,7 +34,7 @@
     "binance_spot": {
       "status": "ok",
       "required": false,
-      "age_seconds": 0,
+      "age_seconds": 1,
       "reason": null
     },
     "okx_spot": {
