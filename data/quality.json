@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-26T14:14:25.415854+00:00",
-  "snapshot_generated_at": "2026-12-26T14:14:25.340988+00:00",
+  "generated_at": "2026-12-26T18:53:53.420646+00:00",
+  "snapshot_generated_at": "2026-12-26T18:53:53.327127+00:00",
   "snapshot_age_seconds": 0,
   "overall_status": "ok",
   "successful_sources": 28,
@@ -172,7 +172,7 @@
     "okx_eea_zec_xperp_mark": {
       "status": "ok",
       "required": true,
-      "age_seconds": 1,
+      "age_seconds": 0,
       "reason": null
     },
     "okx_eea_zec_index": {
